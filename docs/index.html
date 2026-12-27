@@ -408,6 +408,453 @@
   .row-pending td { opacity: 0.72; }
 </style>
 <!-- LIVE_WAVE1_CSS_END -->
+<style data-discovery>
+/* The same offline stylesheet is used by the private and sanitized portals. */
+:root {
+ --bg:#fff;--surface:#fff;--surface-2:#f5f7fb;--surface-hover:#f2f6ff;
+ --ink:#152039;--ink-2:#36445c;--muted:#61718b;--line:#dfe5ef;--line-soft:#e9edf4;
+ --accent:#265fdf;--blue:#2460db;--accent-strong:#2059d1;--indigo:#524bc4;
+ --accent-soft:#eaf1ff;--ok:#09805c;--gain:#a2e0d0;--loss:#ffc5ae;--mid:#f8f9f7;
+ --tint:#fafbfe;--row:#f8faff;--tab:#ebf1ff;
+ --mono:'SFMono-Regular',ui-monospace,Menlo,Consolas,monospace;
+ --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;
+ --radius:12px;--shadow-sm:0 2px 5px rgba(18,37,73,.025);
+ --max:1344px;--gutter:clamp(22px,4.6vw,84px);
+}
+[data-theme="dark"] {
+ color-scheme:dark; --bg:#0d1626;--surface:#111e31;--surface-2:#19273b;--surface-hover:#1e304b;
+ --ink:#edf3ff;--ink-2:#cfdbef;--muted:#9daec9;--line:#2c3b53;--line-soft:#223149;
+ --accent:#80aeff;--blue:#80aeff;--accent-strong:#91b9ff;--accent-soft:#1c345c;
+ --tab:#223b65;--ok:#43daa7;--gain:#125a50;--loss:#673832;--mid:#1d2b40;--row:#152238;--tint:#152238;
+}
+body {font-family:var(--sans); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+button,select,input {font:inherit;color:inherit}
+button {cursor:pointer}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible,a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+button svg,a svg {flex:none;vertical-align:middle}
+sub{font-size:.72em;line-height:0}
+.site-header {border-bottom:1px solid var(--line-soft);background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px)}
+.header-in,.wrap{max-width:calc(var(--max) + 2 * var(--gutter));padding:0 var(--gutter);margin:0 auto}
+.header-in {display:flex;align-items:center;gap:32px;height:62px}
+#ek-home,.eb-actions a,.eb-actions button,.nav-tab,.eb-jump button,.eb-caption button,.eb-quality button{
+ background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap;
+}
+#ek-home{font-size:20px;letter-spacing:-.8px;line-height:1;color:var(--ink);padding:0;gap:6px}
+#ek-home b{font-weight:780}
+.nav-tabs{align-self:stretch;gap:28px;scrollbar-width:none}
+.nav-tab{font-size:14px;color:var(--ink-2);font-weight:520;gap:7px;padding:0 1px}
+.nav-tab.active,.nav-tab:hover{color:var(--accent-strong);font-weight:620}
+.nav-tab.active:after{height:2px;bottom:0;background:var(--accent)}
+.eb-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.eb-actions a,.eb-actions button {font-size:13px;line-height:1.2;font-weight:560;min-height:32px;padding:6px 9px;color:var(--ink-2);border-radius:7px}
+.eb-actions button:hover,.eb-actions a:hover{color:var(--accent);background:var(--surface-2)}
+.eb-actions .theme-btn{border:1px solid var(--line);padding:6px;width:32px;margin-left:5px}
+.wrap{padding-bottom:70px}
+#tab-bench,#tab-train,#tab-rules,#tab-qc{min-width:0}
+.wrap [id^="wave1-"],#bench-protocols{scroll-margin-top:80px}
+.eb-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;
+ min-height:168px;padding:25px 0 31px;margin:0 calc(-1 * var(--gutter));overflow:hidden;text-align:center;
+ background:linear-gradient(to bottom,color-mix(in srgb,var(--accent-soft) 38%, var(--bg)),var(--bg) 96%)}
+.eb-hero h1,.eb-pagehead h1{color:var(--ink);font-size:clamp(34px,3.15vw,49px);line-height:1.15;font-weight:755;letter-spacing:-.048em;margin:0}
+.eb-hero h1 span{color:var(--accent)}
+.eb-hero sup{font-family:var(--mono);font-size:12px;vertical-align:top;position:relative;top:6px;display:inline-block;letter-spacing:0;font-weight:570;color:var(--accent-strong);background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 16%,transparent);border-radius:6px;margin-left:10px;padding:3px 6px}
+.eb-hero p{font-size:15px;margin:11px 0 0;color:var(--muted);letter-spacing:.01em;display:flex;align-items:baseline;gap:12px}
+.math,.eb-lead h2 span {font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.math{color:var(--ink-2);font-size:19px;line-height:1}
+.math b{color:var(--muted);font-weight:400;margin:0 11px}
+.hero-extra{margin-left:-10px;font-size:12px}
+.field {position:absolute;z-index:-1;pointer-events:none;width:32%;height:100%;top:0;color:#639bee;opacity:.46;mask-image:linear-gradient(90deg,transparent,black 25%,#000a 60%,transparent 100%)}
+.field.left{left:-2%}.field.right{right:-2%;color:#7195ef;mask-image:linear-gradient(270deg,transparent,black 25%,#000b 58%,transparent)}
+[data-theme=dark] .field{opacity:.35}
+.eb-board{padding:0;margin:0 auto 26px}
+.eb-heading,.eb-tool,.eb-caption,.eb-tablefoot,.eb-tools-right,.eb-lead,.eb-lead h2,.eb-progress,.stamp,#w1-split-seg,.eb-download,.eb-switch,.eb-select,.eb-status,.model-link,.ecat,#test-size,#scale,#show-pending,#w1-lb-subtitle {display:flex;align-items:center}
+.eb-heading,.eb-tool,.eb-tablefoot,.eb-caption{justify-content:space-between;gap:12px}
+.eb-heading{margin-bottom:18px}
+.eb-lead{gap:11px;line-height:1.25}
+.eb-lead h2{font-size:21px;gap:9px;color:var(--ink);font-weight:700;letter-spacing:-.02em;margin:0}
+.eb-lead h2>svg{color:var(--accent);stroke-width:2}
+.eb-lead h2 span{font-size:22px;font-weight:650;letter-spacing:0}
+.eb-wave{font-size:12px;color:var(--accent-strong);font-weight:650;padding:4px 8px;border-radius:6px;background:var(--accent-soft);letter-spacing:.01em}
+.count-note,.eb-progress{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.eb-progress{gap:10px;font-variant-numeric:tabular-nums}
+.eb-progress b{color:var(--ink);font-weight:650}
+.eb-progress progress{border:none;border-radius:99px;overflow:hidden;width:76px;height:6px;appearance:none;background:var(--line-soft);color:var(--accent)}
+progress::-webkit-progress-bar{background:var(--line-soft)}progress::-webkit-progress-value{background:var(--accent);border-radius:99px}progress::-moz-progress-bar{background:var(--accent);border-radius:99px}
+.stamp{gap:6px;border-left:1px solid var(--line);padding-left:14px;margin-left:4px;line-height:1.2;font-size:12px}
+.eb-tool{margin-bottom:14px;flex-wrap:wrap}
+#w1-split-seg{gap:4px;border-radius:9px;padding:3px;background:var(--surface-2);border:1px solid var(--line-soft)}
+#w1-split-seg button,.eb-download,.eb-switch,.eb-select select {
+ font-family:var(--sans);font-weight:530;font-size:13px;line-height:1.3;white-space:nowrap;color:var(--ink-2);
+}
+#w1-split-seg button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;border-radius:6px;height:32px;padding:0 15px;transition:color .15s,background .15s}
+#w1-split-seg b{font-size:12px;font-weight:670}
+#w1-split-seg small{font-size:11px;opacity:.85}
+#w1-split-seg button:hover{color:var(--accent);background:var(--tab)}
+#w1-split-seg button[aria-pressed=true]{background:#255fdc;color:white;box-shadow:0 2px 4px #255fdc20}
+.eb-tools-right{gap:10px}
+.eb-select,.eb-download{background:var(--surface);border:1px solid var(--line);border-radius:8px;position:relative;height:35px;box-shadow:0 1px 2px #23406c06}
+.eb-download:hover,.eb-select:hover,.eb-switch:hover{border-color:var(--accent);color:var(--accent)}
+.eb-select select{border:none;appearance:none;border-radius:7px;background:none;cursor:pointer;height:100%;padding:0 30px 0 33px}
+.eb-select svg{position:absolute;pointer-events:none;left:10px;color:var(--muted)}
+.eb-select svg:last-child{left:auto;right:9px}
+.eb-select.chosen,.eb-select.chosen select,.eb-select.chosen svg{color:var(--accent-strong);background-color:var(--accent-soft)}
+.eb-select.chosen{border-color:color-mix(in srgb,var(--accent) 35%, var(--surface))}
+.eb-switch {gap:8px;background:transparent;border:none;margin:0 6px;padding:5px 0}
+.eb-switch i{background:var(--muted);width:29px;height:17px;border-radius:20px;display:block;position:relative}
+.eb-switch i:before{content:'';background:#fff;width:13px;height:13px;position:absolute;left:2px;top:2px;box-shadow:0 1px 2px #14213130;border-radius:50%;transition:transform .15s}
+.eb-switch[aria-checked=true] i{background:#2867e5}
+.eb-switch[aria-checked=true] i:before{transform:translateX(12px)}
+.eb-download{gap:7px;font-weight:580;padding:0 12px}
+.eb-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 3px 8px #142f5e04}
+.eb-scroller{max-width:100%;scrollbar-width:thin}
+#ek-board-table{border-collapse:separate;border-spacing:0;table-layout:auto;min-width:992px}
+#ek-board-table :is(th,td){white-space:nowrap;font-family:var(--sans);text-align:left;line-height:1.25;padding:0 12px;font-size:13px;letter-spacing:0}
+#ek-board-table th {height:42px;color:var(--ink-2);font-weight:590;font-size:12.5px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+#ek-board-table th button{font:inherit;color:inherit;padding:0;border:0;background:none;display:inline-flex;align-items:center;gap:3px}
+#ek-board-table th svg{color:var(--muted);stroke-width:1.75}
+#ek-board-table th[aria-sort=ascending],#ek-board-table th[aria-sort=descending],#ek-board-table th[data-key]:hover,#ek-board-table th[aria-sort=ascending] svg,#ek-board-table th[aria-sort=descending] svg {color:var(--accent-strong);cursor:pointer;font-weight:680}
+#ek-board-table td {height:43px;font-size:13px; border-bottom:1px solid var(--line-soft);color:var(--ink-2)}
+#ek-board-table tbody tr:nth-child(even){background:var(--tint)}
+#ek-board-table tr:hover td{background-color:var(--surface-hover)}
+#ek-board-table :is(th,td):first-child{width:4%;text-align:center;color:var(--muted);font-weight:540;padding-left:17px}
+#ek-board-table td:first-child{font-variant-numeric:tabular-nums}
+#ek-board-table :is(th,td):nth-child(2){min-width:158px;width:16%}
+#ek-board-table :is(th,td):nth-child(3){width:11%}
+#ek-board-table :is(th,td):nth-child(4){width:13%}
+#ek-board-table .num{font-variant-numeric:tabular-nums;text-align:center;width:9%;padding-inline:7px}
+#ek-board-table td.num{font-size:14px;color:var(--ink);font-weight:490;letter-spacing:.015em}
+#ek-board-table td.topval{font-weight:740}
+#ek-board-table .missing{color:var(--muted)}
+#ek-board-table .metric{position:relative}
+.colored #ek-board-table td.metric {background-color:var(--hm);border-bottom-color:var(--surface);box-shadow:inset 1px 0 var(--surface)}
+.colored #ek-board-table tr:hover td.metric{box-shadow:inset 1px 0 var(--surface),inset 0 0 0 40px #1966df12}
+.oldbar{height:3px;border-radius:2px;position:absolute;bottom:4px;left:18%;width:64%;background:var(--line-soft);overflow:hidden}
+.oldbar i{height:100%;display:block;background:var(--accent);border-radius:2px}
+.model-link{border:0;background:none;font-size:14px;font-weight:620;letter-spacing:-.012em;gap:6px;color:var(--accent-strong);padding:6px 0;text-align:left}
+.model-link svg{opacity:0}
+.model-link:hover{text-decoration:underline;text-underline-offset:3px}
+.model-link:hover svg,.model-link:focus-visible svg{opacity:1}
+.ecat{font-size:12px;gap:6px;color:var(--ink-2);font-weight:480}
+.ecat b{font-size:11.5px;border-radius:5px;width:19px;height:19px;line-height:19px;text-align:center;color:var(--accent-strong);background:var(--accent-soft)}
+.f-B b{background:var(--purple-soft);color:var(--purple)}
+.f-C b{background:var(--amber-soft);color:var(--amber)}
+.eb-status{font-size:12px;color:var(--muted);gap:6px}
+.eb-status i{display:block;border-radius:50%;width:7px;height:7px;background:var(--muted)}
+.eb-status em{font-style:normal}
+.eb-status.done i{background:#19ad81}
+.eb-status.running i{background:var(--accent)}
+#eb-pending tr td{height:37px}
+.eb-tablefoot{min-height:44px;padding:7px 17px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+#show-pending{background:none;border:none;padding:4px 0;gap:6px;color:var(--accent-strong);font-size:12.5px;font-weight:570}
+#show-pending:hover{text-decoration:underline}
+#show-pending[aria-expanded=true] svg{transform:rotate(180deg)}
+#test-size{gap:8px}#test-size b{font-family:var(--mono);color:var(--ink-2);font-size:12px;font-weight:510}
+#test-size i{height:3px;width:3px;border-radius:50%;background:var(--muted)}
+#scale{gap:6px;font-size:12px}
+#scale span:first-child{margin-left:7px}
+#scale i{height:8px;width:90px;border-radius:2px;background:linear-gradient(90deg,var(--loss),var(--mid),var(--gain))}
+.eb-caption{font-size:12.5px;margin-top:11px;color:var(--muted)}
+#w1-lb-subtitle{gap:6px}
+#w1-lb-subtitle svg{flex:none}
+.eb-caption button,.eb-quality button{font-size:12.5px;color:var(--accent-strong);font-weight:550;padding:0;gap:2px}
+.eb-caption button:hover,.eb-quality button:hover{text-decoration:underline}
+
+
+.eb-hero h1{letter-spacing:-.033em;font-weight:720}
+.eb-lead h2 span{font-family:var(--sans);font-size:21px;letter-spacing:-.01em}
+.eb-lead h2 :is(i,sub){font-family:Georgia,"Times New Roman",serif}
+.eb-lead h2 i{font-size:23px}
+.eb-pagehead{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:34px 0 24px}
+.eb-pagehead h1{display:flex;align-items:center;gap:10px;font-size:27px;letter-spacing:-.02em}
+.eb-pagehead h1 svg{color:var(--accent);height:26px;align-self:center}
+.eb-pagehead span{color:var(--muted);font-size:14px}
+.section,.fig-card,.stat-card,.role-card,.proto-card,.atlas-kpi,details.acc{min-width:0}
+.section,.fig-card{padding:22px 24px;box-shadow:none;margin-bottom:24px}
+.sec-head h2,.fig-title{font-size:17px;font-weight:665;letter-spacing:-.01em;line-height:1.48}
+.sec-sub,.fig-cap,.role-card p,.proto-card p,.fig-note{font-size:13px;line-height:1.65}
+.fig-kicker,.eyebrow{display:flex;align-items:center;gap:6px;color:var(--accent-strong);font-family:var(--sans);font-weight:640;font-size:12px;letter-spacing:.02em;margin-bottom:6px}
+.fig-title{margin:0 0 5px}
+.fig-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:24px}
+.fig-grid .fig-card{margin:0}
+.fig-cap{margin:0 0 12px}
+.fig-note{border-left:none;border-radius:7px;padding:11px 14px;font-size:12.5px}
+.fig-card .tbl-wrap,.decay-svg-wrap{margin-bottom:15px}
+#wave1-live-diagnostics .fig-title{font-size:18px}
+#wave1-live-diagnostics .fig-cap{min-height:43px;margin:0 0 10px}
+#w1-decay-legend{margin:4px 0;gap:7px 12px}
+.decay-legend-item{font-size:12px}
+#w1-decay-legend .decay-legend-item{cursor:pointer}
+#w1-decay-legend .decay-legend-item:is(:hover,[aria-pressed=true]){color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+.decay-svg-wrap svg{margin:auto;overflow:visible}
+#wave1-live-diagnostics :is(th,td){padding:9px 7px}
+#wave1-live-diagnostics :is(th.num,td.num){font-size:12px;font-family:var(--sans);font-variant-numeric:tabular-nums}
+#w1-mut-body td:nth-child(2){white-space:nowrap}
+.heat-bar-fill{display:block}
+.rank-num{width:22px;height:22px;font-size:12px;font-family:var(--sans)}
+.eb-jump,.eb-quality{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px}
+.eb-jump{margin:32px 0 22px;padding:9px 0;border-block:1px solid var(--line);color:var(--muted);font-size:13px}
+.eb-jump button{padding:5px 8px;color:var(--accent-strong);font-weight:550;border-radius:6px}
+.eb-jump button:hover{background:var(--accent-soft)}
+.stat-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat-card{padding:16px 18px;background:var(--tint);border:1px solid var(--line-soft);box-shadow:none}
+.stat-card .sv{font-family:var(--sans);font-size:25px;line-height:1.44;font-weight:680;letter-spacing:-.02em}
+.stat-card .sv .unit{display:inline-block;letter-spacing:0;margin-left:6px}
+.eb-quality{justify-content:flex-start;margin:-4px 0 26px;gap:10px 20px}
+.eb-quality button{margin-left:auto}
+.eb-quality .meta-chip{padding:0;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);background:none;border:none}
+.eb-quality svg{color:var(--ok)}
+.eb-quality button svg{color:var(--accent-strong)}
+.tbl-wrap{scrollbar-width:thin}
+.tbl-wrap:not(.eb-scroller) th{background:var(--surface-2);border-bottom:1px solid var(--line)}
+.tbl-wrap:not(.eb-scroller) table td{font-size:13px}
+.tbl-wrap:not(.eb-scroller) tr:not(.detail-row):hover td{background-color:var(--surface-hover)}
+.tbl-wrap:not(.eb-scroller) th:first-child{border-radius:7px 0 0 0}
+.tbl-wrap:not(.eb-scroller) th:last-child{border-radius:0 7px 0 0}
+.seg{border-color:var(--line-soft);background:var(--surface-2);max-width:100%}
+.seg button{line-height:1.42;padding:6px 11px}
+.seg button.active,.seg.brand button.active{background:#255ed7;color:white;box-shadow:none}
+select{max-width:100%}
+.adv-bar,.filter-main,.adv-panel{gap:14px}
+.filter-main .fg{flex:auto}
+.fg{min-width:0;max-width:100%}
+.fg .seg{width:fit-content}
+.fg .seg button{height:30px}
+.fg select,.adv-toggle,.go-btn{font-size:13px;color:var(--ink-2);padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.adv-toggle:hover,.go-btn:hover{color:var(--accent-strong);border-color:var(--accent)}
+.fg select{height:38px;font-weight:510}
+.fg label{font-size:12.5px;letter-spacing:0}
+.banner{border-left:0;background:var(--accent-soft);border-radius:8px;padding:11px 14px;line-height:1.7}
+.banner.warn{background:var(--amber-soft)}
+.adv-chip{color:var(--ink-2);font-size:12px}
+#tab-train #kpi-box{grid-template-columns:repeat(auto-fit,minmax(min(172px,100%),1fr));gap:10px}
+#tab-train .data-row td{min-width:65px;max-width:380px}
+#tab-train .sub {overflow-wrap:anywhere}
+.detail-row .copy-btn,.smi-row .copy-btn{position:static}
+.detail-box{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.detail-col,.detail-box .dv{min-width:0}
+details.acc{box-shadow:none}
+details.acc summary{padding:17px 21px;gap:14px}
+details.acc .acc-body{line-height:1.82;overflow:auto;padding:20px 22px}
+details.acc[open] summary{background:var(--tint)}
+details.acc summary:hover{color:var(--accent-strong)}
+#tab-qc .tbl-wrap:not(.eb-scroller) td{padding-block:12px}
+.eb-pagehead+section .sec-head h2{font-size:17px}
+.cite-box{padding:20px 160px 20px 20px;white-space:pre-wrap;overflow-wrap:anywhere}
+#model-detail{width:min(650px,94vw);padding:0;max-height:90vh;overflow:auto;border-radius:16px;color:var(--ink);border:1px solid var(--line);background:var(--surface);box-shadow:0 20px 82px #07152f2e}
+#model-detail::backdrop{background:#0b1a385c;backdrop-filter:blur(3px)}
+#model-detail article{padding:28px;position:relative}
+#model-detail h2{font-size:24px;letter-spacing:-.03em;margin:0 35px 14px 0}
+#model-detail h3{margin:24px 0 10px;font-size:15px}
+#model-detail dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;margin:0;color:var(--ink-2);font-size:13px}
+#model-detail dt,#model-detail p{color:var(--muted)}
+#model-detail dd{margin:0;overflow-wrap:anywhere}
+#model-detail td{white-space:nowrap;padding:9px 11px;font-size:13px}
+#model-detail .marked{color:var(--accent-strong);background-color:var(--accent-soft)}
+#model-detail p{margin:18px 0 0;font-size:12px}
+.close-dialog,#to-top{border:1px solid var(--line);background-color:var(--surface);color:var(--ink-2);display:grid;place-items:center;border-radius:9px;position:absolute;top:20px;right:20px;padding:6px}
+#to-top{position:fixed;z-index:30;top:auto;right:18px;bottom:20px;padding:10px;box-shadow:0 3px 12px #1a31551a}
+#to-top:hover,.close-dialog:hover{background:var(--accent-soft);color:var(--accent-strong)}
+body:has(dialog[open]){overflow:hidden}
+[data-theme=dark] :is(.qcell,.banner,.fig-note){color:var(--ink)}
+[data-theme=dark] .eb-hero{background:linear-gradient(to bottom,#152844,transparent)}
+[data-theme=dark] .field{color:#659fff}
+@media (max-width:1279px){
+ :root{--gutter:3.7vw}
+ #w1-split-seg button{padding:0 10px}
+ #ek-board-table :is(th,td){padding:0 8px}
+ #ek-board-table :is(th,td):first-child{padding-left:10px}
+ .section,.fig-card{padding:19px}
+ .fig-grid{gap:16px}
+ .fg{flex-grow:1}
+ .eb-tools-right{gap:7px}
+ .eb-switch{margin:0 3px}
+ .eb-select select{padding-left:29px;padding-right:24px}
+ .eb-select svg{left:7px}.eb-select svg:last-child{right:6px}
+}
+@media(max-width:1050px){
+ .header-in{gap:24px}.nav-tabs{gap:19px}
+ .eb-heading{margin-bottom:14px}
+ .fig-grid{grid-template-columns:minmax(0,1fr)}
+ #wave1-live-diagnostics .fig-cap{min-height:0}
+ .eb-hero{min-height:146px}
+ .eb-tool{gap:10px}
+ .eb-tools-right{gap:10px}
+ .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eb-jump{gap:10px}
+ #ek-board-table :is(th,td):nth-child(2){position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 var(--line);min-width:140px}
+ #ek-board-table th:nth-child(2){background:var(--surface-2)}
+ .ecat{font-size:11.5px}
+ .eb-tablefoot{gap:8px 12px}
+}
+@media(max-width:880px){
+ .header-in{display:grid;grid-template-columns:1fr auto;gap:0;height:auto}
+ .nav-tabs{grid-row:2;grid-column:1/-1;gap:24px;height:40px}
+ .nav-tab{font-size:13.5px}
+ .eb-actions{grid-column:2;height:48px}
+ #ek-home{justify-self:start;font-size:17px}
+ #ek-home svg{width:30px;height:30px}
+ .wrap [id^="wave1-"],#bench-protocols{scroll-margin-top:101px}
+ .count-note{display:none}
+ .field{width:25%;opacity:.28}
+ .eb-pagehead{gap:9px 16px;margin:23px auto 16px}
+ .eb-pagehead h1{font-size:24px}
+ .hero-extra{font-size:11px}
+ #ek-board-table{min-width:902px}
+ .eb-tools-right{flex-wrap:wrap}
+ #ek-board-table td.num{font-size:13px}
+ #ek-board-table .model-link{font-size:13px}
+ .eb-hero p{font-size:14px}
+ .eb-tablefoot{padding:8px 12px}
+ #scale i{width:70px}
+ .eb-jump span{display:none}
+}
+@media(max-width:680px){
+ :root{--gutter:15px}
+ .nav-tabs{justify-content:space-between;gap:9px}
+ .nav-tab{padding:0;font-size:13px}
+ .nav-tab svg{display:none}
+ .eb-actions{height:45px}
+ .eb-actions a,.eb-actions button{padding:4px 6px}
+ .eb-actions .theme-btn{width:29px;min-height:29px}
+ .eb-hero{min-height:120px;padding:24px 0}
+ .eb-hero h1{font-size:clamp(23px,6.5vw,34px);letter-spacing:-.032em}
+ .eb-hero sup{font-size:9px;top:2px;padding:2px 4px;margin-left:6px}
+ .eb-hero p{font-size:12px;gap:7px;flex-wrap:wrap;justify-content:center;line-height:1.32;margin:8px 0 0}
+ .math{font-size:16px}.math b{margin:0 5px}
+ .hero-extra{font-size:10px;margin:0;flex-basis:100%}
+ .field{width:23%;height:100px;opacity:.25}
+ .eb-heading{align-items:flex-start;margin-bottom:12px;gap:9px;flex-wrap:wrap}
+ .eb-lead{gap:7px}
+ .eb-lead h2{gap:5px}
+ .eb-lead h2 span,.eb-lead h2 i{font-size:17px}
+ .eb-lead h2 svg{width:18px}
+ .eb-wave{font-size:10px;padding:3px 5px}
+ .eb-progress{font-size:11px;gap:4px;display:grid;justify-items:end}
+ .eb-progress progress{display:none}
+ .stamp{margin:0;font-size:10px;border:none;padding:0}
+ .stamp svg{display:none}
+ .eb-tool{margin-bottom:10px}
+ #w1-split-seg{width:100%;gap:1px;justify-content:space-between;padding:3px}
+ #w1-split-seg button{font-size:12px;padding:0 4px;gap:4px;flex:auto;height:31px}
+ #w1-split-seg button b,#w1-split-seg small{font-size:10px}
+ .eb-tools-right{width:100%;gap:5px;justify-content:space-between}
+ .eb-tools-right .eb-select{height:32px}
+ .eb-select select,.eb-switch{font-size:11.5px}
+ .eb-select select{padding:0 21px 0 8px}
+ .eb-select svg:first-child,.eb-download span{display:none}
+ .eb-switch{gap:4px;margin:0}
+ .eb-switch i{height:15px;width:25px}.eb-switch i:before{width:11px;height:11px}
+ .eb-switch[aria-checked=true] i:before{transform:translateX(10px)}
+ .eb-download{height:32px;width:32px;justify-content:center;padding:0}
+ #ek-board-table{min-width:820px}
+ #ek-board-table :is(th,td):first-child{width:30px;padding:0 6px}
+ #ek-board-table :is(th,td):nth-child(2){min-width:108px;max-width:112px;white-space:normal;padding-inline:6px}
+ #ek-board-table .model-link{white-space:normal;font-size:12px}
+ #ek-board-table .model-link svg{display:none}
+ #ek-board-table tr{display:flex;width:860px}
+ #ek-board-table :is(td,th){display:flex;align-items:center;width:83px;flex:none;height:38px;font-size:12px;justify-content:center}
+ #ek-board-table :is(td,th):nth-child(2){width:112px;justify-content:flex-start}
+ #ek-board-table :is(td,th):nth-child(3){order:10;width:94px;justify-content:flex-start}
+ #ek-board-table :is(td,th):nth-child(4){order:11;width:148px;justify-content:flex-start}
+ #ek-board-table .num{width:75px}
+ #ek-board-table .num:nth-child(7),#ek-board-table .num:last-child{width:95px}
+ .eb-tablefoot{display:grid;grid-template-columns:auto 1fr;gap:4px}
+ #show-pending,#scale,#test-size{font-size:11px}
+ #test-size{grid-row:1;grid-column:1/-1}#test-size b{font-size:11px}
+ #scale{justify-content:flex-end;gap:3px}
+ #scale i{width:52px}
+ .eb-caption{font-size:11.7px;align-items:flex-start;flex-wrap:wrap}
+ #w1-lb-subtitle{align-items:flex-start}
+ #w1-lb-subtitle svg{margin-top:2px}
+ .eb-caption button{font-size:12px}
+ .eb-board{margin-bottom:20px}
+ .section,.fig-card{padding:15px;margin-bottom:16px}
+ .fig-grid .fig-card{margin:0}
+ .fig-grid{gap:16px;margin-bottom:16px}
+ .fig-title,.sec-head h2,#wave1-live-diagnostics .fig-title{font-size:16px}
+ .fig-note,.sec-sub,.fig-cap,.eb-pagehead span{font-size:12px}
+ .decay-legend{gap:5px 8px}
+ .decay-svg-wrap svg{min-width:390px}
+ .eb-jump{gap:6px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:14px 0}
+ .eb-jump button{padding-inline:6px}
+ .stat-strip{gap:8px}
+ .stat-card{padding:12px}
+ .stat-card .sv{font-size:20px}
+ .stat-card .ss{font-size:11px}
+ .eb-quality{gap:6px 12px}.eb-quality button{margin:0}
+ .eb-pagehead{gap:6px}
+ .eb-pagehead h1{font-size:21px}
+ .eb-pagehead svg{width:21px}
+ .fg,.filter-main,.adv-panel,.adv-bar{width:100%;min-width:0}
+ .fg select{min-width:0!important;width:100%}
+ .adv-bar{flex-wrap:wrap}
+ .fg .seg{width:100%}
+ .fg .seg button{flex:auto}
+ .adv-toggle{font-size:12px;max-width:100%}
+ #tab-train #kpi-box{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tab-train .data-row td{min-width:112px}
+ #tab-train .data-row td:first-child{min-width:58px}
+ .seg button{font-size:12px;padding:6px 8px}
+ .quad-wrap{grid-template-columns:55px 1fr;gap:5px}
+ .qcell{padding:8px}
+ .qcell .qv{font-size:15px}
+ .slice-row{grid-template-columns:48px 1fr 108px}
+ .cite-box{padding:50px 12px 12px}
+ #model-detail article{padding:18px}
+ #model-detail h2{font-size:21px}
+ #model-detail dl{grid-template-columns:72px minmax(0,1fr)}
+ #model-detail td{font-size:12px}
+}
+@media(max-width:389px){
+ #w1-split-seg button{font-size:11px;padding:0 2px;gap:2px}
+ .eb-tools-right{justify-content:flex-start;gap:6px}
+ .eb-download{margin-left:auto}
+ #scale{grid-row:3;justify-content:flex-start}
+ .eb-tablefoot{display:flex;flex-wrap:wrap;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.site-header,#to-top,.eb-download,.eb-switch,.eb-jump{display:none!important}table{print-color-adjust:exact}.tbl-wrap{overflow:visible}body{zoom:.75}}
+
+
+/* Keep metric preference independent from the user's current sort direction. */
+#ek-board-table th[data-key=label] svg{display:none}
+#ek-board-table th:is([aria-sort=ascending],[aria-sort=descending]){box-shadow:inset 0 -2px var(--accent)}
+#ek-board-table th:is([aria-sort=ascending],[aria-sort=descending]) button{position:relative}
+#ek-board-table th:is([aria-sort=ascending],[aria-sort=descending]) button::after{content:"";position:absolute;bottom:-9px;left:calc(50% - 4px);border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+#ek-board-table th[aria-sort=ascending] button::after{transform:rotate(180deg)}
+.original-note{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:12px 0 0}
+.original-note summary{color:var(--accent-strong);width:fit-content;font-weight:540;cursor:pointer}
+.original-note p{margin:8px 0 0}
+.original-note p:nth-child(3){font-weight:630}
+@media(max-width:680px){
+ .eb-tools-right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:7px}
+ .eb-tools-right .eb-select{min-width:0}
+ .eb-tools-right .eb-select select{width:100%;min-width:0;text-overflow:ellipsis}
+ .eb-tools-right .eb-switch{margin:0}
+ .eb-switch,.eb-download{justify-self:end}
+ #ek-board-table tr{width:886px}
+ #ek-board-table .num:nth-child(7),#ek-board-table .num:last-child{width:101px}
+}
+@media(max-width:388px){
+ .eb-tools-right{grid-template-columns:1fr 1fr;gap:5px 12px}
+ .eb-tools-right .eb-switch{justify-self:start}
+ .eb-tools-right .eb-download{width:auto;border:none;gap:4px;font-size:11.5px;padding:0 4px}
+ .eb-download span{display:inline}
+}
+.fig-grid:not(#wave1-live-diagnostics) .tbl-wrap :is(td,th){padding:10px 6px}
+.fig-grid:not(#wave1-live-diagnostics) .tbl-wrap th,#tab-qc .tbl-wrap th{white-space:normal;line-height:1.45;text-wrap:balance;font-size:12px}
+.fig-grid:not(#wave1-live-diagnostics) .tbl-wrap th:first-child{min-width:57px}
+#tab-qc .tbl-wrap :is(th,td){padding-inline:9px}
+[data-theme=dark] :is(#w1-decay-svg path,#w1-decay-svg circle,.decay-swatch){filter:brightness(1.3) saturate(.85)}
+#ek-board-table [aria-sort] button:focus-visible{outline-color:var(--accent)}
+@media(max-width:880px){
+  .fig-grid:not(#wave1-live-diagnostics) .tbl-wrap table{min-width:520px}
+  #tab-qc table{min-width:620px}
+  #tab-qc th{min-width:80px}
+}
+
+</style>
 </head>
 <body>
 
@@ -487,7 +934,7 @@
               <th style="width:46px;">#</th>
               <th class="sortable" onclick="sortW1('label')">模型 ↕</th>
               <th>阵营</th>
-              <th>状态 / 环境</th>
+              <th>评测状态</th>
               <th class="num sortable" onclick="sortW1('R2')">R² ↑ ↕</th>
               <th class="num sortable" onclick="sortW1('PCC')">PCC ↑ ↕</th>
               <th class="num sortable" onclick="sortW1('Spearman')">Spearman ↑ ↕</th>
@@ -705,7 +1152,7 @@
           <h2>Wave-1 三维结构与活性口袋资产库（3D Atlas）</h2>
           <div class="sec-sub">面向 C 类三维结构模型与突变构象效应评测：全量缺失酶 + 全部突变体独立 ESMFold 折叠 + FPocket 4.0 口袋与 8Å 3D 残基接触图</div>
         </div>
-        <span class="st-pill st-run" id="atlas-live-pill">8×GPU 折叠进行中</span>
+        <span class="st-pill st-run" id="atlas-live-pill">3D 结构批量折叠进行中</span>
       </div>
 
       <div class="atlas-bar" title="Wave-1 35,180 唯一酶 3D 结构覆盖构成">
@@ -1715,7 +2162,7 @@ render();
 <script id="live-wave1-js">
 
 (function() {
-  const W1_DATA = {"updated_at": "2026-12-27 12:26", "completed_count": 18, "total_wave1": 36, "splits": {"m1_random": [{"id": "MVKcat-ET", "label": "MVKcat-ET", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.7351993352680247, "PCC": 0.8577939050665645, "Spearman": 0.8585576987342353, "RMSE": 0.7719171113007034, "MAE": 0.47679697928365894, "within10x": 0.8603443800294194}, "tier3_primary": {"n": 2451, "R2": 0.7889096373650908, "PCC": 0.8882490761798529, "Spearman": 0.8865475633093229, "RMSE": 0.6952688923649208, "MAE": 0.4027284600976661, "within10x": 0.8861689106487148}, "tier4_gold_cand": {"n": 532, "R2": 0.8231923914489006, "PCC": 0.9089821935280609, "Spearman": 0.8937592390638084, "RMSE": 0.619103216593913, "MAE": 0.32218243134212565, "within10x": 0.9154135338345865}, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "KinForm-H", "label": "KinForm-H", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.7346009330735332, "PCC": 0.8572503207058375, "Spearman": 0.8546571585403457, "RMSE": 0.7727888164866962, "MAE": 0.4988092068946197, "within10x": 0.859392575928009}, "tier3_primary": {"n": 2451, "R2": 0.7611810287120617, "PCC": 0.8724727045586509, "Spearman": 0.8689929602138164, "RMSE": 0.7395252506738267, "MAE": 0.4726988261091628, "within10x": 0.8739290085679314}, "tier4_gold_cand": {"n": 532, "R2": 0.8102973100158704, "PCC": 0.9013208062127845, "Spearman": 0.8828837251150383, "RMSE": 0.6412824135120196, "MAE": 0.37928682052883383, "within10x": 0.9078947368421053}, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "UniKP", "label": "UniKP", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "running", "status_text": "CPU 收尾中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CatPred", "label": "CatPred", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.6140597538376692, "PCC": 0.7861261639377394, "Spearman": 0.7809385870277055, "RMSE": 0.9319039819198581, "MAE": 0.6432391955914097, "within10x": 0.791641429436705}, "tier3_primary": {"n": 2451, "R2": 0.6726621303442113, "PCC": 0.8207910167711996, "Spearman": 0.8130698344687212, "RMSE": 0.8657982855961067, "MAE": 0.5966870734815407, "within10x": 0.8155854753161975}, "tier4_gold_cand": {"n": 532, "R2": 0.6724383592586368, "PCC": 0.822084481377256, "Spearman": 0.7822728426567879, "RMSE": 0.8426730491828666, "MAE": 0.591134554864639, "within10x": 0.8139097744360902}, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "OmniESI", "label": "OmniESI", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "running", "status_text": "GPU 续训中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "O2DENet-OmniESI", "label": "O²DENet + OmniESI", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "running", "status_text": "GPU 训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CatESO", "label": "CatESO (3B)", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "queued", "status_text": "排程接力中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "Interkcat", "label": "Interkcat", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "running", "status_text": "GPU 训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CataPro", "label": "CataPro", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.34453878884692113, "PCC": 0.5878045341442042, "Spearman": 0.5852020727355477, "RMSE": 1.2144639582476466, "MAE": 0.9281741789621094, "within10x": 0.6304404257160162}, "tier3_primary": {"n": 2451, "R2": 0.3932004923279093, "PCC": 0.6300740727117603, "Spearman": 0.6133855164422928, "RMSE": 1.178802927035597, "MAE": 0.9114951371573401, "within10x": 0.6389228886168911}, "tier4_gold_cand": {"n": 532, "R2": 0.42105492968594616, "PCC": 0.6546447448864261, "Spearman": 0.6271174999303722, "RMSE": 1.1202920796006535, "MAE": 0.8509848028546543, "within10x": 0.693609022556391}, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "DLKcat", "label": "DLKcat", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.22344784405419693, "PCC": 0.4801230509601168, "Spearman": 0.4555704148495864, "RMSE": 1.3218934405735092, "MAE": 1.0114027770811869, "within10x": 0.5869170199878861}, "tier3_primary": {"n": 2451, "R2": 0.2987608066174883, "PCC": 0.5473130768137086, "Spearman": 0.5039076170762501, "RMSE": 1.2672190308367224, "MAE": 0.9762948133920301, "within10x": 0.6017951856385149}, "tier4_gold_cand": {"n": 532, "R2": 0.3305302512831124, "PCC": 0.576027333820492, "Spearman": 0.4820069832229797, "RMSE": 1.2046976525381792, "MAE": 0.9362250759819637, "within10x": 0.6240601503759399}, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "ERBA-E5-3B", "label": "ERBA (E5 · 3B)", "family": "C", "family_name": "C · 3D 结构", "cluster": "GPU Cluster", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "KcatNet-3D", "label": "KcatNet-3D", "family": "C", "family_name": "C · 3D 结构", "cluster": "GPU Cluster", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}], "m2_enz100": [{"id": "MVKcat-ET", "label": "MVKcat-ET", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.5016555040430075, "PCC": 0.7091222712605586, "Spearman": 0.7055726328972468, "RMSE": 1.0700746168532003, "MAE": 0.7721636093176036, "within10x": 0.7141532495995954}, "tier3_primary": {"n": 2660, "R2": 0.5140064869883534, "PCC": 0.7193999276028904, "Spearman": 0.7226424322597361, "RMSE": 1.0789853695903244, "MAE": 0.8046686206797948, "within10x": 0.6887218045112782}, "tier4_gold_cand": {"n": 673, "R2": 0.5751053660287688, "PCC": 0.7600292435848359, "Spearman": 0.7761400574798581, "RMSE": 0.97142251877551, "MAE": 0.7084321518731047, "within10x": 0.7340267459138187}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.3114274669453564, "PCC": 0.5726808576283311, "Spearman": 0.5472350261723028, "RMSE": 1.1970264851057244, "MAE": 0.9156077561001238, "within10x": 0.6381340579710145}, "bin_lt80": {"n": 2983, "R2": 0.21993321584228642, "PCC": 0.49300589164747166, "Spearman": 0.4632488189074842, "RMSE": 1.3026192799032392, "MAE": 1.0109049423513201, "within10x": 0.589339591015756}, "bin_lt60": {"n": 2173, "R2": 0.20555667111855103, "PCC": 0.4851508372483216, "Spearman": 0.43566844734489474, "RMSE": 1.2887145915730354, "MAE": 1.0177250117979875, "within10x": 0.5803037275655776}, "bin_lt40": {"n": 970, "R2": 0.14708107817156146, "PCC": 0.47197058705312306, "Spearman": 0.3589693975236574, "RMSE": 1.265184537543967, "MAE": 1.0136176140760473, "within10x": 0.5835051546391753}, "bin_lt30": {"n": 222, "R2": -0.05521763673653357, "PCC": 0.2602882542949968, "Spearman": 0.20438778435808685, "RMSE": 1.505772484958822, "MAE": 1.226766616639962, "within10x": 0.4864864864864865}}, "m3_mutant_ranking": null}, {"id": "KinForm-H", "label": "KinForm-H", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.49889347240244697, "PCC": 0.7075853806215848, "Spearman": 0.7064342197201152, "RMSE": 1.0730359177414404, "MAE": 0.7685869284759684, "within10x": 0.7217398634409509}, "tier3_primary": {"n": 2660, "R2": 0.5062020607410733, "PCC": 0.712601476084458, "Spearman": 0.715583612365111, "RMSE": 1.0876144183697625, "MAE": 0.8113264892240862, "within10x": 0.6898496240601504}, "tier4_gold_cand": {"n": 673, "R2": 0.5629962073116357, "PCC": 0.7512646041775948, "Spearman": 0.7630931155921565, "RMSE": 0.9851676594693612, "MAE": 0.7178493517664368, "within10x": 0.736998514115899}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.3411752730924439, "PCC": 0.5925633718109535, "Spearman": 0.566227989727921, "RMSE": 1.1708839624298968, "MAE": 0.887929282760717, "within10x": 0.6585144927536232}, "bin_lt80": {"n": 2983, "R2": 0.2624419341589056, "PCC": 0.5271826018543795, "Spearman": 0.496789506935743, "RMSE": 1.266629846356491, "MAE": 0.976478999399147, "within10x": 0.6178343949044586}, "bin_lt60": {"n": 2173, "R2": 0.2458816142325031, "PCC": 0.515859740263651, "Spearman": 0.4501975325356968, "RMSE": 1.2555819080511224, "MAE": 0.9876685226265718, "within10x": 0.6079153244362633}, "bin_lt40": {"n": 970, "R2": 0.1567460499842086, "PCC": 0.46897249169288496, "Spearman": 0.35637176304453155, "RMSE": 1.2579958054140177, "MAE": 1.0045749084417654, "within10x": 0.6020618556701031}, "bin_lt30": {"n": 222, "R2": -0.11792614170924387, "PCC": 0.16883223977846804, "Spearman": 0.10579033169416431, "RMSE": 1.549868645034009, "MAE": 1.2802817795234325, "within10x": 0.4774774774774775}}, "m3_mutant_ranking": null}, {"id": "UniKP", "label": "UniKP", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "running", "status_text": "CPU 收尾中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CatPred", "label": "CatPred", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.4354845435576232, "PCC": 0.666614124287338, "Spearman": 0.657043644628314, "RMSE": 1.1389040780685005, "MAE": 0.8255315977301048, "within10x": 0.6939222793559808}, "tier3_primary": {"n": 2660, "R2": 0.4807324191924137, "PCC": 0.6956298556770001, "Spearman": 0.6842750673633062, "RMSE": 1.1153108430182237, "MAE": 0.8318678844801904, "within10x": 0.6842105263157895}, "tier4_gold_cand": {"n": 673, "R2": 0.4914553161007915, "PCC": 0.702398582415249, "Spearman": 0.6963743950940163, "RMSE": 1.0627524208444281, "MAE": 0.7880080235493298, "within10x": 0.7013372956909361}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.2913979985695132, "PCC": 0.5540647023330538, "Spearman": 0.5170619819924026, "RMSE": 1.214311476333437, "MAE": 0.9030654743525555, "within10x": 0.6512681159420289}, "bin_lt80": {"n": 2983, "R2": 0.20653099041615586, "PCC": 0.47909544578708446, "Spearman": 0.441152632024511, "RMSE": 1.3137616904129952, "MAE": 0.997020156271502, "within10x": 0.5977204156889038}, "bin_lt60": {"n": 2173, "R2": 0.20394087317514298, "PCC": 0.4847675574370301, "Spearman": 0.42363069128532155, "RMSE": 1.290024467684406, "MAE": 1.0051623001699102, "within10x": 0.5918085595950299}, "bin_lt40": {"n": 970, "R2": 0.1775579080300339, "PCC": 0.47332321081432954, "Spearman": 0.38636299300216065, "RMSE": 1.2423748908757175, "MAE": 0.9923814773732583, "within10x": 0.5752577319587628}, "bin_lt30": {"n": 222, "R2": -0.03005270862372167, "PCC": 0.32905640419935667, "Spearman": 0.30188389523289294, "RMSE": 1.487709240664418, "MAE": 1.2462153177989386, "within10x": 0.42792792792792794}}, "m3_mutant_ranking": null}, {"id": "OmniESI", "label": "OmniESI", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.4487698612566834, "PCC": 0.6768316683912542, "Spearman": 0.6671727461452986, "RMSE": 1.1254227932981788, "MAE": 0.8255231483740993, "within10x": 0.6931636179718452}, "tier3_primary": {"n": 2660, "R2": 0.47019552509367857, "PCC": 0.6921213186567389, "Spearman": 0.6756836899039146, "RMSE": 1.126569867266915, "MAE": 0.8510380340385337, "within10x": 0.6714285714285714}, "tier4_gold_cand": {"n": 673, "R2": 0.4417650336180864, "PCC": 0.6768444424578101, "Spearman": 0.6711019207489795, "RMSE": 1.1134636959126898, "MAE": 0.8266222443396535, "within10x": 0.6968796433878157}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.29118116326904475, "PCC": 0.5509747910930384, "Spearman": 0.5231297639710647, "RMSE": 1.214497254424113, "MAE": 0.9230043269030156, "within10x": 0.6313405797101449}, "bin_lt80": {"n": 2983, "R2": 0.2131842756798158, "PCC": 0.4756723557196675, "Spearman": 0.4510532841635539, "RMSE": 1.3082421102448738, "MAE": 1.0029131014482582, "within10x": 0.5940328528327188}, "bin_lt60": {"n": 2173, "R2": 0.21160731569242963, "PCC": 0.47167336946005994, "Spearman": 0.4254011912584085, "RMSE": 1.2837976532455126, "MAE": 1.0092792570933635, "within10x": 0.5858260469397146}, "bin_lt40": {"n": 970, "R2": 0.1250327418699263, "PCC": 0.3842972931754175, "Spearman": 0.3376142180768518, "RMSE": 1.2814329936636066, "MAE": 1.0096112578722547, "within10x": 0.5773195876288659}, "bin_lt30": {"n": 222, "R2": -0.13197631740792115, "PCC": 0.04625958884877658, "Spearman": 0.057354561844637275, "RMSE": 1.5595776643598307, "MAE": 1.2712601705967987, "within10x": 0.481981981981982}}, "m3_mutant_ranking": null}, {"id": "O2DENet-OmniESI", "label": "O²DENet + OmniESI", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "running", "status_text": "GPU 续训中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CatESO", "label": "CatESO (3B)", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "queued", "status_text": "排程接力中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "Interkcat", "label": "Interkcat", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "running", "status_text": "GPU 训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CataPro", "label": "CataPro", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.32361709303652253, "PCC": 0.571673306976964, "Spearman": 0.5668699867519409, "RMSE": 1.2466528702591693, "MAE": 0.9620129917482176, "within10x": 0.6135041726376127}, "tier3_primary": {"n": 2660, "R2": 0.36327488102367556, "PCC": 0.6118895820959858, "Spearman": 0.604709134256301, "RMSE": 1.2350265995418945, "MAE": 0.9682047242047735, "within10x": 0.5932330827067669}, "tier4_gold_cand": {"n": 673, "R2": 0.42669561678399626, "PCC": 0.6634522499101628, "Spearman": 0.6624089605496847, "RMSE": 1.1283924577618476, "MAE": 0.8829319594552413, "within10x": 0.637444279346211}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.20369870768451404, "PCC": 0.4815823010745505, "Spearman": 0.45684105765826155, "RMSE": 1.2872639959597936, "MAE": 1.0085245493704238, "within10x": 0.573822463768116}, "bin_lt80": {"n": 2983, "R2": 0.14506587321851028, "PCC": 0.4215161284532306, "Spearman": 0.3972099755748929, "RMSE": 1.363697158732937, "MAE": 1.0719593310431945, "within10x": 0.5407308079114985}, "bin_lt60": {"n": 2173, "R2": 0.14738945578182228, "PCC": 0.43162005307902246, "Spearman": 0.3741881967050076, "RMSE": 1.3350595392900184, "MAE": 1.0698209180462765, "within10x": 0.5315232397606995}, "bin_lt40": {"n": 970, "R2": 0.04489503880546464, "PCC": 0.3972497824619939, "Spearman": 0.3123678296646933, "RMSE": 1.3388303579164575, "MAE": 1.0743933720030834, "within10x": 0.5278350515463918}, "bin_lt30": {"n": 222, "R2": -0.25768527727976864, "PCC": 0.20636447253492027, "Spearman": 0.17788478021533913, "RMSE": 1.6438959474558685, "MAE": 1.392469742022647, "within10x": 0.35585585585585583}}, "m3_mutant_ranking": null}, {"id": "DLKcat", "label": "DLKcat", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.29597037093642975, "PCC": 0.5508638995151285, "Spearman": 0.537153130505683, "RMSE": 1.2718757813968558, "MAE": 0.9658097518675571, "within10x": 0.6142628340217483}, "tier3_primary": {"n": 2660, "R2": 0.33808681346583447, "PCC": 0.5825911087594521, "Spearman": 0.5680359606947778, "RMSE": 1.2592177483086875, "MAE": 0.9773418784889019, "within10x": 0.5958646616541353}, "tier4_gold_cand": {"n": 673, "R2": 0.3887504716129586, "PCC": 0.6347397742205483, "Spearman": 0.6117047991154546, "RMSE": 1.1651365121828767, "MAE": 0.9052386144459336, "within10x": 0.62555720653789}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.08949294816282627, "PCC": 0.3837638324199898, "Spearman": 0.36053106243460264, "RMSE": 1.376482102918128, "MAE": 1.0703365888634568, "within10x": 0.5538949275362319}, "bin_lt80": {"n": 2983, "R2": 0.02723451556526879, "PCC": 0.3126342684660906, "Spearman": 0.30385555651225854, "RMSE": 1.4546405344194742, "MAE": 1.1354052151700686, "within10x": 0.5293328863560174}, "bin_lt60": {"n": 2173, "R2": 0.0009982090598189552, "PCC": 0.30513680389938985, "Spearman": 0.2732799399742997, "RMSE": 1.4451349953272616, "MAE": 1.150343064145118, "within10x": 0.5154164749194662}, "bin_lt40": {"n": 970, "R2": -0.09367398897645085, "PCC": 0.2674523657898225, "Spearman": 0.23112693472507143, "RMSE": 1.4326626623974892, "MAE": 1.1340239462488995, "within10x": 0.5257731958762887}, "bin_lt30": {"n": 222, "R2": -0.29187177558062527, "PCC": 0.07056621916595718, "Spearman": -0.024954988506990725, "RMSE": 1.6660884026061513, "MAE": 1.3425233816547755, "within10x": 0.42342342342342343}}, "m3_mutant_ranking": null}, {"id": "ERBA-E5-3B", "label": "ERBA (E5 · 3B)", "family": "C", "family_name": "C · 3D 结构", "cluster": "GPU Cluster", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "KcatNet-3D", "label": "KcatNet-3D", "family": "C", "family_name": "C · 3D 结构", "cluster": "GPU Cluster", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}], "m3_seq40": [{"id": "MVKcat-ET", "label": "MVKcat-ET", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.14669895625202467, "PCC": 0.38925361890579047, "Spearman": 0.3602805513820145, "RMSE": 1.34394484943865, "MAE": 1.038650452460727, "within10x": 0.579397672826831}, "tier3_primary": {"n": 2077, "R2": 0.13773796229359692, "PCC": 0.3741452185657436, "Spearman": 0.34904365917426167, "RMSE": 1.298212946597518, "MAE": 0.994948631017989, "within10x": 0.6157920077034184}, "tier4_gold_cand": {"n": 510, "R2": -0.08033591721243516, "PCC": 0.15295555139746925, "Spearman": 0.14924564762460932, "RMSE": 1.2302391154126429, "MAE": 0.9573051950134376, "within10x": 0.6078431372549019}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.017619204661103463, "median_spearman_rho": 0.0, "mean_ndcg_at_3": 0.5812987623561917, "delta_sign_acc": 0.5020891364902507, "delta_pcc": 0.02091612009790853, "delta_rmse": 1.1634767476886407}}, {"id": "KinForm-H", "label": "KinForm-H", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.1480592618566967, "PCC": 0.3903900235131335, "Spearman": 0.3414505176479553, "RMSE": 1.3428731849242257, "MAE": 1.0532868747020767, "within10x": 0.5650239561943874}, "tier3_primary": {"n": 2077, "R2": 0.12520450496418556, "PCC": 0.36171050225109463, "Spearman": 0.30531724072150107, "RMSE": 1.3076140302394357, "MAE": 1.022129130833465, "within10x": 0.5729417428984112}, "tier4_gold_cand": {"n": 510, "R2": -0.007648537443608383, "PCC": 0.2151521820328291, "Spearman": 0.21829612723020816, "RMSE": 1.1881319187426997, "MAE": 0.9155622998361806, "within10x": 0.6294117647058823}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.06638053468232738, "median_spearman_rho": 0.03211144314951885, "mean_ndcg_at_3": 0.5710213670323439, "delta_sign_acc": 0.5111420612813371, "delta_pcc": -0.07966346694727655, "delta_rmse": 1.177432851039301}}, {"id": "UniKP", "label": "UniKP", "family": "A", "family_name": "A · 表征+树", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.15043598985483242, "PCC": 0.40938544517495606, "Spearman": 0.3883132660686193, "RMSE": 1.3409987156911687, "MAE": 1.0355484294458726, "within10x": 0.5770020533880903}, "tier3_primary": {"n": 2077, "R2": 0.13709723706018917, "PCC": 0.38884972176545435, "Spearman": 0.3773010238850899, "RMSE": 1.298695191722685, "MAE": 0.9913447717597957, "within10x": 0.6013480982185845}, "tier4_gold_cand": {"n": 510, "R2": -0.007420789494797964, "PCC": 0.197252259029897, "Spearman": 0.181685092407155, "RMSE": 1.18799764082288, "MAE": 0.9158506467200861, "within10x": 0.611764705882353}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.11905382336457669, "median_spearman_rho": 0.19999999999999998, "mean_ndcg_at_3": 0.609274018863293, "delta_sign_acc": 0.5759052924791086, "delta_pcc": 0.10483361609875645, "delta_rmse": 1.1650953848344634}}, {"id": "CatPred", "label": "CatPred", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.054946518826628266, "PCC": 0.2929475482603044, "Spearman": 0.2602757111816541, "RMSE": 1.414355233832992, "MAE": 1.0965880425181236, "within10x": 0.5493953912845083}, "tier3_primary": {"n": 2077, "R2": 0.03412624364178851, "PCC": 0.27663310611440695, "Spearman": 0.27205436264447214, "RMSE": 1.3739992189767887, "MAE": 1.0465528766721282, "within10x": 0.5816080885893115}, "tier4_gold_cand": {"n": 510, "R2": -0.15800694169450713, "PCC": 0.16037789432369906, "Spearman": 0.22091280688733037, "RMSE": 1.2736957660752342, "MAE": 0.96313945735903, "within10x": 0.6254901960784314}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": -0.05129152762977916, "median_spearman_rho": 0.0, "mean_ndcg_at_3": 0.5310457344783663, "delta_sign_acc": 0.5362116991643454, "delta_pcc": -0.006955937264479893, "delta_rmse": 1.1713629047648235}}, {"id": "OmniESI", "label": "OmniESI", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.05797065475051466, "PCC": 0.3090989033171606, "Spearman": 0.271283840928162, "RMSE": 1.4120904785758328, "MAE": 1.108014889082426, "within10x": 0.5422085329682865}, "tier3_primary": {"n": 2077, "R2": 0.006882393260094655, "PCC": 0.25809063040220453, "Spearman": 0.22344106024748722, "RMSE": 1.3932422744185458, "MAE": 1.085686012328742, "within10x": 0.561386615310544}, "tier4_gold_cand": {"n": 510, "R2": -0.18344042093195512, "PCC": 0.17333964081279604, "Spearman": 0.11601968603222318, "RMSE": 1.287606982481273, "MAE": 1.0241084662994546, "within10x": 0.5549019607843138}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.10354496069748693, "median_spearman_rho": 0.13939393939393938, "mean_ndcg_at_3": 0.5902727179724708, "delta_sign_acc": 0.6183844011142061, "delta_pcc": 0.14512416081013269, "delta_rmse": 1.1241202819024994}}, {"id": "O2DENet-OmniESI", "label": "O²DENet + OmniESI", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "running", "status_text": "GPU 训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CatESO", "label": "CatESO (3B)", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "queued", "status_text": "排程接力中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "Interkcat", "label": "Interkcat", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "running", "status_text": "GPU 训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "CataPro", "label": "CataPro", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.18205845730980585, "PCC": 0.4351302281225394, "Spearman": 0.4147360883612416, "RMSE": 1.3158047260359194, "MAE": 1.015002114030552, "within10x": 0.592972849646361}, "tier3_primary": {"n": 2077, "R2": 0.12680844837954286, "PCC": 0.3887776027022861, "Spearman": 0.37189469448730367, "RMSE": 1.3064147206984424, "MAE": 1.0054390101853137, "within10x": 0.601829561868079}, "tier4_gold_cand": {"n": 510, "R2": -0.07079571696378051, "PCC": 0.21272877628442174, "Spearman": 0.22783332525448138, "RMSE": 1.2247950894103636, "MAE": 0.9253597798448785, "within10x": 0.6431372549019608}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.11561212820586385, "median_spearman_rho": 0.2, "mean_ndcg_at_3": 0.59567330784897, "delta_sign_acc": 0.5710306406685237, "delta_pcc": 0.12886334789744586, "delta_rmse": 1.1494106198309972}}, {"id": "DLKcat", "label": "DLKcat", "family": "B", "family_name": "B · 深度学习", "cluster": "GPU Cluster", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.06840006231392581, "PCC": 0.29294092725027115, "Spearman": 0.2797473481704627, "RMSE": 1.4042519454203728, "MAE": 1.0898786339182438, "within10x": 0.5561259411362081}, "tier3_primary": {"n": 2077, "R2": 0.07391458482882807, "PCC": 0.30555389363525587, "Spearman": 0.2787109406416082, "RMSE": 1.3454012446611028, "MAE": 1.0334531231147288, "within10x": 0.5897929706307173}, "tier4_gold_cand": {"n": 510, "R2": -0.1996865693548373, "PCC": 0.13940026613571005, "Spearman": 0.11088342862670586, "RMSE": 1.2964149250216825, "MAE": 1.0173083502810927, "within10x": 0.5568627450980392}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.05100183278354458, "median_spearman_rho": 0.0, "mean_ndcg_at_3": 0.5683863244739821, "delta_sign_acc": 0.15181058495821728, "delta_pcc": -0.0534390952358837, "delta_rmse": 1.1714889477579178}}, {"id": "ERBA-E5-3B", "label": "ERBA (E5 · 3B)", "family": "C", "family_name": "C · 3D 结构", "cluster": "GPU Cluster", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}, {"id": "KcatNet-3D", "label": "KcatNet-3D", "family": "C", "family_name": "C · 3D 结构", "cluster": "GPU Cluster", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null}]}, "zoo": [{"fam": "A", "fam_label": "A · 预训练表征 + 树", "model": "MVKcat-ET", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "全长 ProtT5-XL + 28 维序列理化描述符", "mol": ". 拼接全底物 SMILES → Morgan 指纹 + 11 理化描述符", "col": "all_substrate_smiles (97.6%)"}, {"fam": "A", "fam_label": "A · 预训练表征 + 树", "model": "KinForm-H", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ProtT5 + ESM-2 650M + ESM-C 600M + Pseq2Sites 位点加权", "mol": ". 拼接全底物 SMILES → SMILES-Transformer", "col": "all_substrate_smiles (97.6%)"}, {"fam": "A", "fam_label": "A · 预训练表征 + 树", "model": "UniKP", "wave": "Wave-1", "status_key": "running", "status_text": "M3 已完 · M1/M2 进行中", "prot": "ProtT5-XL", "mol": ". 拼接全底物 SMILES → SMILES-Transformer", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "CatPred", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ESM-2 650M + 序列注意力分支", "mol": "全部底物多组分分子图 (D-MPNN)", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "CataPro", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ProtT5-XL", "mol": ". 拼接全底物 SMILES → MolT5 + MACCS", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "DLKcat", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "全长三肽 3-mer CNN（GPU 适配版）", "mol": ". 拼接全底物多组分分子图 (GNN)", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "OmniESI", "wave": "Wave-1", "status_key": "running", "status_text": "M2/M3 已完 · M1 进行中", "prot": "ESM-2 650M", "mol": "全部底物多组分分子图（双向交互）", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "O²DENet + OmniESI", "wave": "Wave-1", "status_key": "running", "status_text": "M1/M2/M3 GPU 训练中", "prot": "ESM-2 650M（+10% 残基掩码增强）", "mol": "全部底物多组分分子图（+5% 原子掩码）", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "Interkcat", "wave": "Wave-1", "status_key": "running", "status_text": "M1/M2/M3 3 卡训练中", "prot": "ESM-2 150M（解冻顶 2 层 + 双向交叉注意力）", "mol": "已核源码：支持 . 拼接全底物多组分分子图 (RDKit)", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "CatESO (3B)", "wave": "Wave-1", "status_key": "queued", "status_text": "已排程接力", "prot": "ESM-2 3B", "mol": "全部底物多组分分子图", "col": "all_substrate_smiles (97.6%)"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "ERBA (E5 · 3B)", "wave": "Wave-1", "status_key": "queued", "status_text": "已排程 (3B 特征已完)", "prot": "ESM-2 3B (LoRA) + FPocket 4.0 单体 3D 活性口袋 E-GNN (MRCA + G-MoE + ESDA)", "mol": "全部底物多组分分子图 (D-MPNN + 1024-bit Morgan)", "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "KcatNet-3D", "wave": "Wave-1", "status_key": "queued", "status_text": "已排程 (特征提取中)", "prot": "ProtT5-XL + ESM-2 650M + 真实 3D PDB 8Å Cα 残基接触图 PNA", "mol": "已核源码：支持 . 拼接全底物 RDKit 43 维原子图 + SMILES-Trfm", "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "EnzymePlex", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 扩展", "prot": "蛋白序列 + 单体 3D 结构/口袋（直接复用 34,905 3D 资产）", "mol": "全底物 SMILES 图表征", "col": "all_substrate_smiles + 3D/FPocket 资产"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "GraphKcat", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 复合物专项", "prot": "复合物 3D（蛋白+配体对接如 Chai-1 / Boltz-2）+ pH/T", "mol": "单底物 3D 配体坐标 + SMILES", "col": "复合物对接子集（后续专项）"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "UniKineG", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 复合物专项", "prot": "ESM-2 + GVP + 分子对接统一 3D 坐标", "mol": "单底物 3D 配体坐标 + SMILES", "col": "复合物对接子集（后续专项）"}, {"fam": "D", "fam_label": "D · 完整反应感知", "model": "PMAK", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 完整反应子榜", "prot": "ProtT5（残基感知注意力）", "mol": "完整有向反应 SMILES（底物 >> 产物）→ RXNFP", "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"}, {"fam": "D", "fam_label": "D · 完整反应感知", "model": "MCKcat", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 完整反应子榜", "prot": "ProtT5-XL（双向交叉注意力）", "mol": "完整有向反应 SMILES（底物 >> 产物）→ RXNFP", "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"}, {"fam": "D", "fam_label": "D · 完整反应感知", "model": "TurNuP", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 完整反应子榜", "prot": "微调 ESM-1b", "mol": "完整有向反应 SMILES（底物 >> 产物）→ DRFP 差分指纹", "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"}]};
+  const W1_DATA = window.ebWaveSnapshot = {"updated_at": "2026-12-27 17:55", "completed_count": 23, "total_wave1": 36, "splits": {"m1_random": [{"id": "MVKcat-ET", "label": "MVKcat-ET", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.7351993352680247, "PCC": 0.8577939050665645, "Spearman": 0.8585576987342353, "RMSE": 0.7719171113007034, "MAE": 0.47679697928365894, "within10x": 0.8603443800294194}, "tier3_primary": {"n": 2451, "R2": 0.7889096373650908, "PCC": 0.8882490761798529, "Spearman": 0.8865475633093229, "RMSE": 0.6952688923649208, "MAE": 0.4027284600976661, "within10x": 0.8861689106487148}, "tier4_gold_cand": {"n": 532, "R2": 0.8231923914489006, "PCC": 0.9089821935280609, "Spearman": 0.8937592390638084, "RMSE": 0.619103216593913, "MAE": 0.32218243134212565, "within10x": 0.9154135338345865}, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "KinForm-H", "label": "KinForm-H", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.7346009330735332, "PCC": 0.8572503207058375, "Spearman": 0.8546571585403457, "RMSE": 0.7727888164866962, "MAE": 0.4988092068946197, "within10x": 0.859392575928009}, "tier3_primary": {"n": 2451, "R2": 0.7611810287120617, "PCC": 0.8724727045586509, "Spearman": 0.8689929602138164, "RMSE": 0.7395252506738267, "MAE": 0.4726988261091628, "within10x": 0.8739290085679314}, "tier4_gold_cand": {"n": 532, "R2": 0.8102973100158704, "PCC": 0.9013208062127845, "Spearman": 0.8828837251150383, "RMSE": 0.6412824135120196, "MAE": 0.37928682052883383, "within10x": 0.9078947368421053}, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "UniKP", "label": "UniKP", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.7224263000724189, "PCC": 0.8509761297917402, "Spearman": 0.8504705074424502, "RMSE": 0.7903151183499147, "MAE": 0.5272443859379381, "within10x": 0.8493553690404084}, "tier3_primary": {"n": 2451, "R2": 0.7518877676138526, "PCC": 0.8685249901356304, "Spearman": 0.8692637821724468, "RMSE": 0.7537766566072435, "MAE": 0.501488124216329, "within10x": 0.8669930640554876}, "tier4_gold_cand": {"n": 532, "R2": 0.8134238649830982, "PCC": 0.9033251722639194, "Spearman": 0.886313232044864, "RMSE": 0.6359758604108648, "MAE": 0.39861727192775587, "within10x": 0.9078947368421053}, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "CatPred", "label": "CatPred", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.6140597538376692, "PCC": 0.7861261639377394, "Spearman": 0.7809385870277055, "RMSE": 0.9319039819198581, "MAE": 0.6432391955914097, "within10x": 0.791641429436705}, "tier3_primary": {"n": 2451, "R2": 0.6726621303442113, "PCC": 0.8207910167711996, "Spearman": 0.8130698344687212, "RMSE": 0.8657982855961067, "MAE": 0.5966870734815407, "within10x": 0.8155854753161975}, "tier4_gold_cand": {"n": 532, "R2": 0.6724383592586368, "PCC": 0.822084481377256, "Spearman": 0.7822728426567879, "RMSE": 0.8426730491828666, "MAE": 0.591134554864639, "within10x": 0.8139097744360902}, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "OmniESI", "label": "OmniESI", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.6413868328306167, "PCC": 0.802108217031309, "Spearman": 0.7962373503870263, "RMSE": 0.8983058923603547, "MAE": 0.6350514641797881, "within10x": 0.8064376568313576}, "tier3_primary": {"n": 2451, "R2": 0.6881452010529296, "PCC": 0.8297615929401296, "Spearman": 0.8237648250498012, "RMSE": 0.845074138695154, "MAE": 0.5998831869166127, "within10x": 0.8294573643410853}, "tier4_gold_cand": {"n": 532, "R2": 0.7150512785560517, "PCC": 0.8468737932138026, "Spearman": 0.8300466828194429, "RMSE": 0.7859518521411375, "MAE": 0.5597250466651884, "within10x": 0.8402255639097744}, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "O2DENet-OmniESI", "label": "O²DENet + OmniESI", "family": "B", "family_name": "B · 深度学习", "status": "running", "status_text": "训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "CatESO", "label": "CatESO (3B)", "family": "B", "family_name": "B · 深度学习", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "Interkcat", "label": "Interkcat", "family": "B", "family_name": "B · 深度学习", "status": "running", "status_text": "训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "CataPro", "label": "CataPro", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.34453878884692113, "PCC": 0.5878045341442042, "Spearman": 0.5852020727355477, "RMSE": 1.2144639582476466, "MAE": 0.9281741789621094, "within10x": 0.6304404257160162}, "tier3_primary": {"n": 2451, "R2": 0.3932004923279093, "PCC": 0.6300740727117603, "Spearman": 0.6133855164422928, "RMSE": 1.178802927035597, "MAE": 0.9114951371573401, "within10x": 0.6389228886168911}, "tier4_gold_cand": {"n": 532, "R2": 0.42105492968594616, "PCC": 0.6546447448864261, "Spearman": 0.6271174999303722, "RMSE": 1.1202920796006535, "MAE": 0.8509848028546543, "within10x": 0.693609022556391}, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "DLKcat", "label": "DLKcat", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11557, "R2": 0.22344784405419693, "PCC": 0.4801230509601168, "Spearman": 0.4555704148495864, "RMSE": 1.3218934405735092, "MAE": 1.0114027770811869, "within10x": 0.5869170199878861}, "tier3_primary": {"n": 2451, "R2": 0.2987608066174883, "PCC": 0.5473130768137086, "Spearman": 0.5039076170762501, "RMSE": 1.2672190308367224, "MAE": 0.9762948133920301, "within10x": 0.6017951856385149}, "tier4_gold_cand": {"n": 532, "R2": 0.3305302512831124, "PCC": 0.576027333820492, "Spearman": 0.4820069832229797, "RMSE": 1.2046976525381792, "MAE": 0.9362250759819637, "within10x": 0.6240601503759399}, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "ERBA-E5-3B", "label": "ERBA (E5 · 3B)", "family": "C", "family_name": "C · 3D 结构", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "KcatNet-3D", "label": "KcatNet-3D", "family": "C", "family_name": "C · 3D 结构", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}], "m2_enz100": [{"id": "MVKcat-ET", "label": "MVKcat-ET", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.5016555040430075, "PCC": 0.7091222712605586, "Spearman": 0.7055726328972468, "RMSE": 1.0700746168532003, "MAE": 0.7721636093176036, "within10x": 0.7141532495995954}, "tier3_primary": {"n": 2660, "R2": 0.5140064869883534, "PCC": 0.7193999276028904, "Spearman": 0.7226424322597361, "RMSE": 1.0789853695903244, "MAE": 0.8046686206797948, "within10x": 0.6887218045112782}, "tier4_gold_cand": {"n": 673, "R2": 0.5751053660287688, "PCC": 0.7600292435848359, "Spearman": 0.7761400574798581, "RMSE": 0.97142251877551, "MAE": 0.7084321518731047, "within10x": 0.7340267459138187}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.3114274669453564, "PCC": 0.5726808576283311, "Spearman": 0.5472350261723028, "RMSE": 1.1970264851057244, "MAE": 0.9156077561001238, "within10x": 0.6381340579710145}, "bin_lt80": {"n": 2983, "R2": 0.21993321584228642, "PCC": 0.49300589164747166, "Spearman": 0.4632488189074842, "RMSE": 1.3026192799032392, "MAE": 1.0109049423513201, "within10x": 0.589339591015756}, "bin_lt60": {"n": 2173, "R2": 0.20555667111855103, "PCC": 0.4851508372483216, "Spearman": 0.43566844734489474, "RMSE": 1.2887145915730354, "MAE": 1.0177250117979875, "within10x": 0.5803037275655776}, "bin_lt40": {"n": 970, "R2": 0.14708107817156146, "PCC": 0.47197058705312306, "Spearman": 0.3589693975236574, "RMSE": 1.265184537543967, "MAE": 1.0136176140760473, "within10x": 0.5835051546391753}, "bin_lt30": {"n": 222, "R2": -0.05521763673653357, "PCC": 0.2602882542949968, "Spearman": 0.20438778435808685, "RMSE": 1.505772484958822, "MAE": 1.226766616639962, "within10x": 0.4864864864864865}}, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "KinForm-H", "label": "KinForm-H", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.49889347240244697, "PCC": 0.7075853806215848, "Spearman": 0.7064342197201152, "RMSE": 1.0730359177414404, "MAE": 0.7685869284759684, "within10x": 0.7217398634409509}, "tier3_primary": {"n": 2660, "R2": 0.5062020607410733, "PCC": 0.712601476084458, "Spearman": 0.715583612365111, "RMSE": 1.0876144183697625, "MAE": 0.8113264892240862, "within10x": 0.6898496240601504}, "tier4_gold_cand": {"n": 673, "R2": 0.5629962073116357, "PCC": 0.7512646041775948, "Spearman": 0.7630931155921565, "RMSE": 0.9851676594693612, "MAE": 0.7178493517664368, "within10x": 0.736998514115899}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.3411752730924439, "PCC": 0.5925633718109535, "Spearman": 0.566227989727921, "RMSE": 1.1708839624298968, "MAE": 0.887929282760717, "within10x": 0.6585144927536232}, "bin_lt80": {"n": 2983, "R2": 0.2624419341589056, "PCC": 0.5271826018543795, "Spearman": 0.496789506935743, "RMSE": 1.266629846356491, "MAE": 0.976478999399147, "within10x": 0.6178343949044586}, "bin_lt60": {"n": 2173, "R2": 0.2458816142325031, "PCC": 0.515859740263651, "Spearman": 0.4501975325356968, "RMSE": 1.2555819080511224, "MAE": 0.9876685226265718, "within10x": 0.6079153244362633}, "bin_lt40": {"n": 970, "R2": 0.1567460499842086, "PCC": 0.46897249169288496, "Spearman": 0.35637176304453155, "RMSE": 1.2579958054140177, "MAE": 1.0045749084417654, "within10x": 0.6020618556701031}, "bin_lt30": {"n": 222, "R2": -0.11792614170924387, "PCC": 0.16883223977846804, "Spearman": 0.10579033169416431, "RMSE": 1.549868645034009, "MAE": 1.2802817795234325, "within10x": 0.4774774774774775}}, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "UniKP", "label": "UniKP", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.4988886734575343, "PCC": 0.7074276522362695, "Spearman": 0.7048070395185195, "RMSE": 1.0730410557985663, "MAE": 0.777382557125015, "within10x": 0.7133102925061114}, "tier3_primary": {"n": 2660, "R2": 0.4974843785816213, "PCC": 0.7091888664116358, "Spearman": 0.712561550588822, "RMSE": 1.0971729787630329, "MAE": 0.826335681636284, "within10x": 0.6830827067669173}, "tier4_gold_cand": {"n": 673, "R2": 0.5792205875758695, "PCC": 0.7630819851438632, "Spearman": 0.7718034172264432, "RMSE": 0.9667068254833344, "MAE": 0.7177682066087046, "within10x": 0.7280832095096582}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.3145082564893822, "PCC": 0.5808141095112263, "Spearman": 0.5575181390956008, "RMSE": 1.1943456339967282, "MAE": 0.9198288081264755, "within10x": 0.6313405797101449}, "bin_lt80": {"n": 2983, "R2": 0.2323781110153873, "PCC": 0.5216580893240165, "Spearman": 0.48984758512315746, "RMSE": 1.2921867518328913, "MAE": 1.0092924721179686, "within10x": 0.5869929601072745}, "bin_lt60": {"n": 2173, "R2": 0.2148802433253082, "PCC": 0.5110848880910522, "Spearman": 0.44901621026073696, "RMSE": 1.2811301077572597, "MAE": 1.0196692396410887, "within10x": 0.5766221813161528}, "bin_lt40": {"n": 970, "R2": 0.13085067805035744, "PCC": 0.47428245621713794, "Spearman": 0.35729316914420833, "RMSE": 1.2771655597447302, "MAE": 1.0255392973605535, "within10x": 0.5773195876288659}, "bin_lt30": {"n": 222, "R2": -0.05241604409625977, "PCC": 0.2931738656475769, "Spearman": 0.26577256299672275, "RMSE": 1.5037722507190652, "MAE": 1.2365010203689404, "within10x": 0.46846846846846846}}, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "CatPred", "label": "CatPred", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.4354845435576232, "PCC": 0.666614124287338, "Spearman": 0.657043644628314, "RMSE": 1.1389040780685005, "MAE": 0.8255315977301048, "within10x": 0.6939222793559808}, "tier3_primary": {"n": 2660, "R2": 0.4807324191924137, "PCC": 0.6956298556770001, "Spearman": 0.6842750673633062, "RMSE": 1.1153108430182237, "MAE": 0.8318678844801904, "within10x": 0.6842105263157895}, "tier4_gold_cand": {"n": 673, "R2": 0.4914553161007915, "PCC": 0.702398582415249, "Spearman": 0.6963743950940163, "RMSE": 1.0627524208444281, "MAE": 0.7880080235493298, "within10x": 0.7013372956909361}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.2913979985695132, "PCC": 0.5540647023330538, "Spearman": 0.5170619819924026, "RMSE": 1.214311476333437, "MAE": 0.9030654743525555, "within10x": 0.6512681159420289}, "bin_lt80": {"n": 2983, "R2": 0.20653099041615586, "PCC": 0.47909544578708446, "Spearman": 0.441152632024511, "RMSE": 1.3137616904129952, "MAE": 0.997020156271502, "within10x": 0.5977204156889038}, "bin_lt60": {"n": 2173, "R2": 0.20394087317514298, "PCC": 0.4847675574370301, "Spearman": 0.42363069128532155, "RMSE": 1.290024467684406, "MAE": 1.0051623001699102, "within10x": 0.5918085595950299}, "bin_lt40": {"n": 970, "R2": 0.1775579080300339, "PCC": 0.47332321081432954, "Spearman": 0.38636299300216065, "RMSE": 1.2423748908757175, "MAE": 0.9923814773732583, "within10x": 0.5752577319587628}, "bin_lt30": {"n": 222, "R2": -0.03005270862372167, "PCC": 0.32905640419935667, "Spearman": 0.30188389523289294, "RMSE": 1.487709240664418, "MAE": 1.2462153177989386, "within10x": 0.42792792792792794}}, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "OmniESI", "label": "OmniESI", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.4487698612566834, "PCC": 0.6768316683912542, "Spearman": 0.6671727461452986, "RMSE": 1.1254227932981788, "MAE": 0.8255231483740993, "within10x": 0.6931636179718452}, "tier3_primary": {"n": 2660, "R2": 0.47019552509367857, "PCC": 0.6921213186567389, "Spearman": 0.6756836899039146, "RMSE": 1.126569867266915, "MAE": 0.8510380340385337, "within10x": 0.6714285714285714}, "tier4_gold_cand": {"n": 673, "R2": 0.4417650336180864, "PCC": 0.6768444424578101, "Spearman": 0.6711019207489795, "RMSE": 1.1134636959126898, "MAE": 0.8266222443396535, "within10x": 0.6968796433878157}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.29118116326904475, "PCC": 0.5509747910930384, "Spearman": 0.5231297639710647, "RMSE": 1.214497254424113, "MAE": 0.9230043269030156, "within10x": 0.6313405797101449}, "bin_lt80": {"n": 2983, "R2": 0.2131842756798158, "PCC": 0.4756723557196675, "Spearman": 0.4510532841635539, "RMSE": 1.3082421102448738, "MAE": 1.0029131014482582, "within10x": 0.5940328528327188}, "bin_lt60": {"n": 2173, "R2": 0.21160731569242963, "PCC": 0.47167336946005994, "Spearman": 0.4254011912584085, "RMSE": 1.2837976532455126, "MAE": 1.0092792570933635, "within10x": 0.5858260469397146}, "bin_lt40": {"n": 970, "R2": 0.1250327418699263, "PCC": 0.3842972931754175, "Spearman": 0.3376142180768518, "RMSE": 1.2814329936636066, "MAE": 1.0096112578722547, "within10x": 0.5773195876288659}, "bin_lt30": {"n": 222, "R2": -0.13197631740792115, "PCC": 0.04625958884877658, "Spearman": 0.057354561844637275, "RMSE": 1.5595776643598307, "MAE": 1.2712601705967987, "within10x": 0.481981981981982}}, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "O2DENet-OmniESI", "label": "O²DENet + OmniESI", "family": "B", "family_name": "B · 深度学习", "status": "running", "status_text": "训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "CatESO", "label": "CatESO (3B)", "family": "B", "family_name": "B · 深度学习", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "Interkcat", "label": "Interkcat", "family": "B", "family_name": "B · 深度学习", "status": "running", "status_text": "训练中", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "CataPro", "label": "CataPro", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.32361709303652253, "PCC": 0.571673306976964, "Spearman": 0.5668699867519409, "RMSE": 1.2466528702591693, "MAE": 0.9620129917482176, "within10x": 0.6135041726376127}, "tier3_primary": {"n": 2660, "R2": 0.36327488102367556, "PCC": 0.6118895820959858, "Spearman": 0.604709134256301, "RMSE": 1.2350265995418945, "MAE": 0.9682047242047735, "within10x": 0.5932330827067669}, "tier4_gold_cand": {"n": 673, "R2": 0.42669561678399626, "PCC": 0.6634522499101628, "Spearman": 0.6624089605496847, "RMSE": 1.1283924577618476, "MAE": 0.8829319594552413, "within10x": 0.637444279346211}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.20369870768451404, "PCC": 0.4815823010745505, "Spearman": 0.45684105765826155, "RMSE": 1.2872639959597936, "MAE": 1.0085245493704238, "within10x": 0.573822463768116}, "bin_lt80": {"n": 2983, "R2": 0.14506587321851028, "PCC": 0.4215161284532306, "Spearman": 0.3972099755748929, "RMSE": 1.363697158732937, "MAE": 1.0719593310431945, "within10x": 0.5407308079114985}, "bin_lt60": {"n": 2173, "R2": 0.14738945578182228, "PCC": 0.43162005307902246, "Spearman": 0.3741881967050076, "RMSE": 1.3350595392900184, "MAE": 1.0698209180462765, "within10x": 0.5315232397606995}, "bin_lt40": {"n": 970, "R2": 0.04489503880546464, "PCC": 0.3972497824619939, "Spearman": 0.3123678296646933, "RMSE": 1.3388303579164575, "MAE": 1.0743933720030834, "within10x": 0.5278350515463918}, "bin_lt30": {"n": 222, "R2": -0.25768527727976864, "PCC": 0.20636447253492027, "Spearman": 0.17788478021533913, "RMSE": 1.6438959474558685, "MAE": 1.392469742022647, "within10x": 0.35585585585585583}}, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "DLKcat", "label": "DLKcat", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 11863, "R2": 0.29597037093642975, "PCC": 0.5508638995151285, "Spearman": 0.537153130505683, "RMSE": 1.2718757813968558, "MAE": 0.9658097518675571, "within10x": 0.6142628340217483}, "tier3_primary": {"n": 2660, "R2": 0.33808681346583447, "PCC": 0.5825911087594521, "Spearman": 0.5680359606947778, "RMSE": 1.2592177483086875, "MAE": 0.9773418784889019, "within10x": 0.5958646616541353}, "tier4_gold_cand": {"n": 673, "R2": 0.3887504716129586, "PCC": 0.6347397742205483, "Spearman": 0.6117047991154546, "RMSE": 1.1651365121828767, "MAE": 0.9052386144459336, "within10x": 0.62555720653789}, "m2_multibin": {"bin_lt99": {"n": 4416, "R2": 0.08949294816282627, "PCC": 0.3837638324199898, "Spearman": 0.36053106243460264, "RMSE": 1.376482102918128, "MAE": 1.0703365888634568, "within10x": 0.5538949275362319}, "bin_lt80": {"n": 2983, "R2": 0.02723451556526879, "PCC": 0.3126342684660906, "Spearman": 0.30385555651225854, "RMSE": 1.4546405344194742, "MAE": 1.1354052151700686, "within10x": 0.5293328863560174}, "bin_lt60": {"n": 2173, "R2": 0.0009982090598189552, "PCC": 0.30513680389938985, "Spearman": 0.2732799399742997, "RMSE": 1.4451349953272616, "MAE": 1.150343064145118, "within10x": 0.5154164749194662}, "bin_lt40": {"n": 970, "R2": -0.09367398897645085, "PCC": 0.2674523657898225, "Spearman": 0.23112693472507143, "RMSE": 1.4326626623974892, "MAE": 1.1340239462488995, "within10x": 0.5257731958762887}, "bin_lt30": {"n": 222, "R2": -0.29187177558062527, "PCC": 0.07056621916595718, "Spearman": -0.024954988506990725, "RMSE": 1.6660884026061513, "MAE": 1.3425233816547755, "within10x": 0.42342342342342343}}, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "ERBA-E5-3B", "label": "ERBA (E5 · 3B)", "family": "C", "family_name": "C · 3D 结构", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "KcatNet-3D", "label": "KcatNet-3D", "family": "C", "family_name": "C · 3D 结构", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}], "m3_seq40": [{"id": "MVKcat-ET", "label": "MVKcat-ET", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.14669895625202467, "PCC": 0.38925361890579047, "Spearman": 0.3602805513820145, "RMSE": 1.34394484943865, "MAE": 1.038650452460727, "within10x": 0.579397672826831}, "tier3_primary": {"n": 2077, "R2": 0.13773796229359692, "PCC": 0.3741452185657436, "Spearman": 0.34904365917426167, "RMSE": 1.298212946597518, "MAE": 0.994948631017989, "within10x": 0.6157920077034184}, "tier4_gold_cand": {"n": 510, "R2": -0.08033591721243516, "PCC": 0.15295555139746925, "Spearman": 0.14924564762460932, "RMSE": 1.2302391154126429, "MAE": 0.9573051950134376, "within10x": 0.6078431372549019}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.017619204661103463, "median_spearman_rho": 0.0, "mean_ndcg_at_3": 0.5812987623561917, "delta_sign_acc": 0.5020891364902507, "delta_pcc": 0.02091612009790853, "delta_rmse": 1.1634767476886407}, "wave": "Wave-1"}, {"id": "KinForm-H", "label": "KinForm-H", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.1480592618566967, "PCC": 0.3903900235131335, "Spearman": 0.3414505176479553, "RMSE": 1.3428731849242257, "MAE": 1.0532868747020767, "within10x": 0.5650239561943874}, "tier3_primary": {"n": 2077, "R2": 0.12520450496418556, "PCC": 0.36171050225109463, "Spearman": 0.30531724072150107, "RMSE": 1.3076140302394357, "MAE": 1.022129130833465, "within10x": 0.5729417428984112}, "tier4_gold_cand": {"n": 510, "R2": -0.007648537443608383, "PCC": 0.2151521820328291, "Spearman": 0.21829612723020816, "RMSE": 1.1881319187426997, "MAE": 0.9155622998361806, "within10x": 0.6294117647058823}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.06638053468232738, "median_spearman_rho": 0.03211144314951885, "mean_ndcg_at_3": 0.5710213670323439, "delta_sign_acc": 0.5111420612813371, "delta_pcc": -0.07966346694727655, "delta_rmse": 1.177432851039301}, "wave": "Wave-1"}, {"id": "UniKP", "label": "UniKP", "family": "A", "family_name": "A · 表征+树", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.15043598985483242, "PCC": 0.40938544517495606, "Spearman": 0.3883132660686193, "RMSE": 1.3409987156911687, "MAE": 1.0355484294458726, "within10x": 0.5770020533880903}, "tier3_primary": {"n": 2077, "R2": 0.13709723706018917, "PCC": 0.38884972176545435, "Spearman": 0.3773010238850899, "RMSE": 1.298695191722685, "MAE": 0.9913447717597957, "within10x": 0.6013480982185845}, "tier4_gold_cand": {"n": 510, "R2": -0.007420789494797964, "PCC": 0.197252259029897, "Spearman": 0.181685092407155, "RMSE": 1.18799764082288, "MAE": 0.9158506467200861, "within10x": 0.611764705882353}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.11905382336457669, "median_spearman_rho": 0.19999999999999998, "mean_ndcg_at_3": 0.609274018863293, "delta_sign_acc": 0.5759052924791086, "delta_pcc": 0.10483361609875645, "delta_rmse": 1.1650953848344634}, "wave": "Wave-1"}, {"id": "CatPred", "label": "CatPred", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.054946518826628266, "PCC": 0.2929475482603044, "Spearman": 0.2602757111816541, "RMSE": 1.414355233832992, "MAE": 1.0965880425181236, "within10x": 0.5493953912845083}, "tier3_primary": {"n": 2077, "R2": 0.03412624364178851, "PCC": 0.27663310611440695, "Spearman": 0.27205436264447214, "RMSE": 1.3739992189767887, "MAE": 1.0465528766721282, "within10x": 0.5816080885893115}, "tier4_gold_cand": {"n": 510, "R2": -0.15800694169450713, "PCC": 0.16037789432369906, "Spearman": 0.22091280688733037, "RMSE": 1.2736957660752342, "MAE": 0.96313945735903, "within10x": 0.6254901960784314}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": -0.05129152762977916, "median_spearman_rho": 0.0, "mean_ndcg_at_3": 0.5310457344783663, "delta_sign_acc": 0.5362116991643454, "delta_pcc": -0.006955937264479893, "delta_rmse": 1.1713629047648235}, "wave": "Wave-1"}, {"id": "OmniESI", "label": "OmniESI", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.05797065475051466, "PCC": 0.3090989033171606, "Spearman": 0.271283840928162, "RMSE": 1.4120904785758328, "MAE": 1.108014889082426, "within10x": 0.5422085329682865}, "tier3_primary": {"n": 2077, "R2": 0.006882393260094655, "PCC": 0.25809063040220453, "Spearman": 0.22344106024748722, "RMSE": 1.3932422744185458, "MAE": 1.085686012328742, "within10x": 0.561386615310544}, "tier4_gold_cand": {"n": 510, "R2": -0.18344042093195512, "PCC": 0.17333964081279604, "Spearman": 0.11601968603222318, "RMSE": 1.287606982481273, "MAE": 1.0241084662994546, "within10x": 0.5549019607843138}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.10354496069748693, "median_spearman_rho": 0.13939393939393938, "mean_ndcg_at_3": 0.5902727179724708, "delta_sign_acc": 0.6183844011142061, "delta_pcc": 0.14512416081013269, "delta_rmse": 1.1241202819024994}, "wave": "Wave-1"}, {"id": "O2DENet-OmniESI", "label": "O²DENet + OmniESI", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.12758555973660635, "PCC": 0.37884084641526033, "Spearman": 0.34129179571752577, "RMSE": 1.3589132446803502, "MAE": 1.0565453314456967, "within10x": 0.5636550308008214}, "tier3_primary": {"n": 2077, "R2": 0.09670178642469218, "PCC": 0.3521059103758649, "Spearman": 0.31902481033123264, "RMSE": 1.3287457195768864, "MAE": 1.0232955969648132, "within10x": 0.5840154068367838}, "tier4_gold_cand": {"n": 510, "R2": -0.26712026036527736, "PCC": 0.13776049903634877, "Spearman": 0.10224970899958644, "RMSE": 1.3323521935958258, "MAE": 1.0447848900391785, "within10x": 0.5705882352941176}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.046611260591572785, "median_spearman_rho": 0.06666666666666667, "mean_ndcg_at_3": 0.5738279723079629, "delta_sign_acc": 0.5619777158774373, "delta_pcc": 0.2923289852613761, "delta_rmse": 1.083529309293316}, "wave": "Wave-1"}, {"id": "CatESO", "label": "CatESO (3B)", "family": "B", "family_name": "B · 深度学习", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "Interkcat", "label": "Interkcat", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.0867613739652161, "PCC": 0.3489980473181215, "Spearman": 0.31325218279620465, "RMSE": 1.3903445690934562, "MAE": 1.089351509123311, "within10x": 0.5462012320328542}, "tier3_primary": {"n": 2077, "R2": 0.01902323609403045, "PCC": 0.28717619375042375, "Spearman": 0.23390122907444388, "RMSE": 1.3846999071311135, "MAE": 1.0923373870903992, "within10x": 0.5464612421762157}, "tier4_gold_cand": {"n": 510, "R2": -0.23594070053607719, "PCC": 0.1532230030594583, "Spearman": 0.09593954577204898, "RMSE": 1.3158577444472088, "MAE": 1.028813473222215, "within10x": 0.5549019607843138}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.09083116278269414, "median_spearman_rho": 0.08571428571428573, "mean_ndcg_at_3": 0.5861869076816993, "delta_sign_acc": 0.5313370473537604, "delta_pcc": 0.2615079498851529, "delta_rmse": 1.0887471752363096}, "wave": "Wave-1"}, {"id": "CataPro", "label": "CataPro", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.18205845730980585, "PCC": 0.4351302281225394, "Spearman": 0.4147360883612416, "RMSE": 1.3158047260359194, "MAE": 1.015002114030552, "within10x": 0.592972849646361}, "tier3_primary": {"n": 2077, "R2": 0.12680844837954286, "PCC": 0.3887776027022861, "Spearman": 0.37189469448730367, "RMSE": 1.3064147206984424, "MAE": 1.0054390101853137, "within10x": 0.601829561868079}, "tier4_gold_cand": {"n": 510, "R2": -0.07079571696378051, "PCC": 0.21272877628442174, "Spearman": 0.22783332525448138, "RMSE": 1.2247950894103636, "MAE": 0.9253597798448785, "within10x": 0.6431372549019608}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.11561212820586385, "median_spearman_rho": 0.2, "mean_ndcg_at_3": 0.59567330784897, "delta_sign_acc": 0.5710306406685237, "delta_pcc": 0.12886334789744586, "delta_rmse": 1.1494106198309972}, "wave": "Wave-1"}, {"id": "DLKcat", "label": "DLKcat", "family": "B", "family_name": "B · 深度学习", "status": "done", "status_text": "已完成", "tier2_all": {"n": 8766, "R2": 0.06840006231392581, "PCC": 0.29294092725027115, "Spearman": 0.2797473481704627, "RMSE": 1.4042519454203728, "MAE": 1.0898786339182438, "within10x": 0.5561259411362081}, "tier3_primary": {"n": 2077, "R2": 0.07391458482882807, "PCC": 0.30555389363525587, "Spearman": 0.2787109406416082, "RMSE": 1.3454012446611028, "MAE": 1.0334531231147288, "within10x": 0.5897929706307173}, "tier4_gold_cand": {"n": 510, "R2": -0.1996865693548373, "PCC": 0.13940026613571005, "Spearman": 0.11088342862670586, "RMSE": 1.2964149250216825, "MAE": 1.0173083502810927, "within10x": 0.5568627450980392}, "m2_multibin": null, "m3_mutant_ranking": {"n_linked_pairs": 1452, "n_series_evaluated": 163, "mean_spearman_rho": 0.05100183278354458, "median_spearman_rho": 0.0, "mean_ndcg_at_3": 0.5683863244739821, "delta_sign_acc": 0.15181058495821728, "delta_pcc": -0.0534390952358837, "delta_rmse": 1.1714889477579178}, "wave": "Wave-1"}, {"id": "ERBA-E5-3B", "label": "ERBA (E5 · 3B)", "family": "C", "family_name": "C · 3D 结构", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}, {"id": "KcatNet-3D", "label": "KcatNet-3D", "family": "C", "family_name": "C · 3D 结构", "status": "queued", "status_text": "已排程", "tier2_all": null, "tier3_primary": null, "tier4_gold_cand": null, "m2_multibin": null, "m3_mutant_ranking": null, "wave": "Wave-1"}]}, "zoo": [{"fam": "A", "fam_label": "A · 预训练表征 + 树", "model": "MVKcat-ET", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "全长 ProtT5-XL + 28 维序列理化描述符", "mol": ". 拼接全底物 SMILES → Morgan 指纹 + 11 理化描述符", "col": "all_substrate_smiles (97.6%)"}, {"fam": "A", "fam_label": "A · 预训练表征 + 树", "model": "KinForm-H", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ProtT5 + ESM-2 650M + ESM-C 600M + Pseq2Sites 位点加权", "mol": ". 拼接全底物 SMILES → SMILES-Transformer", "col": "all_substrate_smiles (97.6%)"}, {"fam": "A", "fam_label": "A · 预训练表征 + 树", "model": "UniKP", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ProtT5-XL", "mol": ". 拼接全底物 SMILES → SMILES-Transformer", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "CatPred", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ESM-2 650M + 序列注意力分支", "mol": "全部底物多组分分子图 (D-MPNN)", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "CataPro", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ProtT5-XL", "mol": ". 拼接全底物 SMILES → MolT5 + MACCS", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "DLKcat", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "全长三肽 3-mer CNN（GPU 适配版）", "mol": ". 拼接全底物多组分分子图 (GNN)", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "OmniESI", "wave": "Wave-1", "status_key": "done_all", "status_text": "已完成 (M1/M2/M3)", "prot": "ESM-2 650M", "mol": "全部底物多组分分子图（双向交互）", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "O²DENet + OmniESI", "wave": "Wave-1", "status_key": "running", "status_text": "M3 已完 · M1/M2 进行中", "prot": "ESM-2 650M（+10% 残基掩码增强）", "mol": "全部底物多组分分子图（+5% 原子掩码）", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "Interkcat", "wave": "Wave-1", "status_key": "running", "status_text": "M3 已完 · M1/M2 进行中", "prot": "ESM-2 150M（解冻顶 2 层 + 双向交叉注意力）", "mol": "已核源码：支持 . 拼接全底物多组分分子图 (RDKit)", "col": "all_substrate_smiles (97.6%)"}, {"fam": "B", "fam_label": "B · 端到端深度学习", "model": "CatESO (3B)", "wave": "Wave-1", "status_key": "queued", "status_text": "已排程", "prot": "ESM-2 3B", "mol": "全部底物多组分分子图", "col": "all_substrate_smiles (97.6%)"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "ERBA (E5 · 3B)", "wave": "Wave-1", "status_key": "queued", "status_text": "已排程 (3B 特征已完)", "prot": "ESM-2 3B (LoRA) + FPocket 4.0 单体 3D 活性口袋 E-GNN (MRCA + G-MoE + ESDA)", "mol": "全部底物多组分分子图 (D-MPNN + 1024-bit Morgan)", "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "KcatNet-3D", "wave": "Wave-1", "status_key": "queued", "status_text": "已排程 (特征提取中)", "prot": "ProtT5-XL + ESM-2 650M + 真实 3D PDB 8Å Cα 残基接触图 PNA", "mol": "已核源码：支持 . 拼接全底物 RDKit 43 维原子图 + SMILES-Trfm", "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "EnzymePlex", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 扩展", "prot": "蛋白序列 + 单体 3D 结构/口袋（直接复用 34,905 3D 资产）", "mol": "全底物 SMILES 图表征", "col": "all_substrate_smiles + 3D/FPocket 资产"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "GraphKcat", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 复合物专项", "prot": "复合物 3D（蛋白+配体对接如 Chai-1 / Boltz-2）+ pH/T", "mol": "单底物 3D 配体坐标 + SMILES", "col": "复合物对接子集（后续专项）"}, {"fam": "C", "fam_label": "C · 三维结构感知", "model": "UniKineG", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 复合物专项", "prot": "ESM-2 + GVP + 分子对接统一 3D 坐标", "mol": "单底物 3D 配体坐标 + SMILES", "col": "复合物对接子集（后续专项）"}, {"fam": "D", "fam_label": "D · 完整反应感知", "model": "PMAK", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 完整反应子榜", "prot": "ProtT5（残基感知注意力）", "mol": "完整有向反应 SMILES（底物 >> 产物）→ RXNFP", "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"}, {"fam": "D", "fam_label": "D · 完整反应感知", "model": "MCKcat", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 完整反应子榜", "prot": "ProtT5-XL（双向交叉注意力）", "mol": "完整有向反应 SMILES（底物 >> 产物）→ RXNFP", "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"}, {"fam": "D", "fam_label": "D · 完整反应感知", "model": "TurNuP", "wave": "Wave-2", "status_key": "planned", "status_text": "Wave-2 完整反应子榜", "prot": "微调 ESM-1b", "mol": "完整有向反应 SMILES（底物 >> 产物）→ DRFP 差分指纹", "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"}]};
   let w1Split = 'm2_enz100';
   let w1Tier = 'tier2_all';
   let w1Fam = 'ALL';
@@ -1806,7 +2253,7 @@ render();
         '<td><span class="' + rCls + '">' + rTxt + '</span></td>' +
         '<td><strong>' + r.label + '</strong></td>' +
         '<td><span class="fam-badge fam-' + r.family + '">' + r.family_name + '</span></td>' +
-        '<td>' + statusBadge(r.status, r.status_text + ' · ' + r.cluster) + '</td>' +
+        '<td>' + statusBadge(r.status, r.status_text) + '</td>' +
         '<td class="num">' + (m ? heatR2(m.R2) : '<span style="color:var(--muted)">—</span>') + '</td>' +
         '<td class="num">' + (m ? numCell(m.PCC, 4) : '<span style="color:var(--muted)">—</span>') + '</td>' +
         '<td class="num">' + (m ? numCell(m.Spearman, 4) : '<span style="color:var(--muted)">—</span>') + '</td>' +
@@ -1965,5 +2412,328 @@ render();
 
 </script>
 <!-- LIVE_WAVE1_JS_END -->
+<script data-discovery>
+// Standalone view layer. All measurements come from the portal's embedded snapshot.
+(() => {
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const data=window.ebWaveSnapshot;
+if (!data?.splits) return;
+const encode = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = (name,size=17) => {
+ const d={
+   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+   moon:'<path d="M20.9 13.4a9 9 0 1 1-10.3-10.3A7.5 7.5 0 0 0 20.9 13.4Z"/>',
+   github:'<path fill="currentColor" stroke="none" d="M12 1.1a11 11 0 0 0-3.48 21.45c.55.1.75-.24.75-.53v-2c-3.06.67-3.71-1.3-3.71-1.3-.5-1.26-1.22-1.6-1.22-1.6-1-.69.07-.68.07-.68 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.72.38-1.2.7-1.48-2.45-.28-5.01-1.23-5.01-5.45 0-1.2.42-2.18 1.13-2.95-.12-.28-.49-1.4.1-2.92 0 0 .93-.3 3.03 1.13A10.5 10.5 0 0 1 12 6.45c.94 0 1.87.13 2.75.38 2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.23 2.64.11 2.92a4.23 4.23 0 0 1 1.13 2.95c0 4.23-2.57 5.17-5.02 5.44.4.35.75 1.02.75 2.06v2.95c0 .29.2.64.76.53A11 11 0 0 0 12 1.1"/>',
+   cite:'<path d="M4 6h6v7l-4 5H3l3-5H3V6zm11 0h6v7l-4 5h-3l3-5h-3V6z"/>',
+   download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
+   go:'<path d="m9 6 6 6-6 6"/>', down:'<path d="m6 9 6 6 6-6"/>',
+   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+   cup:'<path d="M6.5 4h11v5c0 4-2.5 6.5-5.5 6.5S6.5 13 6.5 9V4ZM12 16v4m-4 1h8M6.5 6H3v2a5 5 0 0 0 5 5m9.5-7H21v2a5 5 0 0 1-5 5"/>',
+   layers:'<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+   filter:'<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
+   close:'<path d="m6 6 12 12M18 6 6 18"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1"/>',
+   chart:'<path d="M3 20V4m0 16h18M6 7l5 5 4-2 6 7"/><circle cx="11" cy="12" r="1.2"/>',
+   dna:'<path d="M4 3c0 12 16 6 16 18M20 3c0 12-16 6-16 18M5 6h14M5 18h14M8 9h8M8 15h8"/>',
+   stack:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>',
+   rules:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
+   qc:'<path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5l8-3zM8 11l3 3 5-5"/>',
+   expand:'<path d="M4 9V4h5M15 4h5v5M4 15v5h5m6 0h5v-5"/>',
+   arrow:'<path d="M12 20V4m-6 6 6-6 6 6"/>',
+   check:'<path d="m4 12 5 5 11-11"/>'
+ };
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d[name]}</svg>`;
+};
+const logo=`<svg width="37" height="37" viewBox="0 0 44 44" fill="none" aria-hidden="true"><defs><linearGradient id="ebL" x2=".85" y2=".84"><stop stop-color="#168bee"/><stop offset="1" stop-color="#4544d7"/></linearGradient></defs><g stroke="url(#ebL)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M29.3 8 23 4.4a3 3 0 0 0-3 0L6.7 12a3 3 0 0 0-1.5 2.6v14.8A3 3 0 0 0 6.7 32L20 39.6a3 3 0 0 0 3 0L36.5 32a3 3 0 0 0 1.5-2.6v-7.7"/><path d="m6 21 9.7 5.6a3 3 0 0 0 3 0L34 17M14 17l8 4.5m-.5 10.3 8.4-4.8"/></g><circle cx="36.4" cy="15.6" r="4.5" fill="#16b3bd"/></svg>`;
+const bench=$('#tab-bench'), nav=$('.nav-tabs'), header=$('.header-in');
+const oldMeta=$$('.meta-chip'), theme=$('#theme-btn');
+const headerActions=document.createElement('div');
+headerActions.className='eb-actions';
+headerActions.innerHTML=`<button id="ebCite">${icon('cite',16)}<span>引用</span></button><a href="https://github.com/Knitua/EnzymeKineticsBench" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">${icon('github',19)}<span>GitHub</span></a>`;
+headerActions.append(theme);
+header.innerHTML=`<button id="ek-home" aria-label="EnzymeKinetics Bench 首页">${logo}<b>EKB</b></button>`;
+header.append(nav,headerActions);
+const navs=$$('.nav-tab');
+const tabDefs={bench:['cup','官方评测榜单'],train:['stack','数据探索'],rules:['rules','流程架构与规则'],qc:['qc','质检与统计']};
+navs.forEach(el=>{
+ const [i,t]=tabDefs[el.dataset.tab];
+ el.innerHTML=icon(i,16)+t; el.setAttribute('role','tab'); el.setAttribute('aria-controls','tab-'+el.dataset.tab);
+});
+const syncTab=id=>navs.forEach(el=>{
+ el.setAttribute('aria-selected',String(el.dataset.tab===id));
+ $('#tab-'+el.dataset.tab).setAttribute('role','tabpanel');
+});
+const switchBase=window.switchTab;
+window.switchTab=(id,el)=>{
+ switchBase(id,el);syncTab(id);window.scrollTo(0,0);
+ if(nav.scrollWidth>nav.clientWidth) nav.querySelector('.active')?.scrollIntoView({inline:'center',block:'nearest'});
+};
+syncTab('bench');
+$('#ek-home').onclick=()=>switchTab('bench');
+function toSection(id){
+ if(bench.classList.contains('hidden'))switchTab('bench');
+ document.getElementById(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+}
+$('#ebCite').onclick=()=>toSection('wave1-repro-cite');
+const themeIcon=()=>{
+ const dark=document.documentElement.dataset.theme==='dark';
+ theme.title=dark?'浅色模式':'深色模式';theme.setAttribute('aria-label',theme.title);
+ theme.innerHTML=icon(dark?'sun':'moon',18);
+};
+const oldTheme=window.toggleTheme;
+window.toggleTheme=()=>{oldTheme();themeIcon()};themeIcon();
+
+// Two thin contour drawings frame the title. Neither represents experimental coordinates.
+function field(side){
+ const lines=[];
+ const right=side==='right';
+ for(let i=0;i<23;i++){
+   const s=i/22;
+   const p=right?`M-10 ${35+98*s} C 100 ${18+75*s} 122 ${153-85*s} 203 ${120-86*s} S 341 ${-34+150*s} 450 ${66+104*s}`:
+     `M-10 ${10+132*s} C 86 ${26+145*s} 124 ${169-143*s} 217 ${111-89*s} S 351 ${21+118*s} 450 ${100+32*s}`;
+   lines.push(`<path d="${p}"/>`);
+ }
+ const atoms=right?[[147,68],[185,46],[223,68],[223,112],[261,134],[299,112],[299,68],[261,46],[185,134],[337,46],[337,12],[109,46]]:
+ [[107,65],[143,44],[179,65],[179,107],[143,128],[107,107],[71,44],[71,2],[215,44],[251,65],[287,44],[323,65]];
+ return `<svg class="field ${side}" viewBox="0 0 440 165" preserveAspectRatio="none" fill="none" aria-hidden="true">
+ <g stroke="currentColor" stroke-width=".85" opacity=".42">${lines.join('')}</g>
+ <g stroke="currentColor" stroke-width="1.5" opacity=".85"><path d="${right?'M109 46l38 22 38-22 38 22 38-22 38 22v44l-38 22-38-22V68m0 44-38 22M299 68l38-22V12':'M71 2v42l36 21 36-21 36 21v42l-36 21-36-21V65m72 0 36-21 36 21 36-21 36 21'}"/></g>
+ ${atoms.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3===1?5:3.3}" fill="${i%4===2?'var(--surface)':'currentColor'}" stroke="currentColor" stroke-width="1.6"/>`).join('')}</svg>`;
+}
+bench.insertAdjacentHTML('afterbegin',`<div class="eb-hero">${field('left')}${field('right')}
+ <h1>EnzymeKinetics <span>Bench</span><sup>v1.0</sup></h1>
+ <p>酶动力学参数预测基准<span class="hero-sep">·</span><span class="math"><i>k</i><sub>cat</sub><b>·</b><i>K</i><sub>m</sub><b>·</b><i>k</i><sub>cat</sub> / <i>K</i><sub>m</sub><b>·</b><i>K</i><sub>i</sub></span><span class="hero-extra">（含仅抑制剂扩展）</span></p></div>`);
+const board=$('#wave1-live-leaderboard'), diagnostics=$('#wave1-live-diagnostics');
+const stats=$('#bench-stats'), modelZoo=$('#wave1-model-zoo');
+const benchMatrix=diagnostics.nextElementSibling;
+benchMatrix.id='bench-protocols';
+benchMatrix.before(stats);
+const quality=document.createElement('div');
+quality.className='eb-quality';
+oldMeta.forEach(el=>{el.insertAdjacentHTML('afterbegin',icon('check',15));quality.append(el)});
+quality.insertAdjacentHTML('beforeend',`<button id="ebCheck">查看质检报告 ${icon('go',14)}</button>`);
+stats.after(quality);
+$('#ebCheck').onclick=()=>switchTab('qc');
+for (const [tab,title,caption] of [
+ ['train','数据探索','选取数据层级、划分协议和动力学参数，查看样本规模与测量记录。'],
+ ['rules','流程架构与规则','从原始记录到评测划分，查看收录、去重与聚合依据。'],
+ ['qc','质检与统计','核对各层级的样本量、分子信息、文献覆盖和划分结果。']]){
+ $('#tab-'+tab).insertAdjacentHTML('afterbegin',`<div class="eb-pagehead"><h1>${icon(tabDefs[tab][0],25)}${title}</h1><span>${caption}</span></div>`);
+}
+const splits={
+ m1_random:['M1','分组随机','按酶与底物组合分组，划分比例为 80 / 10 / 10。'],
+ m2_enz100:['M2','新酶冷启动','测试酶序列与训练集无完全相同的序列。'],
+ m3_seq40:['M3','序列 OOD','酶序列聚类划分，测试集的 MMseqs2 最高命中一致性低于 40%。']
+};
+const tiers={tier2_all:'Tier 2 · 全量测试',tier3_primary:'Tier 3 · 一手精选',tier4_gold_cand:'Tier 4 · 金标候选'};
+const families={ALL:'全部模型',A:'A · 表征 + 树',B:'B · 深度学习',C:'C · 3D 结构'};
+const metrics=[
+ ['R2','R²',-1,'决定系数'],['PCC','PCC',-1,'Pearson 相关系数'],
+ ['Spearman','Spearman',-1,'Spearman 秩相关系数'],['RMSE','RMSE',1,'均方根误差（log₁₀）'],
+ ['MAE','MAE',1,'平均绝对误差（log₁₀）'],['within10x','Within-10×',-1,'预测误差在 10 倍以内的比例']
+];
+const opts = obj=>Object.entries(obj).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const tierNote='Tier 3、4 按聚合组筛选，评分沿用 Tier 2 的 kcat 最大值。';
+let split='m2_enz100',tier='tier2_all',family='ALL',key='R2',dir=-1,heat=true,expand=false;
+let list=[];
+board.className='eb-board';
+board.innerHTML=`
+<div class="eb-heading">
+  <div class="eb-lead"><h2>${icon('cup',22)}<span><i>k</i><sub>cat</sub> 评测榜单</span></h2><span class="eb-wave">Wave 1</span><span class="count-note">${data.splits[split].length} 个模型 · ${Object.keys(data.splits).length} 条赛道</span></div>
+  <div class="eb-progress"><span>已完成 <b>${data.completed_count}</b> / ${data.total_wave1} 组</span><progress value="${data.completed_count}" max="${data.total_wave1}" aria-label="已完成评测"></progress><span class="stamp">${icon('clock',14)} ${encode(data.updated_at)}</span></div>
+</div>
+<div class="eb-tool">
+  <div id="w1-split-seg" role="group" aria-label="评测赛道">${Object.entries(splits).map(([s,[k,v,tip]])=>`<button data-s="${s}" title="${tip}"><b>${k}</b>${v}${k==='M3'?'<small>&lt;40%</small>':''}</button>`).join('')}</div>
+  <div class="eb-tools-right">
+    <label class="eb-select" id="w1-tier-seg">${icon('layers')}<select id="ek-tier" aria-label="评测数据层级">${opts(tiers)}</select>${icon('down',14)}</label>
+    <label class="eb-select" id="w1-fam-seg">${icon('filter')}<select id="ek-fam" aria-label="模型类型">${opts(families)}</select>${icon('down',14)}</label>
+    <button class="eb-switch" role="switch" aria-checked="true" id="hm-switch"><i></i>热力图</button>
+    <button class="eb-download" id="csv-button" aria-label="导出 CSV" title="导出本赛道当前筛选的所有模型">${icon('download')}<span>CSV</span></button>
+  </div>
+</div>
+<div class="eb-frame">
+<div class="tbl-wrap eb-scroller" tabindex="0" aria-label="模型成绩，可横向滚动">
+ <table id="ek-board-table" aria-label="Wave 1 kcat 模型成绩">
+ <thead><tr><th>#</th><th data-key="label"><button>模型 ${icon('arrow',13)}</button></th><th>模型类型</th><th>${$('#wave1-live-leaderboard th:nth-child(4)').textContent}</th>
+ ${metrics.map(([k,label,d,desc])=>`<th data-key="${k}" class="num" title="${desc}，${d===1?'越小越好':'越大越好'}。点击排序"><button>${label} ${icon('arrow',13)}</button></th>`).join('')}</tr></thead>
+ <tbody id="w1-lb-body"></tbody><tbody id="eb-pending"></tbody></table>
+</div>
+<div class="eb-tablefoot">
+ <button id="show-pending" aria-controls="eb-pending"></button>
+ <span id="test-size"></span>
+ <span id="scale" title="在同一赛道和同一层级内按列比较，模型筛选不改变色阶">列内表现<span>低</span><i></i><span>高</span></span>
+</div></div>
+<div class="eb-caption"><span id="w1-lb-subtitle" aria-live="polite"></span><button id="eb-all">全部 8 条赛道 ${icon('go',14)}</button></div>`;
+
+
+const fmtScore = (k,v)=>Number.isFinite(v)?(k==='within10x'?(v*100).toFixed(1)+'%':v.toFixed(4)):'—';
+const pick=(r,k)=>r[tier]?.[k];
+function metricTD(k,v,domain){
+ if(!Number.isFinite(v))return '<td class="num missing">—</td>';
+ const [low,high,d]=domain;
+ const step=high===low ? 0.5 : (v-low)/(high-low);
+ const score=d===1?1-step:step;
+ const best=high!==low&&score===1;
+ const warmth=score<.5?'var(--loss)':'var(--gain)';
+ const mix=100*Math.abs(2*score-1);
+ const bg=`color-mix(in srgb, ${warmth} ${mix.toFixed(1)}%, var(--mid))`;
+ let raw=fmtScore(k,v);
+ if(!heat&&(k==='R2'||k==='within10x'))raw+=`<i class="oldbar"><i style="width:${Math.max(0,Math.min(100,v*100))}%"></i></i>`;
+ return `<td class="num metric ${best?'topval':''}" style="--hm:${bg}" title="${k}  ${v}${best?' · 本列最优':''}">${raw}</td>`;
+}
+const status = r=>`<span class="eb-status ${r.status}"><i></i>${encode(r.status_text)}</span>`;
+function renderBoard(){
+ const all=data.splits[split];
+ const domains=Object.fromEntries(metrics.map(([k,l,d])=>{
+   const values=all.map(r=>pick(r,k)).filter(Number.isFinite);
+   return [k,[Math.min(...values),Math.max(...values),d]];
+ }));
+ list=all.filter(r=>family==='ALL'||r.family===family).sort((a,b)=>{
+   if(!a[tier]||!b[tier]){
+     if(a[tier]||b[tier])return a[tier]?-1:1;
+     return Number(b.status==='running')-Number(a.status==='running')||a.label.localeCompare(b.label);
+   }
+   if(key==='label')return dir*a.label.localeCompare(b.label);
+   return dir*(pick(a,key)-pick(b,key))||a.label.localeCompare(b.label);
+ });
+ const done=list.filter(r=>r[tier]),pending=list.filter(r=>!r[tier]);
+ board.classList.toggle('colored',heat);
+ $('#hm-switch').setAttribute('aria-checked',String(heat)); $('#scale').hidden=!heat;
+ $$('#w1-split-seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===split)));
+ $$('#ek-board-table th[data-key]').forEach(th=>{
+   const h=th.dataset.key;
+   th.setAttribute('aria-sort',h===key?(dir===1?'ascending':'descending'):'none');
+   // Arrows mark metric preference. The underline and caret show the actual sort order.
+   const direction=h==='label'?1:-metrics.find(x=>x[0]===h)[2];
+   th.querySelector('svg').style.transform=direction===1?'rotate(0)':'rotate(180deg)';
+ });
+ function row(r,idx){
+  return `<tr><td class="rank">${r[tier]?idx+1:'–'}</td>
+  <td><button class="model-link" data-model="${encode(r.id)}" title="查看三条赛道与模型输入">${encode(r.label)}${icon('go',12)}</button></td>
+  <td><span class="ecat f-${r.family}"><b>${r.family}</b>${encode(r.family_name.replace(/^.\s*·\s*/,''))}</span></td>
+  <td>${status(r)}</td>${metrics.map(([k])=>metricTD(k,pick(r,k),domains[k])).join('')}</tr>`;
+ }
+ $('#w1-lb-body').innerHTML=done.map(row).join('');
+ $('#eb-pending').innerHTML=pending.map(row).join('');
+ const show=expand||!done.length;
+ $('#eb-pending').hidden=!show;
+ $('#show-pending').hidden=!pending.length||!done.length;
+ $('#show-pending').setAttribute('aria-expanded',String(show));
+ $('#show-pending').innerHTML=`${icon('down',15)} ${show?'收起':'查看'}其余 ${pending.length} 个待出分模型`;
+ $('#show-pending').title=pending.map(r=>r.label+' · '+r.status_text).join('\n');
+ const samples=Object.keys(tiers).map(t=>all.find(r=>r[t]?.n)?.[t].n??'—');
+ const size=samples[Object.keys(tiers).indexOf(tier)];
+ $('#test-size').innerHTML=`<span>${done.length} / ${list.length} 个模型已出分</span><i></i>测试集 <b>n = ${size.toLocaleString('en-US')}</b>`;
+ $('#w1-lb-subtitle').innerHTML=`${icon('info',14)}<span>${splits[split][2]} ${tier==='tier2_all'?'↑ 越高越好，↓ 越低越好。点击表头排序，点击模型名对比三条赛道。':tierNote}</span>`;
+ $('#ek-tier').title=samples.map((n,i)=>'Tier '+(i+2)+'  n = '+n.toLocaleString('en-US')).join('  ·  ')+'\n'+tierNote;
+ $('#ek-tier').value=tier;$('#ek-fam').value=family;
+ $('#ek-tier').parentElement.classList.toggle('chosen',tier!=='tier2_all');
+ $('#ek-fam').parentElement.classList.toggle('chosen',family!=='ALL');
+}
+window.setW1Split=s=>{split=s;renderBoard()};
+window.setW1Tier=t=>{tier=t;renderBoard()};
+window.setW1Fam=f=>{family=f;renderBoard()};
+window.sortW1=k=>{dir=k===key?-dir:(metrics.find(m=>m[0]===k)?.[2]||1);key=k;renderBoard()};
+$('#eb-all').onclick=()=>toSection('bench-protocols');
+$('#hm-switch').onclick=()=>{heat=!heat;renderBoard()};
+$('#show-pending').onclick=()=>{expand=!expand;renderBoard()};
+$('#ek-tier').onchange=e=>setW1Tier(e.target.value);
+$('#ek-fam').onchange=e=>setW1Fam(e.target.value);
+$$('#w1-split-seg button').forEach(b=>b.onclick=()=>setW1Split(b.dataset.s));
+$$('#ek-board-table th[data-key]').forEach(b=>b.onclick=()=>sortW1(b.dataset.key));
+$('#csv-button').onclick=()=>{
+ const records=[['snapshot','split','tier','model','family','status','n',...metrics.map(x=>x[0])],
+ ...list.map(r=>[data.updated_at,split,tier,r.label,r.family_name,r.status_text,r[tier]?.n,...metrics.map(([k])=>pick(r,k))])];
+ const csv=records.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');
+ a.download=`EKB_kcat_${split}_${tier}_${family}.csv`;
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+const dlg=document.createElement('dialog');
+dlg.id='model-detail';dlg.setAttribute('aria-labelledby','model-name');document.body.append(dlg);
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+function detail(id){
+ const r=data.splits[split].find(x=>x.id===id); if(!r)return;
+ const z=data.zoo.find(x=>x.model===r.label);
+ const runs=Object.keys(splits).map(s=>data.splits[s].find(x=>x.id===id));
+ dlg.innerHTML=`<article><button class="close-dialog" aria-label="关闭" autofocus>${icon('close',19)}</button>
+ <div class="eyebrow">WAVE 1 &nbsp; / &nbsp; ${encode(z?.fam_label||r.family_name)}</div>
+ <h2 id="model-name">${encode(r.label)}</h2>
+ <dl>${[['蛋白质输入',z?.prot],['小分子输入',z?.mol],['评测字段',z?.col]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${encode(v)}</dd>`).join('')}</dl>
+ <h3>${tiers[tier]} · <i>k</i><sub>cat</sub></h3>
+ <div class="tbl-wrap"><table><thead><tr><th>评测指标</th>${Object.entries(splits).map(([s,[k,n]])=>`<th class="num ${s===split?'marked':''}">${k} · ${n}</th>`).join('')}</tr></thead>
+ <tbody>${metrics.map(([k,t,d])=>`<tr><td>${t} ${d===1?'↓':'↑'}</td>${runs.map((x,i)=>`<td class="num ${Object.keys(splits)[i]===split?'marked':''}">${fmtScore(k,x?.[tier]?.[k])}</td>`).join('')}</tr>`).join('')}
+ <tr><td>状态</td>${runs.map(x=>`<td class="num">${encode(x?.status_text||'—')}</td>`).join('')}</tr></tbody></table></div>
+ <p>${tier==='tier2_all'?'预测目标为 log₁₀(kcat 最大值)。':tierNote} 快照时间 ${encode(data.updated_at)}</p></article>`;
+ dlg.querySelector('button').onclick=()=>dlg.close();dlg.showModal();
+}
+board.addEventListener('click',e=>{const m=e.target.closest('[data-model]');if(m)detail(m.dataset.model)});
+renderBoard();
+// Keep the two fixed diagnostic cohorts independent of the main leaderboard's filters.
+const [decay,mutant]=diagnostics.querySelectorAll('.fig-card');
+for(const card of [decay,mutant]){
+ const original=document.createElement('details');
+ original.className='original-note';
+ original.innerHTML='<summary>查看原图注与解读</summary>'+['.fig-kicker','.fig-title','.fig-cap','.fig-note']
+   .map(sel=>'<p>'+card.querySelector(sel).innerHTML+'</p>').join('');
+ card.append(original);
+}
+const diag=(card,i,eyebrow,title,desc)=>{
+ card.querySelector('.fig-kicker').innerHTML=icon(i,16)+eyebrow;
+ card.querySelector('.fig-title').innerHTML=title;
+ card.querySelector('.fig-cap').innerHTML=desc;
+};
+diag(decay,'chart','M2 &nbsp; / &nbsp; 新酶冷启动','序列相似度与预测表现','用同一轮预测按最高序列一致性分组，观察 R² 从全量测试集到 &lt;30% 远同源子集的变化。');
+diag(mutant,'dna','M3 &nbsp; / &nbsp; 严格 OOD','零样本突变效应排序','在 172 个候选系列中，163 个有效系列包含 1,452 对野生型与突变体。按 Δlog₁₀ <i>k</i><sub>cat</sub> 评估排序能力。');
+const legend=$$('#w1-decay-legend .decay-legend-item'),curves=$$('#w1-decay-svg svg path');
+const selecting=(ix)=>{
+ curves.forEach((path,i)=>{
+   const fade=i!==ix&&ix!==-1;
+   path.style.opacity=fade?'.11':'1';
+   path.style.strokeWidth=i===ix?'3':'2.15';
+   for(let c=path.nextElementSibling;c?.localName==='circle';c=c.nextElementSibling)c.style.opacity=fade?'.18':'1';
+ });
+ legend.forEach((l,i)=>l.setAttribute('aria-pressed',String(ix===i)));
+};
+let locked=-1;
+legend.forEach((item,i)=>{
+ item.setAttribute('role','button');item.tabIndex=0;item.title='突出这条曲线，再次点击还原';
+ item.onmouseenter=()=>selecting(i);item.onmouseleave=()=>selecting(locked);
+ item.onclick=()=>{locked=locked===i?-1:i;selecting(locked)};
+ item.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();item.click()}};
+});
+selecting(-1);
+const entries=data.splits.m2_enz100.filter(r=>r.m2_multibin&&r.tier2_all);
+if(entries.length){
+ const best=[...entries].sort((a,b)=>(b.m2_multibin.bin_lt40?.R2??-Infinity)-(a.m2_multibin.bin_lt40?.R2??-Infinity))[0];
+ const peak=Math.max(...entries.map(r=>r.tier2_all.R2)),remote=entries.map(r=>r.m2_multibin.bin_lt30?.R2).filter(Number.isFinite);
+ if(best?.m2_multibin.bin_lt40&&remote.length)$('#w1-decay-note').innerHTML=`${entries.length} 个已完成模型在全量测试集的最高 R² 为 <b>${peak.toFixed(3)}</b>。在 &lt;40% 子集，<b>${encode(best.label)}</b> 排名第一，R² 为 ${best.m2_multibin.bin_lt40.R2.toFixed(3)}。&lt;30% 子集的 R² 范围为 ${Math.min(...remote).toFixed(3)} 至 ${Math.max(...remote).toFixed(3)}。`;
+}
+const models=data.splits.m3_seq40.filter(r=>Number.isFinite(r.m3_mutant_ranking?.mean_spearman_rho));
+if(models.length){
+ const vals=models.map(x=>x.m3_mutant_ranking.mean_spearman_rho),top=models[vals.indexOf(Math.max(...vals))];
+ $('#w1-mut-note').innerHTML=`各模型的平均 Spearman ρ 为 ${Math.min(...vals).toFixed(3)} 至 ${Math.max(...vals).toFixed(3)}。<b>${encode(top.label)}</b> 排名第一，NDCG@3 为 ${top.m3_mutant_ranking.mean_ndcg_at_3.toFixed(3)}。`;
+}
+// The original sort handler also rewrites the caption. Keep the analysis independent of sorting.
+const mutantSummary=$('#w1-mut-note').innerHTML, sortMutBase=window.sortMut;
+window.sortMut=k=>{sortMutBase(k);$('#w1-mut-note').innerHTML=mutantSummary};
+const jumpbar=document.createElement('nav');
+jumpbar.className='eb-jump';
+jumpbar.innerHTML=`<span>本页导航</span>`+[['wave1-live-leaderboard','排行榜'],['bench-protocols','赛道规模'],['wave1-model-zoo','模型与输入'],['wave1-3d-atlas','三维结构库'],['wave1-repro-cite','数据与引用']].map(([id,t])=>`<button data-scroll="${id}">${t}</button>`).join('');
+jumpbar.onclick=e=>{if(e.target.dataset.scroll)toSection(e.target.dataset.scroll)};
+stats.before(jumpbar);
+$$('.adv-toggle, .seg button').forEach(btn=>{btn.type='button'});
+$$('.fg').forEach(el=>{
+ const control=el.querySelector('select');if(control)el.querySelector('label')?.setAttribute('for',control.id);
+});
+const back=document.createElement('button');
+back.innerHTML=icon('arrow',18);back.id='to-top';back.title='回到顶部';back.setAttribute('aria-label',back.title);back.hidden=true;
+back.onclick=()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.body.append(back);
+window.addEventListener('scroll',()=>{back.hidden=window.scrollY<760},{passive:true});
+})();
+
+</script>
 </body>
 </html>

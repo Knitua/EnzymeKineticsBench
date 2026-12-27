@@ -2,7 +2,7 @@
 
 **A Leak-Free Multi-Tier Benchmark, 3D Structure Atlas, and Multi-Family Evaluation Suite for Enzyme Kinetic Parameter Prediction (`kcat`, `Km`, `kcat/Km`, `Ki`).**
 
-> **Interactive Leaderboard & Dataset Explorer**: Enable GitHub Pages on `docs/` (or open [`docs/index.html`](docs/index.html) locally in any browser) to explore the live interactive leaderboard, M2 similarity decay curves, M3 zero-shot mutant ranking, data funnel statistics, and curation rules.
+> **Interactive Leaderboard & Dataset Explorer**: Visit the live GitHub Pages site at **https://knitua.github.io/EnzymeKineticsBench/** (or open [`docs/index.html`](docs/index.html) locally in any browser) to explore the live interactive leaderboard, M2 similarity decay curves, M3 zero-shot mutant ranking, data funnel statistics, and curation rules.
 
 ---
 
@@ -27,19 +27,19 @@
 
 All Wave-1 A/B/C models are trained strictly on the **Tier 2 Standard Training Pool** (`all_substrate_smiles`, `97.6%` coverage, `116,755` labels across `35,180` unique enzymes and `19,909` unique substrate sets) and evaluated via the unified [`eval/src/eval_suite.py`](eval/src/eval_suite.py).
 
-> **Status**: `18 / 36` Wave-1 runs completed (`A/B` models finishing; `C` 3D-structure models `ERBA-E5-3B` and `KcatNet-3D` scheduled behind 3D folding & FPocket extraction). Full metrics (including Tier 3/4 slices, M2 5-bin decay, and M3 mutant ranking) are stored in [`results/wave1_kcat_results.json`](results/wave1_kcat_results.json).
+> **Status**: `23 / 36` Wave-1 runs completed (`A/B` sequence models finishing; `C` 3D-structure models `ERBA-E5-3B` and `KcatNet-3D` scheduled right behind 3D folding & FPocket extraction). Full metrics (including Tier 3/4 slices, M2 5-bin decay, and M3 mutant ranking) are stored in [`results/wave1_kcat_results.json`](results/wave1_kcat_results.json).
 
 | Model | Family | M1 Random `R²` | M2 Cold Enzyme `R²` | M2 `<40%` Slice `R²` | M3 `<40%` OOD `R²` | M3 Mutant `Mean ρ` | M3 `NDCG@3` |
 |---|---|---:|---:|---:|---:|---:|---:|
 | **MVKcat-ET** | A · PLM + Tree | **0.7352** | **0.5017** | 0.147 | 0.1467 | 0.018 | 0.581 |
 | **KinForm-H** | A · PLM + Tree | 0.7346 | 0.4989 | 0.157 | 0.1481 | 0.066 | 0.571 |
-| **UniKP** | A · PLM + Tree | *running* | *running* | — | 0.1504 | **0.119** | **0.609** |
+| **UniKP** | A · PLM + Tree | 0.7224 | 0.4989 | 0.131 | 0.1504 | **0.119** | **0.609** |
+| **OmniESI** | B · Deep Learning | 0.6414 | 0.4488 | 0.125 | 0.0580 | 0.104 | 0.590 |
 | **CatPred** | B · Deep Learning | 0.6141 | 0.4355 | **0.178** | 0.0549 | -0.051 | 0.531 |
-| **OmniESI** | B · Deep Learning | *running* | 0.4488 | 0.125 | 0.0580 | 0.104 | 0.590 |
 | **CataPro** | B · Deep Learning | 0.3445 | 0.3236 | 0.045 | **0.1821** | 0.116 | 0.596 |
 | **DLKcat** | B · Deep Learning | 0.2234 | 0.2960 | -0.094 | 0.0684 | 0.051 | 0.568 |
-| **O²DENet + OmniESI** | B · Deep Learning | *running* | *running* | — | *running* | — | — |
-| **Interkcat** | B · Deep Learning | *running* | *running* | — | *running* | — | — |
+| **O²DENet + OmniESI** | B · Deep Learning | *running* | *running* | — | 0.1276 | 0.047 | 0.581 |
+| **Interkcat** | B · Deep Learning | *queued* | *queued* | — | 0.0868 | 0.091 | 0.586 |
 | **CatESO (3B)** | B · Deep Learning | *queued* | *queued* | — | *queued* | — | — |
 | **ERBA (E5 · 3B)** | C · 3D Structure | *queued* | *queued* | — | *queued* | — | — |
 | **KcatNet-3D** | C · 3D Structure | *queued* | *queued* | — | *queued* | — | — |
