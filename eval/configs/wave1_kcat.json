@@ -1,0 +1,106 @@
+{
+  "seed": 42,
+  "dataset": "EnzymeBench_v1 Wave-1 kcat (Tier 2 Standard Agg, val_max, all_substrate_smiles)",
+  "task": "log10_kcat_max",
+  "selection": "min val RMSE",
+  "models": {
+    "UniKP": {
+      "group": "A",
+      "trees": 1000,
+      "features": ["prott5", "smilestrfm"],
+      "selection": "one fixed ExtraTrees fit"
+    },
+    "MVKcat-ET": {
+      "group": "A",
+      "trees": 100,
+      "features": ["mvfull"],
+      "selection": "fixed ExtraTrees",
+      "variant": "upstream Morgan + molecular & protein descriptors + full-length ProtT5 mean"
+    },
+    "KinForm-H": {
+      "group": "A",
+      "trees": 100,
+      "features": ["smilestrfm", "kin_t5sites", "kin_esmc", "kin_esm2"],
+      "selection": "fixed ExtraTrees",
+      "variant": "binding+global, no PCA"
+    },
+    "CataPro": {
+      "group": "B",
+      "epochs": 150,
+      "batch": 64,
+      "features": ["prott5", "molt5", "maccs"],
+      "loss": "RMSE",
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "patience": 20,
+      "min_delta": 0.001
+    },
+    "DLKcat": {
+      "group": "B",
+      "epochs": 20,
+      "batch": 32,
+      "features": [],
+      "lr": 0.001,
+      "weight_decay": 0.000001,
+      "variant": "all reactants, masked minibatch, training-only vocabulary, log10 target, CUDA"
+    },
+    "CatPred": {
+      "group": "B",
+      "epochs": 30,
+      "batch": 16,
+      "features": ["esm33", "esm33long"],
+      "loss": "MVE",
+      "scheduler": "NoamLR"
+    },
+    "OmniESI": {
+      "group": "B",
+      "epochs": 30,
+      "batch": 8,
+      "features": ["esm33", "bigraph"],
+      "loss": "MSE",
+      "lr": 0.0001,
+      "variant": "OmniESI_ensemble.yaml, one member"
+    },
+    "CatESO": {
+      "group": "B",
+      "epochs": 100,
+      "batch": 8,
+      "features": ["esm36", "bigraph"],
+      "loss": "MSE",
+      "lr": 0.00007,
+      "variant": "model1",
+      "scheduler": "cosine",
+      "patience": 25,
+      "min_delta": 0.0005
+    },
+    "O2DENet-OmniESI": {
+      "group": "B",
+      "epochs": 100,
+      "batch": 8,
+      "lr": 0.0001,
+      "features": ["esm33", "bigraph", "o2esm33"],
+      "loss": "MSE(score, target) + 0.5 MSE(z_aug, z)",
+      "lam": 0.5,
+      "protein_mask": 0.10,
+      "node_mask": 0.05,
+      "patience": 25,
+      "min_delta": 0.0005,
+      "variant": "MESI graph, single seed, fixed masked ESM train view, canonical-order core protection, full reactants, CUDA"
+    },
+    "Interkcat": {
+      "group": "B",
+      "epochs": 200,
+      "batch": 32,
+      "grad_accum": 4,
+      "lr": 0.0001,
+      "mol_dim": 256,
+      "d": 256,
+      "dropout": 0.1,
+      "inter_model": "both",
+      "patience": 20,
+      "min_delta": 0.0005,
+      "features": ["esm150_l28"],
+      "variant": "ESM2-150M unfrozen last 2 layers (exact layer-28 cached input) + 3-layer GAT + bidirectional cross-attention, full reactants (32x4=128 eff bs)"
+    }
+  }
+}

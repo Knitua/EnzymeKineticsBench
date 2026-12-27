@@ -1,0 +1,5 @@
+﻿parameter,total_series_ge5,total_mutants,m3_seq40_test_series,m3_seq40_test_mutants,e1_seq70_test_series,e1_seq70_test_mutants,m6_temporal_test_series,m6_temporal_test_mutants,tier3_primary_series,tier3_primary_mutants
+Km,2366,19789,219,1832,172,1375,55,385,526,4283
+kcat,2073,17602,172,1527,160,1378,55,394,287,2387
+kcat/Km,1356,11605,122,1125,97,788,48,338,257,2220
+Ki,15,122,0,0,0,0,0,0,15,122

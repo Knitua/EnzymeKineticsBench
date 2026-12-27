@@ -1,0 +1,1488 @@
+{
+  "updated_at": "2026-12-27 12:26",
+  "completed_count": 18,
+  "total_wave1": 36,
+  "splits": {
+    "m1_random": [
+      {
+        "id": "MVKcat-ET",
+        "label": "MVKcat-ET",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.7351993352680247,
+          "PCC": 0.8577939050665645,
+          "Spearman": 0.8585576987342353,
+          "RMSE": 0.7719171113007034,
+          "MAE": 0.47679697928365894,
+          "within10x": 0.8603443800294194
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.7889096373650908,
+          "PCC": 0.8882490761798529,
+          "Spearman": 0.8865475633093229,
+          "RMSE": 0.6952688923649208,
+          "MAE": 0.4027284600976661,
+          "within10x": 0.8861689106487148
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.8231923914489006,
+          "PCC": 0.9089821935280609,
+          "Spearman": 0.8937592390638084,
+          "RMSE": 0.619103216593913,
+          "MAE": 0.32218243134212565,
+          "within10x": 0.9154135338345865
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "KinForm-H",
+        "label": "KinForm-H",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.7346009330735332,
+          "PCC": 0.8572503207058375,
+          "Spearman": 0.8546571585403457,
+          "RMSE": 0.7727888164866962,
+          "MAE": 0.4988092068946197,
+          "within10x": 0.859392575928009
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.7611810287120617,
+          "PCC": 0.8724727045586509,
+          "Spearman": 0.8689929602138164,
+          "RMSE": 0.7395252506738267,
+          "MAE": 0.4726988261091628,
+          "within10x": 0.8739290085679314
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.8102973100158704,
+          "PCC": 0.9013208062127845,
+          "Spearman": 0.8828837251150383,
+          "RMSE": 0.6412824135120196,
+          "MAE": 0.37928682052883383,
+          "within10x": 0.9078947368421053
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "UniKP",
+        "label": "UniKP",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "CPU 收尾中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CatPred",
+        "label": "CatPred",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.6140597538376692,
+          "PCC": 0.7861261639377394,
+          "Spearman": 0.7809385870277055,
+          "RMSE": 0.9319039819198581,
+          "MAE": 0.6432391955914097,
+          "within10x": 0.791641429436705
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.6726621303442113,
+          "PCC": 0.8207910167711996,
+          "Spearman": 0.8130698344687212,
+          "RMSE": 0.8657982855961067,
+          "MAE": 0.5966870734815407,
+          "within10x": 0.8155854753161975
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.6724383592586368,
+          "PCC": 0.822084481377256,
+          "Spearman": 0.7822728426567879,
+          "RMSE": 0.8426730491828666,
+          "MAE": 0.591134554864639,
+          "within10x": 0.8139097744360902
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "OmniESI",
+        "label": "OmniESI",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "GPU 续训中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "O2DENet-OmniESI",
+        "label": "O²DENet + OmniESI",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "GPU 训练中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CatESO",
+        "label": "CatESO (3B)",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "排程接力中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "Interkcat",
+        "label": "Interkcat",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "GPU 训练中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CataPro",
+        "label": "CataPro",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.34453878884692113,
+          "PCC": 0.5878045341442042,
+          "Spearman": 0.5852020727355477,
+          "RMSE": 1.2144639582476466,
+          "MAE": 0.9281741789621094,
+          "within10x": 0.6304404257160162
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.3932004923279093,
+          "PCC": 0.6300740727117603,
+          "Spearman": 0.6133855164422928,
+          "RMSE": 1.178802927035597,
+          "MAE": 0.9114951371573401,
+          "within10x": 0.6389228886168911
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.42105492968594616,
+          "PCC": 0.6546447448864261,
+          "Spearman": 0.6271174999303722,
+          "RMSE": 1.1202920796006535,
+          "MAE": 0.8509848028546543,
+          "within10x": 0.693609022556391
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "DLKcat",
+        "label": "DLKcat",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.22344784405419693,
+          "PCC": 0.4801230509601168,
+          "Spearman": 0.4555704148495864,
+          "RMSE": 1.3218934405735092,
+          "MAE": 1.0114027770811869,
+          "within10x": 0.5869170199878861
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.2987608066174883,
+          "PCC": 0.5473130768137086,
+          "Spearman": 0.5039076170762501,
+          "RMSE": 1.2672190308367224,
+          "MAE": 0.9762948133920301,
+          "within10x": 0.6017951856385149
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.3305302512831124,
+          "PCC": 0.576027333820492,
+          "Spearman": 0.4820069832229797,
+          "RMSE": 1.2046976525381792,
+          "MAE": 0.9362250759819637,
+          "within10x": 0.6240601503759399
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "ERBA-E5-3B",
+        "label": "ERBA (E5 · 3B)",
+        "family": "C",
+        "family_name": "C · 3D 结构",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "已排程",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "KcatNet-3D",
+        "label": "KcatNet-3D",
+        "family": "C",
+        "family_name": "C · 3D 结构",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "已排程",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      }
+    ],
+    "m2_enz100": [
+      {
+        "id": "MVKcat-ET",
+        "label": "MVKcat-ET",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.5016555040430075,
+          "PCC": 0.7091222712605586,
+          "Spearman": 0.7055726328972468,
+          "RMSE": 1.0700746168532003,
+          "MAE": 0.7721636093176036,
+          "within10x": 0.7141532495995954
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.5140064869883534,
+          "PCC": 0.7193999276028904,
+          "Spearman": 0.7226424322597361,
+          "RMSE": 1.0789853695903244,
+          "MAE": 0.8046686206797948,
+          "within10x": 0.6887218045112782
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.5751053660287688,
+          "PCC": 0.7600292435848359,
+          "Spearman": 0.7761400574798581,
+          "RMSE": 0.97142251877551,
+          "MAE": 0.7084321518731047,
+          "within10x": 0.7340267459138187
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.3114274669453564,
+            "PCC": 0.5726808576283311,
+            "Spearman": 0.5472350261723028,
+            "RMSE": 1.1970264851057244,
+            "MAE": 0.9156077561001238,
+            "within10x": 0.6381340579710145
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.21993321584228642,
+            "PCC": 0.49300589164747166,
+            "Spearman": 0.4632488189074842,
+            "RMSE": 1.3026192799032392,
+            "MAE": 1.0109049423513201,
+            "within10x": 0.589339591015756
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.20555667111855103,
+            "PCC": 0.4851508372483216,
+            "Spearman": 0.43566844734489474,
+            "RMSE": 1.2887145915730354,
+            "MAE": 1.0177250117979875,
+            "within10x": 0.5803037275655776
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": 0.14708107817156146,
+            "PCC": 0.47197058705312306,
+            "Spearman": 0.3589693975236574,
+            "RMSE": 1.265184537543967,
+            "MAE": 1.0136176140760473,
+            "within10x": 0.5835051546391753
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.05521763673653357,
+            "PCC": 0.2602882542949968,
+            "Spearman": 0.20438778435808685,
+            "RMSE": 1.505772484958822,
+            "MAE": 1.226766616639962,
+            "within10x": 0.4864864864864865
+          }
+        },
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "KinForm-H",
+        "label": "KinForm-H",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.49889347240244697,
+          "PCC": 0.7075853806215848,
+          "Spearman": 0.7064342197201152,
+          "RMSE": 1.0730359177414404,
+          "MAE": 0.7685869284759684,
+          "within10x": 0.7217398634409509
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.5062020607410733,
+          "PCC": 0.712601476084458,
+          "Spearman": 0.715583612365111,
+          "RMSE": 1.0876144183697625,
+          "MAE": 0.8113264892240862,
+          "within10x": 0.6898496240601504
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.5629962073116357,
+          "PCC": 0.7512646041775948,
+          "Spearman": 0.7630931155921565,
+          "RMSE": 0.9851676594693612,
+          "MAE": 0.7178493517664368,
+          "within10x": 0.736998514115899
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.3411752730924439,
+            "PCC": 0.5925633718109535,
+            "Spearman": 0.566227989727921,
+            "RMSE": 1.1708839624298968,
+            "MAE": 0.887929282760717,
+            "within10x": 0.6585144927536232
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.2624419341589056,
+            "PCC": 0.5271826018543795,
+            "Spearman": 0.496789506935743,
+            "RMSE": 1.266629846356491,
+            "MAE": 0.976478999399147,
+            "within10x": 0.6178343949044586
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.2458816142325031,
+            "PCC": 0.515859740263651,
+            "Spearman": 0.4501975325356968,
+            "RMSE": 1.2555819080511224,
+            "MAE": 0.9876685226265718,
+            "within10x": 0.6079153244362633
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": 0.1567460499842086,
+            "PCC": 0.46897249169288496,
+            "Spearman": 0.35637176304453155,
+            "RMSE": 1.2579958054140177,
+            "MAE": 1.0045749084417654,
+            "within10x": 0.6020618556701031
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.11792614170924387,
+            "PCC": 0.16883223977846804,
+            "Spearman": 0.10579033169416431,
+            "RMSE": 1.549868645034009,
+            "MAE": 1.2802817795234325,
+            "within10x": 0.4774774774774775
+          }
+        },
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "UniKP",
+        "label": "UniKP",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "CPU 收尾中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CatPred",
+        "label": "CatPred",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.4354845435576232,
+          "PCC": 0.666614124287338,
+          "Spearman": 0.657043644628314,
+          "RMSE": 1.1389040780685005,
+          "MAE": 0.8255315977301048,
+          "within10x": 0.6939222793559808
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.4807324191924137,
+          "PCC": 0.6956298556770001,
+          "Spearman": 0.6842750673633062,
+          "RMSE": 1.1153108430182237,
+          "MAE": 0.8318678844801904,
+          "within10x": 0.6842105263157895
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.4914553161007915,
+          "PCC": 0.702398582415249,
+          "Spearman": 0.6963743950940163,
+          "RMSE": 1.0627524208444281,
+          "MAE": 0.7880080235493298,
+          "within10x": 0.7013372956909361
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.2913979985695132,
+            "PCC": 0.5540647023330538,
+            "Spearman": 0.5170619819924026,
+            "RMSE": 1.214311476333437,
+            "MAE": 0.9030654743525555,
+            "within10x": 0.6512681159420289
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.20653099041615586,
+            "PCC": 0.47909544578708446,
+            "Spearman": 0.441152632024511,
+            "RMSE": 1.3137616904129952,
+            "MAE": 0.997020156271502,
+            "within10x": 0.5977204156889038
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.20394087317514298,
+            "PCC": 0.4847675574370301,
+            "Spearman": 0.42363069128532155,
+            "RMSE": 1.290024467684406,
+            "MAE": 1.0051623001699102,
+            "within10x": 0.5918085595950299
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": 0.1775579080300339,
+            "PCC": 0.47332321081432954,
+            "Spearman": 0.38636299300216065,
+            "RMSE": 1.2423748908757175,
+            "MAE": 0.9923814773732583,
+            "within10x": 0.5752577319587628
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.03005270862372167,
+            "PCC": 0.32905640419935667,
+            "Spearman": 0.30188389523289294,
+            "RMSE": 1.487709240664418,
+            "MAE": 1.2462153177989386,
+            "within10x": 0.42792792792792794
+          }
+        },
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "OmniESI",
+        "label": "OmniESI",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.4487698612566834,
+          "PCC": 0.6768316683912542,
+          "Spearman": 0.6671727461452986,
+          "RMSE": 1.1254227932981788,
+          "MAE": 0.8255231483740993,
+          "within10x": 0.6931636179718452
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.47019552509367857,
+          "PCC": 0.6921213186567389,
+          "Spearman": 0.6756836899039146,
+          "RMSE": 1.126569867266915,
+          "MAE": 0.8510380340385337,
+          "within10x": 0.6714285714285714
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.4417650336180864,
+          "PCC": 0.6768444424578101,
+          "Spearman": 0.6711019207489795,
+          "RMSE": 1.1134636959126898,
+          "MAE": 0.8266222443396535,
+          "within10x": 0.6968796433878157
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.29118116326904475,
+            "PCC": 0.5509747910930384,
+            "Spearman": 0.5231297639710647,
+            "RMSE": 1.214497254424113,
+            "MAE": 0.9230043269030156,
+            "within10x": 0.6313405797101449
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.2131842756798158,
+            "PCC": 0.4756723557196675,
+            "Spearman": 0.4510532841635539,
+            "RMSE": 1.3082421102448738,
+            "MAE": 1.0029131014482582,
+            "within10x": 0.5940328528327188
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.21160731569242963,
+            "PCC": 0.47167336946005994,
+            "Spearman": 0.4254011912584085,
+            "RMSE": 1.2837976532455126,
+            "MAE": 1.0092792570933635,
+            "within10x": 0.5858260469397146
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": 0.1250327418699263,
+            "PCC": 0.3842972931754175,
+            "Spearman": 0.3376142180768518,
+            "RMSE": 1.2814329936636066,
+            "MAE": 1.0096112578722547,
+            "within10x": 0.5773195876288659
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.13197631740792115,
+            "PCC": 0.04625958884877658,
+            "Spearman": 0.057354561844637275,
+            "RMSE": 1.5595776643598307,
+            "MAE": 1.2712601705967987,
+            "within10x": 0.481981981981982
+          }
+        },
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "O2DENet-OmniESI",
+        "label": "O²DENet + OmniESI",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "GPU 续训中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CatESO",
+        "label": "CatESO (3B)",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "排程接力中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "Interkcat",
+        "label": "Interkcat",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "GPU 训练中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CataPro",
+        "label": "CataPro",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.32361709303652253,
+          "PCC": 0.571673306976964,
+          "Spearman": 0.5668699867519409,
+          "RMSE": 1.2466528702591693,
+          "MAE": 0.9620129917482176,
+          "within10x": 0.6135041726376127
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.36327488102367556,
+          "PCC": 0.6118895820959858,
+          "Spearman": 0.604709134256301,
+          "RMSE": 1.2350265995418945,
+          "MAE": 0.9682047242047735,
+          "within10x": 0.5932330827067669
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.42669561678399626,
+          "PCC": 0.6634522499101628,
+          "Spearman": 0.6624089605496847,
+          "RMSE": 1.1283924577618476,
+          "MAE": 0.8829319594552413,
+          "within10x": 0.637444279346211
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.20369870768451404,
+            "PCC": 0.4815823010745505,
+            "Spearman": 0.45684105765826155,
+            "RMSE": 1.2872639959597936,
+            "MAE": 1.0085245493704238,
+            "within10x": 0.573822463768116
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.14506587321851028,
+            "PCC": 0.4215161284532306,
+            "Spearman": 0.3972099755748929,
+            "RMSE": 1.363697158732937,
+            "MAE": 1.0719593310431945,
+            "within10x": 0.5407308079114985
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.14738945578182228,
+            "PCC": 0.43162005307902246,
+            "Spearman": 0.3741881967050076,
+            "RMSE": 1.3350595392900184,
+            "MAE": 1.0698209180462765,
+            "within10x": 0.5315232397606995
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": 0.04489503880546464,
+            "PCC": 0.3972497824619939,
+            "Spearman": 0.3123678296646933,
+            "RMSE": 1.3388303579164575,
+            "MAE": 1.0743933720030834,
+            "within10x": 0.5278350515463918
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.25768527727976864,
+            "PCC": 0.20636447253492027,
+            "Spearman": 0.17788478021533913,
+            "RMSE": 1.6438959474558685,
+            "MAE": 1.392469742022647,
+            "within10x": 0.35585585585585583
+          }
+        },
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "DLKcat",
+        "label": "DLKcat",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.29597037093642975,
+          "PCC": 0.5508638995151285,
+          "Spearman": 0.537153130505683,
+          "RMSE": 1.2718757813968558,
+          "MAE": 0.9658097518675571,
+          "within10x": 0.6142628340217483
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.33808681346583447,
+          "PCC": 0.5825911087594521,
+          "Spearman": 0.5680359606947778,
+          "RMSE": 1.2592177483086875,
+          "MAE": 0.9773418784889019,
+          "within10x": 0.5958646616541353
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.3887504716129586,
+          "PCC": 0.6347397742205483,
+          "Spearman": 0.6117047991154546,
+          "RMSE": 1.1651365121828767,
+          "MAE": 0.9052386144459336,
+          "within10x": 0.62555720653789
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.08949294816282627,
+            "PCC": 0.3837638324199898,
+            "Spearman": 0.36053106243460264,
+            "RMSE": 1.376482102918128,
+            "MAE": 1.0703365888634568,
+            "within10x": 0.5538949275362319
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.02723451556526879,
+            "PCC": 0.3126342684660906,
+            "Spearman": 0.30385555651225854,
+            "RMSE": 1.4546405344194742,
+            "MAE": 1.1354052151700686,
+            "within10x": 0.5293328863560174
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.0009982090598189552,
+            "PCC": 0.30513680389938985,
+            "Spearman": 0.2732799399742997,
+            "RMSE": 1.4451349953272616,
+            "MAE": 1.150343064145118,
+            "within10x": 0.5154164749194662
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": -0.09367398897645085,
+            "PCC": 0.2674523657898225,
+            "Spearman": 0.23112693472507143,
+            "RMSE": 1.4326626623974892,
+            "MAE": 1.1340239462488995,
+            "within10x": 0.5257731958762887
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.29187177558062527,
+            "PCC": 0.07056621916595718,
+            "Spearman": -0.024954988506990725,
+            "RMSE": 1.6660884026061513,
+            "MAE": 1.3425233816547755,
+            "within10x": 0.42342342342342343
+          }
+        },
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "ERBA-E5-3B",
+        "label": "ERBA (E5 · 3B)",
+        "family": "C",
+        "family_name": "C · 3D 结构",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "已排程",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "KcatNet-3D",
+        "label": "KcatNet-3D",
+        "family": "C",
+        "family_name": "C · 3D 结构",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "已排程",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      }
+    ],
+    "m3_seq40": [
+      {
+        "id": "MVKcat-ET",
+        "label": "MVKcat-ET",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.14669895625202467,
+          "PCC": 0.38925361890579047,
+          "Spearman": 0.3602805513820145,
+          "RMSE": 1.34394484943865,
+          "MAE": 1.038650452460727,
+          "within10x": 0.579397672826831
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.13773796229359692,
+          "PCC": 0.3741452185657436,
+          "Spearman": 0.34904365917426167,
+          "RMSE": 1.298212946597518,
+          "MAE": 0.994948631017989,
+          "within10x": 0.6157920077034184
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.08033591721243516,
+          "PCC": 0.15295555139746925,
+          "Spearman": 0.14924564762460932,
+          "RMSE": 1.2302391154126429,
+          "MAE": 0.9573051950134376,
+          "within10x": 0.6078431372549019
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": 0.017619204661103463,
+          "median_spearman_rho": 0.0,
+          "mean_ndcg_at_3": 0.5812987623561917,
+          "delta_sign_acc": 0.5020891364902507,
+          "delta_pcc": 0.02091612009790853,
+          "delta_rmse": 1.1634767476886407
+        }
+      },
+      {
+        "id": "KinForm-H",
+        "label": "KinForm-H",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.1480592618566967,
+          "PCC": 0.3903900235131335,
+          "Spearman": 0.3414505176479553,
+          "RMSE": 1.3428731849242257,
+          "MAE": 1.0532868747020767,
+          "within10x": 0.5650239561943874
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.12520450496418556,
+          "PCC": 0.36171050225109463,
+          "Spearman": 0.30531724072150107,
+          "RMSE": 1.3076140302394357,
+          "MAE": 1.022129130833465,
+          "within10x": 0.5729417428984112
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.007648537443608383,
+          "PCC": 0.2151521820328291,
+          "Spearman": 0.21829612723020816,
+          "RMSE": 1.1881319187426997,
+          "MAE": 0.9155622998361806,
+          "within10x": 0.6294117647058823
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": 0.06638053468232738,
+          "median_spearman_rho": 0.03211144314951885,
+          "mean_ndcg_at_3": 0.5710213670323439,
+          "delta_sign_acc": 0.5111420612813371,
+          "delta_pcc": -0.07966346694727655,
+          "delta_rmse": 1.177432851039301
+        }
+      },
+      {
+        "id": "UniKP",
+        "label": "UniKP",
+        "family": "A",
+        "family_name": "A · 表征+树",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.15043598985483242,
+          "PCC": 0.40938544517495606,
+          "Spearman": 0.3883132660686193,
+          "RMSE": 1.3409987156911687,
+          "MAE": 1.0355484294458726,
+          "within10x": 0.5770020533880903
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.13709723706018917,
+          "PCC": 0.38884972176545435,
+          "Spearman": 0.3773010238850899,
+          "RMSE": 1.298695191722685,
+          "MAE": 0.9913447717597957,
+          "within10x": 0.6013480982185845
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.007420789494797964,
+          "PCC": 0.197252259029897,
+          "Spearman": 0.181685092407155,
+          "RMSE": 1.18799764082288,
+          "MAE": 0.9158506467200861,
+          "within10x": 0.611764705882353
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": 0.11905382336457669,
+          "median_spearman_rho": 0.19999999999999998,
+          "mean_ndcg_at_3": 0.609274018863293,
+          "delta_sign_acc": 0.5759052924791086,
+          "delta_pcc": 0.10483361609875645,
+          "delta_rmse": 1.1650953848344634
+        }
+      },
+      {
+        "id": "CatPred",
+        "label": "CatPred",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.054946518826628266,
+          "PCC": 0.2929475482603044,
+          "Spearman": 0.2602757111816541,
+          "RMSE": 1.414355233832992,
+          "MAE": 1.0965880425181236,
+          "within10x": 0.5493953912845083
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.03412624364178851,
+          "PCC": 0.27663310611440695,
+          "Spearman": 0.27205436264447214,
+          "RMSE": 1.3739992189767887,
+          "MAE": 1.0465528766721282,
+          "within10x": 0.5816080885893115
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.15800694169450713,
+          "PCC": 0.16037789432369906,
+          "Spearman": 0.22091280688733037,
+          "RMSE": 1.2736957660752342,
+          "MAE": 0.96313945735903,
+          "within10x": 0.6254901960784314
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": -0.05129152762977916,
+          "median_spearman_rho": 0.0,
+          "mean_ndcg_at_3": 0.5310457344783663,
+          "delta_sign_acc": 0.5362116991643454,
+          "delta_pcc": -0.006955937264479893,
+          "delta_rmse": 1.1713629047648235
+        }
+      },
+      {
+        "id": "OmniESI",
+        "label": "OmniESI",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.05797065475051466,
+          "PCC": 0.3090989033171606,
+          "Spearman": 0.271283840928162,
+          "RMSE": 1.4120904785758328,
+          "MAE": 1.108014889082426,
+          "within10x": 0.5422085329682865
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.006882393260094655,
+          "PCC": 0.25809063040220453,
+          "Spearman": 0.22344106024748722,
+          "RMSE": 1.3932422744185458,
+          "MAE": 1.085686012328742,
+          "within10x": 0.561386615310544
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.18344042093195512,
+          "PCC": 0.17333964081279604,
+          "Spearman": 0.11601968603222318,
+          "RMSE": 1.287606982481273,
+          "MAE": 1.0241084662994546,
+          "within10x": 0.5549019607843138
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": 0.10354496069748693,
+          "median_spearman_rho": 0.13939393939393938,
+          "mean_ndcg_at_3": 0.5902727179724708,
+          "delta_sign_acc": 0.6183844011142061,
+          "delta_pcc": 0.14512416081013269,
+          "delta_rmse": 1.1241202819024994
+        }
+      },
+      {
+        "id": "O2DENet-OmniESI",
+        "label": "O²DENet + OmniESI",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "GPU 训练中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CatESO",
+        "label": "CatESO (3B)",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "排程接力中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "Interkcat",
+        "label": "Interkcat",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "running",
+        "status_text": "GPU 训练中",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "CataPro",
+        "label": "CataPro",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.18205845730980585,
+          "PCC": 0.4351302281225394,
+          "Spearman": 0.4147360883612416,
+          "RMSE": 1.3158047260359194,
+          "MAE": 1.015002114030552,
+          "within10x": 0.592972849646361
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.12680844837954286,
+          "PCC": 0.3887776027022861,
+          "Spearman": 0.37189469448730367,
+          "RMSE": 1.3064147206984424,
+          "MAE": 1.0054390101853137,
+          "within10x": 0.601829561868079
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.07079571696378051,
+          "PCC": 0.21272877628442174,
+          "Spearman": 0.22783332525448138,
+          "RMSE": 1.2247950894103636,
+          "MAE": 0.9253597798448785,
+          "within10x": 0.6431372549019608
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": 0.11561212820586385,
+          "median_spearman_rho": 0.2,
+          "mean_ndcg_at_3": 0.59567330784897,
+          "delta_sign_acc": 0.5710306406685237,
+          "delta_pcc": 0.12886334789744586,
+          "delta_rmse": 1.1494106198309972
+        }
+      },
+      {
+        "id": "DLKcat",
+        "label": "DLKcat",
+        "family": "B",
+        "family_name": "B · 深度学习",
+        "cluster": "GPU Cluster",
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.06840006231392581,
+          "PCC": 0.29294092725027115,
+          "Spearman": 0.2797473481704627,
+          "RMSE": 1.4042519454203728,
+          "MAE": 1.0898786339182438,
+          "within10x": 0.5561259411362081
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.07391458482882807,
+          "PCC": 0.30555389363525587,
+          "Spearman": 0.2787109406416082,
+          "RMSE": 1.3454012446611028,
+          "MAE": 1.0334531231147288,
+          "within10x": 0.5897929706307173
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.1996865693548373,
+          "PCC": 0.13940026613571005,
+          "Spearman": 0.11088342862670586,
+          "RMSE": 1.2964149250216825,
+          "MAE": 1.0173083502810927,
+          "within10x": 0.5568627450980392
+        },
+        "m2_multibin": null,
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": 0.05100183278354458,
+          "median_spearman_rho": 0.0,
+          "mean_ndcg_at_3": 0.5683863244739821,
+          "delta_sign_acc": 0.15181058495821728,
+          "delta_pcc": -0.0534390952358837,
+          "delta_rmse": 1.1714889477579178
+        }
+      },
+      {
+        "id": "ERBA-E5-3B",
+        "label": "ERBA (E5 · 3B)",
+        "family": "C",
+        "family_name": "C · 3D 结构",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "已排程",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      },
+      {
+        "id": "KcatNet-3D",
+        "label": "KcatNet-3D",
+        "family": "C",
+        "family_name": "C · 3D 结构",
+        "cluster": "GPU Cluster",
+        "status": "queued",
+        "status_text": "已排程",
+        "tier2_all": null,
+        "tier3_primary": null,
+        "tier4_gold_cand": null,
+        "m2_multibin": null,
+        "m3_mutant_ranking": null
+      }
+    ]
+  },
+  "zoo": [
+    {
+      "fam": "A",
+      "fam_label": "A · 预训练表征 + 树",
+      "model": "MVKcat-ET",
+      "wave": "Wave-1",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
+      "prot": "全长 ProtT5-XL + 28 维序列理化描述符",
+      "mol": ". 拼接全底物 SMILES → Morgan 指纹 + 11 理化描述符",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "A",
+      "fam_label": "A · 预训练表征 + 树",
+      "model": "KinForm-H",
+      "wave": "Wave-1",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
+      "prot": "ProtT5 + ESM-2 650M + ESM-C 600M + Pseq2Sites 位点加权",
+      "mol": ". 拼接全底物 SMILES → SMILES-Transformer",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "A",
+      "fam_label": "A · 预训练表征 + 树",
+      "model": "UniKP",
+      "wave": "Wave-1",
+      "status_key": "running",
+      "status_text": "M3 已完 · M1/M2 进行中",
+      "prot": "ProtT5-XL",
+      "mol": ". 拼接全底物 SMILES → SMILES-Transformer",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "B",
+      "fam_label": "B · 端到端深度学习",
+      "model": "CatPred",
+      "wave": "Wave-1",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
+      "prot": "ESM-2 650M + 序列注意力分支",
+      "mol": "全部底物多组分分子图 (D-MPNN)",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "B",
+      "fam_label": "B · 端到端深度学习",
+      "model": "CataPro",
+      "wave": "Wave-1",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
+      "prot": "ProtT5-XL",
+      "mol": ". 拼接全底物 SMILES → MolT5 + MACCS",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "B",
+      "fam_label": "B · 端到端深度学习",
+      "model": "DLKcat",
+      "wave": "Wave-1",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
+      "prot": "全长三肽 3-mer CNN（GPU 适配版）",
+      "mol": ". 拼接全底物多组分分子图 (GNN)",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "B",
+      "fam_label": "B · 端到端深度学习",
+      "model": "OmniESI",
+      "wave": "Wave-1",
+      "status_key": "running",
+      "status_text": "M2/M3 已完 · M1 进行中",
+      "prot": "ESM-2 650M",
+      "mol": "全部底物多组分分子图（双向交互）",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "B",
+      "fam_label": "B · 端到端深度学习",
+      "model": "O²DENet + OmniESI",
+      "wave": "Wave-1",
+      "status_key": "running",
+      "status_text": "M1/M2/M3 GPU 训练中",
+      "prot": "ESM-2 650M（+10% 残基掩码增强）",
+      "mol": "全部底物多组分分子图（+5% 原子掩码）",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "B",
+      "fam_label": "B · 端到端深度学习",
+      "model": "Interkcat",
+      "wave": "Wave-1",
+      "status_key": "running",
+      "status_text": "M1/M2/M3 3 卡训练中",
+      "prot": "ESM-2 150M（解冻顶 2 层 + 双向交叉注意力）",
+      "mol": "已核源码：支持 . 拼接全底物多组分分子图 (RDKit)",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "B",
+      "fam_label": "B · 端到端深度学习",
+      "model": "CatESO (3B)",
+      "wave": "Wave-1",
+      "status_key": "queued",
+      "status_text": "已排程接力",
+      "prot": "ESM-2 3B",
+      "mol": "全部底物多组分分子图",
+      "col": "all_substrate_smiles (97.6%)"
+    },
+    {
+      "fam": "C",
+      "fam_label": "C · 三维结构感知",
+      "model": "ERBA (E5 · 3B)",
+      "wave": "Wave-1",
+      "status_key": "queued",
+      "status_text": "已排程 (3B 特征已完)",
+      "prot": "ESM-2 3B (LoRA) + FPocket 4.0 单体 3D 活性口袋 E-GNN (MRCA + G-MoE + ESDA)",
+      "mol": "全部底物多组分分子图 (D-MPNN + 1024-bit Morgan)",
+      "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
+    },
+    {
+      "fam": "C",
+      "fam_label": "C · 三维结构感知",
+      "model": "KcatNet-3D",
+      "wave": "Wave-1",
+      "status_key": "queued",
+      "status_text": "已排程 (特征提取中)",
+      "prot": "ProtT5-XL + ESM-2 650M + 真实 3D PDB 8Å Cα 残基接触图 PNA",
+      "mol": "已核源码：支持 . 拼接全底物 RDKit 43 维原子图 + SMILES-Trfm",
+      "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
+    },
+    {
+      "fam": "C",
+      "fam_label": "C · 三维结构感知",
+      "model": "EnzymePlex",
+      "wave": "Wave-2",
+      "status_key": "planned",
+      "status_text": "Wave-2 扩展",
+      "prot": "蛋白序列 + 单体 3D 结构/口袋（直接复用 34,905 3D 资产）",
+      "mol": "全底物 SMILES 图表征",
+      "col": "all_substrate_smiles + 3D/FPocket 资产"
+    },
+    {
+      "fam": "C",
+      "fam_label": "C · 三维结构感知",
+      "model": "GraphKcat",
+      "wave": "Wave-2",
+      "status_key": "planned",
+      "status_text": "Wave-2 复合物专项",
+      "prot": "复合物 3D（蛋白+配体对接如 Chai-1 / Boltz-2）+ pH/T",
+      "mol": "单底物 3D 配体坐标 + SMILES",
+      "col": "复合物对接子集（后续专项）"
+    },
+    {
+      "fam": "C",
+      "fam_label": "C · 三维结构感知",
+      "model": "UniKineG",
+      "wave": "Wave-2",
+      "status_key": "planned",
+      "status_text": "Wave-2 复合物专项",
+      "prot": "ESM-2 + GVP + 分子对接统一 3D 坐标",
+      "mol": "单底物 3D 配体坐标 + SMILES",
+      "col": "复合物对接子集（后续专项）"
+    },
+    {
+      "fam": "D",
+      "fam_label": "D · 完整反应感知",
+      "model": "PMAK",
+      "wave": "Wave-2",
+      "status_key": "planned",
+      "status_text": "Wave-2 完整反应子榜",
+      "prot": "ProtT5（残基感知注意力）",
+      "mol": "完整有向反应 SMILES（底物 >> 产物）→ RXNFP",
+      "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"
+    },
+    {
+      "fam": "D",
+      "fam_label": "D · 完整反应感知",
+      "model": "MCKcat",
+      "wave": "Wave-2",
+      "status_key": "planned",
+      "status_text": "Wave-2 完整反应子榜",
+      "prot": "ProtT5-XL（双向交叉注意力）",
+      "mol": "完整有向反应 SMILES（底物 >> 产物）→ RXNFP",
+      "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"
+    },
+    {
+      "fam": "D",
+      "fam_label": "D · 完整反应感知",
+      "model": "TurNuP",
+      "wave": "Wave-2",
+      "status_key": "planned",
+      "status_text": "Wave-2 完整反应子榜",
+      "prot": "微调 ESM-1b",
+      "mol": "完整有向反应 SMILES（底物 >> 产物）→ DRFP 差分指纹",
+      "col": "完整反应子集（与 A/B/C 强基线同子集单开子榜）"
+    }
+  ]
+}

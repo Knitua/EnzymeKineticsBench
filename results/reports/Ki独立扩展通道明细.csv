@@ -1,0 +1,7 @@
+﻿ki_channel,source_family,rows,uniq_pairs,uniq_seqs,with_smiles
+Ki_inhibitor_only_hold_ext,CZ_extra,11302,11283,2714,2343
+Ki_inhibitor_only_hold_ext,BRENDA,6719,5538,1106,1623
+Ki_full_with_substrate,BRENDA,4524,4077,792,967
+Ki_full_with_substrate,SABIO-RK,4047,3014,1031,3277
+Ki_full_with_substrate,原始论文,19,16,16,6
+Ki_full_with_substrate,Paper,5,5,5,5

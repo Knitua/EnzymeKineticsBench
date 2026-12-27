@@ -1,0 +1,46 @@
+# Large data & model artifacts (host on Hugging Face / Zenodo / Releases)
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.fp16
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.joblib
+*.pkl
+*.pdb
+*.pdb.gz
+*.cif
+*.cif.gz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Secrets, credentials, and environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
+*token*
+*otp*
+
+# Logs, caches, and OS files
+*.log
+*.out
+*.err
+*.tmp
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

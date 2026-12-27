@@ -1,0 +1,5 @@
+﻿parameter,t1_rows,all_subs_smiles_ok,pct_all_subs_smiles,strict_single_analyte,primary_sub_smiles_ok,pct_primary_sub_smiles,cofactor_recovered_kcat,cofactor_plus_km_verified
+Km,287337,280889,97.76,287337,287337,100.0,0,0
+kcat,249148,245396,98.49,224802,241313,96.86,16511,1499
+kcat/Km,126418,122987,97.29,126418,126418,100.0,0,0
+Ki,8549,6568,76.83,8549,8549,100.0,0,0
