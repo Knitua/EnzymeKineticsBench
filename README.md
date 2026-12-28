@@ -27,24 +27,24 @@
 
 All Wave-1 A/B/C models are trained strictly on the **Tier 2 Standard Training Pool** (`all_substrate_smiles`, `97.6%` coverage, `116,755` labels across `35,180` unique enzymes and `19,909` unique substrate sets) and evaluated via the unified [`eval/src/eval_suite.py`](eval/src/eval_suite.py).
 
-> **Status**: `34 / 42` Wave-1 runs completed (including `ERBA-E5-3B` 3/3, `KcatNet-3D` 3/3, `RACER-R5 (Seq+Graph)` 3/3, and 100% completed 3D Structure & FPocket 4.0 Atlas; final 8 runs including `RACER-R5 (Full + ADiT-S)` currently running). Full metrics (including Tier 3/4 slices, M2 5-bin decay, and M3 mutant ranking) are stored in [`results/wave1_kcat_results.json`](results/wave1_kcat_results.json).
+> **Status**: `41 / 42` Wave-1 runs completed (`13 / 14` models 100% finished across M1/M2/M3, including all Group-C 3D models `KcatNet-3D`, `ERBA-E5-3B`, and `RACER-R5 (Full + ADiT-S)`; only `CatESO (3B) M1` finishing). Full metrics (including Tier 3/4 slices, M2 5-bin decay, and M3 mutant ranking) are stored in [`results/wave1_kcat_results.json`](results/wave1_kcat_results.json).
 
 | Model | Family | M1 Random `R²` | M2 Cold Enzyme `R²` | M2 `<40%` Slice `R²` | M3 `<40%` OOD `R²` | M3 Mutant `Mean ρ` | M3 `NDCG@3` |
 |---|---|---:|---:|---:|---:|---:|---:|
 | **MVKcat-ET** | A · PLM + Tree | **0.7352** | **0.5017** | 0.147 | 0.1467 | 0.018 | 0.581 |
 | **KinForm-H** | A · PLM + Tree | 0.7346 | 0.4989 | 0.157 | 0.1481 | 0.066 | 0.571 |
-| **UniKP** | A · PLM + Tree | 0.7224 | 0.4989 | 0.131 | 0.1504 | 0.119 | **0.609** |
-| **KcatNet-3D** | C · 3D Structure | 0.6858 | 0.4840 | 0.093 | 0.1636 | **0.137** | 0.602 |
+| **UniKP** | A · PLM + Tree | 0.7224 | 0.4989 | 0.131 | 0.1504 | 0.119 | 0.609 |
+| **CatESO (3B)** | B · Deep Learning | *running* | 0.4998 | 0.176 | 0.0652 | **0.246** | **0.661** |
+| **Interkcat** | B · Deep Learning | 0.6949 | 0.4445 | -0.027 | 0.0868 | 0.091 | 0.586 |
+| **KcatNet-3D** | C · 3D Structure | 0.6858 | 0.4840 | 0.093 | 0.1636 | 0.137 | 0.602 |
+| **O²DENet + OmniESI** | B · Deep Learning | 0.6656 | 0.4629 | 0.127 | 0.1276 | 0.047 | 0.574 |
 | **ERBA (E5 · 3B)** | C · 3D Structure | 0.6654 | 0.4114 | 0.127 | 0.1012 | 0.072 | 0.567 |
-| **O²DENet + OmniESI** | B · Deep Learning | *running* | 0.4629 | 0.127 | 0.1276 | 0.047 | 0.574 |
 | **OmniESI** | B · Deep Learning | 0.6414 | 0.4488 | 0.125 | 0.0580 | 0.104 | 0.590 |
-| **Interkcat** | B · Deep Learning | *running* | 0.4445 | -0.027 | 0.0868 | 0.091 | 0.586 |
+| **RACER-R5 (Full + ADiT-S)** | C · 3D Structure | 0.6305 | 0.4155 | -0.062 | 0.0773 | -0.073 | 0.501 |
 | **CatPred** | B · Deep Learning | 0.6141 | 0.4355 | **0.178** | 0.0549 | -0.051 | 0.531 |
 | **RACER-R5 (Seq+Graph)** | B · Deep Learning | 0.6083 | 0.4171 | 0.015 | 0.1321 | -0.010 | 0.528 |
 | **CataPro** | B · Deep Learning | 0.3445 | 0.3236 | 0.045 | **0.1821** | 0.116 | 0.596 |
 | **DLKcat** | B · Deep Learning | 0.2234 | 0.2960 | -0.094 | 0.0684 | 0.051 | 0.568 |
-| **CatESO (3B)** | B · Deep Learning | *running* | *running* | — | *running* | — | — |
-| **RACER-R5 (Full + ADiT-S)** | C · 3D Structure | *running* | *running* | — | *running* | — | — |
 
 ---
 

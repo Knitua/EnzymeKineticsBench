@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28 13:11",
-  "completed_count": 34,
+  "updated_at": "2026-12-28 15:20",
+  "completed_count": 41,
   "total_wave1": 42,
   "splits": {
     "m1_random": [
@@ -194,11 +194,35 @@
         "label": "O²DENet + OmniESI",
         "family": "B",
         "family_name": "B · 深度学习",
-        "status": "running",
-        "status_text": "GPU 收尾中",
-        "tier2_all": null,
-        "tier3_primary": null,
-        "tier4_gold_cand": null,
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.6655926049553775,
+          "PCC": 0.8186751636855663,
+          "Spearman": 0.8140520553274729,
+          "RMSE": 0.8674592233716992,
+          "MAE": 0.5871787492598978,
+          "within10x": 0.8255602665051484
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.7233138745022692,
+          "PCC": 0.8511285298139339,
+          "Spearman": 0.8448867757666447,
+          "RMSE": 0.7959985683198616,
+          "MAE": 0.5428638369434214,
+          "within10x": 0.8506731946144431
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.7555006950755765,
+          "PCC": 0.8714095778718727,
+          "Spearman": 0.8510828667225583,
+          "RMSE": 0.7280335607802233,
+          "MAE": 0.4931964157167236,
+          "within10x": 0.8909774436090225
+        },
         "m2_multibin": null,
         "m3_mutant_ranking": null
       },
@@ -208,7 +232,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "running",
-        "status_text": "GPU 续训中",
+        "status_text": "GPU 收尾中",
         "tier2_all": null,
         "tier3_primary": null,
         "tier4_gold_cand": null,
@@ -220,11 +244,35 @@
         "label": "Interkcat",
         "family": "B",
         "family_name": "B · 深度学习",
-        "status": "running",
-        "status_text": "GPU 收尾中",
-        "tier2_all": null,
-        "tier3_primary": null,
-        "tier4_gold_cand": null,
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.694882720792188,
+          "PCC": 0.8394967968801444,
+          "Spearman": 0.8315608607690445,
+          "RMSE": 0.8285992467966852,
+          "MAE": 0.5356165410990957,
+          "within10x": 0.8452885696980185
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.7689763348171343,
+          "PCC": 0.879059929832297,
+          "Spearman": 0.8716179718105744,
+          "RMSE": 0.7273556730758295,
+          "MAE": 0.45854198976420235,
+          "within10x": 0.8763769889840881
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.7991411061456974,
+          "PCC": 0.897722838535459,
+          "Spearman": 0.8784271460090084,
+          "RMSE": 0.6598695965572249,
+          "MAE": 0.4057646341279952,
+          "within10x": 0.9060150375939849
+        },
         "m2_multibin": null,
         "m3_mutant_ranking": null
       },
@@ -418,11 +466,35 @@
         "label": "RACER-R5 (Full + ADiT-S)",
         "family": "C",
         "family_name": "C · 3D 结构",
-        "status": "running",
-        "status_text": "ADiT-S 3D 提特征中",
-        "tier2_all": null,
-        "tier3_primary": null,
-        "tier4_gold_cand": null,
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11557,
+          "R2": 0.6304530962200251,
+          "PCC": 0.7973213506006906,
+          "Spearman": 0.7922033193236452,
+          "RMSE": 0.9118972723038763,
+          "MAE": 0.6278530047974941,
+          "within10x": 0.8004672492861469
+        },
+        "tier3_primary": {
+          "n": 2451,
+          "R2": 0.6933774366043024,
+          "PCC": 0.8337750970405773,
+          "Spearman": 0.8329634560437463,
+          "RMSE": 0.8379549112738917,
+          "MAE": 0.5696248007248416,
+          "within10x": 0.835985312117503
+        },
+        "tier4_gold_cand": {
+          "n": 532,
+          "R2": 0.6514872202338247,
+          "PCC": 0.812904405623337,
+          "Spearman": 0.7772022393801616,
+          "RMSE": 0.8692044467037181,
+          "MAE": 0.5947619780980639,
+          "within10x": 0.8157894736842105
+        },
         "m2_multibin": null,
         "m3_mutant_ranking": null
       }
@@ -931,12 +1003,82 @@
         "label": "CatESO (3B)",
         "family": "B",
         "family_name": "B · 深度学习",
-        "status": "running",
-        "status_text": "GPU 续训中",
-        "tier2_all": null,
-        "tier3_primary": null,
-        "tier4_gold_cand": null,
-        "m2_multibin": null,
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.49982412291717426,
+          "PCC": 0.707768546676142,
+          "Spearman": 0.6884873003970651,
+          "RMSE": 1.072039038372615,
+          "MAE": 0.7761985899911568,
+          "within10x": 0.7199696535446346
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.5417374468329652,
+          "PCC": 0.7373041101293476,
+          "Spearman": 0.7129808322058835,
+          "RMSE": 1.0477496030158402,
+          "MAE": 0.7790505670284562,
+          "within10x": 0.7101503759398496
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.6335145875781509,
+          "PCC": 0.8073636173036336,
+          "Spearman": 0.7927855116541036,
+          "RMSE": 0.9021855978023455,
+          "MAE": 0.6740905989606385,
+          "within10x": 0.7667161961367014
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.3200174794978341,
+            "PCC": 0.5689454016520504,
+            "Spearman": 0.5263208401575724,
+            "RMSE": 1.1895365386116983,
+            "MAE": 0.9021326029274006,
+            "within10x": 0.6490036231884058
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.24645163969643546,
+            "PCC": 0.5006026402736707,
+            "Spearman": 0.4462832176218018,
+            "RMSE": 1.2802865220033486,
+            "MAE": 0.9863391436095104,
+            "within10x": 0.5977204156889038
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.24803636210271984,
+            "PCC": 0.5014541636604619,
+            "Spearman": 0.4129541817489014,
+            "RMSE": 1.2537868332700304,
+            "MAE": 0.9882721812331668,
+            "within10x": 0.5908881730326737
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": 0.1762465374684281,
+            "PCC": 0.4469946659941674,
+            "Spearman": 0.36492115418123144,
+            "RMSE": 1.2433649696622708,
+            "MAE": 0.9759967799282556,
+            "within10x": 0.6061855670103092
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.03276612687486402,
+            "PCC": 0.2853612031223804,
+            "Spearman": 0.26831844523691595,
+            "RMSE": 1.4896674523151134,
+            "MAE": 1.1994508435122666,
+            "within10x": 0.4954954954954955
+          }
+        },
         "m3_mutant_ranking": null
       },
       {
@@ -1442,12 +1584,82 @@
         "label": "RACER-R5 (Full + ADiT-S)",
         "family": "C",
         "family_name": "C · 3D 结构",
-        "status": "running",
-        "status_text": "ADiT-S 3D 提特征中",
-        "tier2_all": null,
-        "tier3_primary": null,
-        "tier4_gold_cand": null,
-        "m2_multibin": null,
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 11863,
+          "R2": 0.41549864473919895,
+          "PCC": 0.6642781997717082,
+          "Spearman": 0.6484822114503151,
+          "RMSE": 1.1588894000994512,
+          "MAE": 0.8431295069717896,
+          "within10x": 0.6881058754109416
+        },
+        "tier3_primary": {
+          "n": 2660,
+          "R2": 0.4383670943136876,
+          "PCC": 0.6775661796062583,
+          "Spearman": 0.6657786672742262,
+          "RMSE": 1.1599161415929962,
+          "MAE": 0.8671714772537346,
+          "within10x": 0.674812030075188
+        },
+        "tier4_gold_cand": {
+          "n": 673,
+          "R2": 0.4825796069204409,
+          "PCC": 0.7070512621212341,
+          "Spearman": 0.7000394414388478,
+          "RMSE": 1.0719864955446956,
+          "MAE": 0.8030776177856194,
+          "within10x": 0.6909361069836553
+        },
+        "m2_multibin": {
+          "bin_lt99": {
+            "n": 4416,
+            "R2": 0.1992614718019603,
+            "PCC": 0.5183694957533262,
+            "Spearman": 0.48177517224641814,
+            "RMSE": 1.2908455291264642,
+            "MAE": 0.9813378494590906,
+            "within10x": 0.6191123188405797
+          },
+          "bin_lt80": {
+            "n": 2983,
+            "R2": 0.11427760502477058,
+            "PCC": 0.4407347828534244,
+            "Spearman": 0.4021589692481289,
+            "RMSE": 1.388035014738286,
+            "MAE": 1.0647012912972464,
+            "within10x": 0.5782769024472008
+          },
+          "bin_lt60": {
+            "n": 2173,
+            "R2": 0.10654415094776659,
+            "PCC": 0.43693161303254735,
+            "Spearman": 0.37190240783071543,
+            "RMSE": 1.366664246012308,
+            "MAE": 1.0658467114138896,
+            "within10x": 0.5701794753796594
+          },
+          "bin_lt40": {
+            "n": 970,
+            "R2": -0.06195444792206861,
+            "PCC": 0.340302390110939,
+            "Spearman": 0.27947807745231595,
+            "RMSE": 1.411734229917272,
+            "MAE": 1.108564554087928,
+            "within10x": 0.5484536082474227
+          },
+          "bin_lt30": {
+            "n": 222,
+            "R2": -0.21465379690146413,
+            "PCC": 0.19853132922321706,
+            "Spearman": 0.12521857877737,
+            "RMSE": 1.6155283825852815,
+            "MAE": 1.326728317478133,
+            "within10x": 0.4189189189189189
+          }
+        },
         "m3_mutant_ranking": null
       }
     ],
@@ -1733,13 +1945,46 @@
         "label": "CatESO (3B)",
         "family": "B",
         "family_name": "B · 深度学习",
-        "status": "running",
-        "status_text": "GPU 续训中",
-        "tier2_all": null,
-        "tier3_primary": null,
-        "tier4_gold_cand": null,
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.06515595567912125,
+          "PCC": 0.32556272351159227,
+          "Spearman": 0.3147538374983135,
+          "RMSE": 1.4066948309456009,
+          "MAE": 1.0926471293149642,
+          "within10x": 0.5496235455167693
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": 0.001472212133817541,
+          "PCC": 0.2631131897940109,
+          "Spearman": 0.2689575112990257,
+          "RMSE": 1.397032084985639,
+          "MAE": 1.0824689175347744,
+          "within10x": 0.5565719788155994
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.31086083015883115,
+          "PCC": 0.10735772339374393,
+          "Spearman": 0.1510255587296098,
+          "RMSE": 1.3551532688541676,
+          "MAE": 1.0625671148426021,
+          "within10x": 0.5411764705882353
+        },
         "m2_multibin": null,
-        "m3_mutant_ranking": null
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": 0.24646337095547532,
+          "median_spearman_rho": 0.2717929525001113,
+          "mean_ndcg_at_3": 0.6610447577285662,
+          "delta_sign_acc": 0.6267409470752089,
+          "delta_pcc": 0.33953686931664384,
+          "delta_rmse": 1.0524606651027397
+        }
       },
       {
         "id": "Interkcat",
@@ -2022,13 +2267,46 @@
         "label": "RACER-R5 (Full + ADiT-S)",
         "family": "C",
         "family_name": "C · 3D 结构",
-        "status": "running",
-        "status_text": "ADiT-S 3D 提特征中",
-        "tier2_all": null,
-        "tier3_primary": null,
-        "tier4_gold_cand": null,
+        "status": "done",
+        "status_text": "已完成",
+        "tier2_all": {
+          "n": 8766,
+          "R2": 0.07730460048999344,
+          "PCC": 0.3479511014898765,
+          "Spearman": 0.30212014302261825,
+          "RMSE": 1.397524680820038,
+          "MAE": 1.0821465174193412,
+          "within10x": 0.5505361624458134
+        },
+        "tier3_primary": {
+          "n": 2077,
+          "R2": -0.007538332617079924,
+          "PCC": 0.27449016511091406,
+          "Spearman": 0.2283263754940437,
+          "RMSE": 1.4033212186715815,
+          "MAE": 1.0899109787992047,
+          "within10x": 0.535387578237843
+        },
+        "tier4_gold_cand": {
+          "n": 510,
+          "R2": -0.44015356412066864,
+          "PCC": 0.08561130375959887,
+          "Spearman": 0.09182170908823699,
+          "RMSE": 1.4204126308056226,
+          "MAE": 1.0940066107015705,
+          "within10x": 0.5509803921568628
+        },
         "m2_multibin": null,
-        "m3_mutant_ranking": null
+        "m3_mutant_ranking": {
+          "n_linked_pairs": 1452,
+          "n_series_evaluated": 163,
+          "mean_spearman_rho": -0.07308724942495165,
+          "median_spearman_rho": -0.09999999999999999,
+          "mean_ndcg_at_3": 0.500966539337001,
+          "delta_sign_acc": 0.46448467966573814,
+          "delta_pcc": -0.1423147880030749,
+          "delta_rmse": 1.1824457880627552
+        }
       }
     ]
   },
@@ -2115,8 +2393,8 @@
       "fam_label": "B · 端到端深度学习",
       "model": "O²DENet + OmniESI",
       "wave": "Wave-1",
-      "status_key": "running",
-      "status_text": "M2/M3 已完 · M1 进行中",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
       "prot": "ESM-2 650M（+10% 残基掩码增强）",
       "mol": "全部底物多组分分子图（+5% 原子掩码）",
       "col": "all_substrate_smiles (97.6%)"
@@ -2126,8 +2404,8 @@
       "fam_label": "B · 端到端深度学习",
       "model": "Interkcat",
       "wave": "Wave-1",
-      "status_key": "running",
-      "status_text": "M2/M3 已完 · M1 进行中",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
       "prot": "ESM-2 150M（解冻顶 2 层 + 双向交叉注意力）",
       "mol": "已核源码：支持 . 拼接全底物多组分分子图 (RDKit)",
       "col": "all_substrate_smiles (97.6%)"
@@ -2138,7 +2416,7 @@
       "model": "CatESO (3B)",
       "wave": "Wave-1",
       "status_key": "running",
-      "status_text": "M1/M2/M3 GPU 续训中",
+      "status_text": "M2/M3 已完 · M1 进行中",
       "prot": "ESM-2 3B",
       "mol": "全部底物多组分分子图",
       "col": "all_substrate_smiles (97.6%)"
@@ -2181,8 +2459,8 @@
       "fam_label": "C · 三维结构感知",
       "model": "RACER-R5 (Full + ADiT-S)",
       "wave": "Wave-1",
-      "status_key": "running",
-      "status_text": "ADiT-S 3D 提特征中",
+      "status_key": "done_all",
+      "status_text": "已完成 (M1/M2/M3)",
       "prot": "冻结全长 ESM-2 650M + 单体 3D PDB → 冻结 ADiT-S 编码器 + Match 协方差对比 + 16 头 TabM",
       "mol": "RDKit 3D 配体构象 + ADiT-S 原子 token + 2048-bit Morgan + 128 维原子图",
       "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
