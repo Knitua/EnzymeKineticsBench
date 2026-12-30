@@ -1,0 +1,532 @@
+{
+  "version": "v1.0.1-diagnostic",
+  "note": "Zero-retrain diagnostic rescoring on frozen Wave-1 v1.0 predictions (42/42 single-seed runs). Frozen v1.0 main metrics remain unchanged in wave1_kcat_results.json.",
+  "m2_lt40_reference_comparison": {
+    "archived_t1": {
+      "CatESO": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.1762
+      },
+      "CatPred": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.1776
+      },
+      "CataPro": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.0449
+      },
+      "DLKcat": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": -0.0937
+      },
+      "ERBA-E5-3B": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.1272
+      },
+      "Interkcat": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": -0.0265
+      },
+      "KcatNet-3D": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.0932
+      },
+      "KinForm-H": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.1567
+      },
+      "MVKcat-ET": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.1471
+      },
+      "O2DENet-OmniESI": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.1268
+      },
+      "OmniESI": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.125
+      },
+      "RACER-R5-ADiT": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": -0.062
+      },
+      "RACER-R5-SeqGraph": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.015
+      },
+      "UniKP": {
+        "n": 970,
+        "no_hit": 176,
+        "add": 0,
+        "drop": 0,
+        "R2": 0.1309
+      }
+    },
+    "wave_original_settings": {
+      "CatESO": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.1612
+      },
+      "CatPred": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.1284
+      },
+      "CataPro": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.0133
+      },
+      "DLKcat": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": -0.1368
+      },
+      "ERBA-E5-3B": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.1289
+      },
+      "Interkcat": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": -0.0701
+      },
+      "KcatNet-3D": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.0794
+      },
+      "KinForm-H": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.1268
+      },
+      "MVKcat-ET": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.116
+      },
+      "O2DENet-OmniESI": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.1035
+      },
+      "OmniESI": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.1236
+      },
+      "RACER-R5-ADiT": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": -0.0684
+      },
+      "RACER-R5-SeqGraph": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": -0.0409
+      },
+      "UniKP": {
+        "n": 1168,
+        "no_hit": 253,
+        "add": 199,
+        "drop": 1,
+        "R2": 0.1102
+      }
+    },
+    "wave_rescan": {
+      "CatESO": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.1643
+      },
+      "CatPred": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.1312
+      },
+      "CataPro": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.0141
+      },
+      "DLKcat": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": -0.1398
+      },
+      "ERBA-E5-3B": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.1368
+      },
+      "Interkcat": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": -0.0691
+      },
+      "KcatNet-3D": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.0835
+      },
+      "KinForm-H": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.1297
+      },
+      "MVKcat-ET": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.117
+      },
+      "O2DENet-OmniESI": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.1058
+      },
+      "OmniESI": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.1292
+      },
+      "RACER-R5-ADiT": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": -0.0708
+      },
+      "RACER-R5-SeqGraph": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": -0.039
+      },
+      "UniKP": {
+        "n": 1153,
+        "no_hit": 205,
+        "add": 195,
+        "drop": 12,
+        "R2": 0.1108
+      }
+    }
+  },
+  "m3_strict_high_sensitivity_rescan": {
+    "exclude_local_ge40": {
+      "CatESO": {
+        "n": 8486,
+        "R2": 0.064
+      },
+      "CatPred": {
+        "n": 8486,
+        "R2": 0.0589
+      },
+      "CataPro": {
+        "n": 8486,
+        "R2": 0.1896
+      },
+      "DLKcat": {
+        "n": 8486,
+        "R2": 0.0713
+      },
+      "ERBA-E5-3B": {
+        "n": 8486,
+        "R2": 0.1095
+      },
+      "Interkcat": {
+        "n": 8486,
+        "R2": 0.0994
+      },
+      "KcatNet-3D": {
+        "n": 8486,
+        "R2": 0.1833
+      },
+      "KinForm-H": {
+        "n": 8486,
+        "R2": 0.1537
+      },
+      "MVKcat-ET": {
+        "n": 8486,
+        "R2": 0.1556
+      },
+      "O2DENet-OmniESI": {
+        "n": 8486,
+        "R2": 0.139
+      },
+      "OmniESI": {
+        "n": 8486,
+        "R2": 0.0703
+      },
+      "RACER-R5-ADiT": {
+        "n": 8486,
+        "R2": 0.0836
+      },
+      "RACER-R5-SeqGraph": {
+        "n": 8486,
+        "R2": 0.1354
+      },
+      "UniKP": {
+        "n": 8486,
+        "R2": 0.1556
+      }
+    },
+    "exclude_cov80_ge40": {
+      "CatESO": {
+        "n": 8662,
+        "R2": 0.0649
+      },
+      "CatPred": {
+        "n": 8662,
+        "R2": 0.0612
+      },
+      "CataPro": {
+        "n": 8662,
+        "R2": 0.1892
+      },
+      "DLKcat": {
+        "n": 8662,
+        "R2": 0.0729
+      },
+      "ERBA-E5-3B": {
+        "n": 8662,
+        "R2": 0.1093
+      },
+      "Interkcat": {
+        "n": 8662,
+        "R2": 0.1019
+      },
+      "KcatNet-3D": {
+        "n": 8662,
+        "R2": 0.1777
+      },
+      "KinForm-H": {
+        "n": 8662,
+        "R2": 0.1554
+      },
+      "MVKcat-ET": {
+        "n": 8662,
+        "R2": 0.157
+      },
+      "O2DENet-OmniESI": {
+        "n": 8662,
+        "R2": 0.1391
+      },
+      "OmniESI": {
+        "n": 8662,
+        "R2": 0.0747
+      },
+      "RACER-R5-ADiT": {
+        "n": 8662,
+        "R2": 0.0859
+      },
+      "RACER-R5-SeqGraph": {
+        "n": 8662,
+        "R2": 0.1395
+      },
+      "UniKP": {
+        "n": 8662,
+        "R2": 0.1573
+      }
+    }
+  },
+  "paired_cluster_bootstrap_3000": [
+    {
+      "track": "m1_random",
+      "n_clusters": 9687,
+      "leader": "MVKcat-ET",
+      "second": "KinForm-H",
+      "delta_R2": 0.0006,
+      "ci95_lo": -0.008,
+      "ci95_hi": 0.0089,
+      "ci_spans_zero": true
+    },
+    {
+      "track": "m2_enz100",
+      "n_clusters": 3475,
+      "leader": "MVKcat-ET",
+      "second": "CatESO",
+      "delta_R2": 0.0018,
+      "ci95_lo": -0.0254,
+      "ci95_hi": 0.0279,
+      "ci_spans_zero": true
+    },
+    {
+      "track": "m3_seq40",
+      "n_clusters": 592,
+      "leader": "CataPro",
+      "second": "KcatNet-3D",
+      "delta_R2": 0.0184,
+      "ci95_lo": -0.036,
+      "ci95_hi": 0.0779,
+      "ci_spans_zero": true
+    }
+  ],
+  "m3_mutant_ranking_tie_aware_ndcg3": {
+    "n_series_evaluated": 163,
+    "n_linked_pairs": 1452,
+    "models": {
+      "CatESO": {
+        "v1_reported_ndcg3": 0.66104,
+        "tie_aware_ndcg3": 0.66104,
+        "n_tied_series": 0
+      },
+      "CatPred": {
+        "v1_reported_ndcg3": 0.53105,
+        "tie_aware_ndcg3": 0.53105,
+        "n_tied_series": 0
+      },
+      "CataPro": {
+        "v1_reported_ndcg3": 0.59567,
+        "tie_aware_ndcg3": 0.59567,
+        "n_tied_series": 0
+      },
+      "DLKcat": {
+        "v1_reported_ndcg3": 0.56839,
+        "tie_aware_ndcg3": 0.58108,
+        "n_tied_series": 163
+      },
+      "ERBA-E5-3B": {
+        "v1_reported_ndcg3": 0.56686,
+        "tie_aware_ndcg3": 0.56409,
+        "n_tied_series": 77
+      },
+      "Interkcat": {
+        "v1_reported_ndcg3": 0.58619,
+        "tie_aware_ndcg3": 0.58944,
+        "n_tied_series": 66
+      },
+      "KcatNet-3D": {
+        "v1_reported_ndcg3": 0.60194,
+        "tie_aware_ndcg3": 0.60194,
+        "n_tied_series": 0
+      },
+      "KinForm-H": {
+        "v1_reported_ndcg3": 0.57102,
+        "tie_aware_ndcg3": 0.57102,
+        "n_tied_series": 1
+      },
+      "MVKcat-ET": {
+        "v1_reported_ndcg3": 0.5813,
+        "tie_aware_ndcg3": 0.5813,
+        "n_tied_series": 3
+      },
+      "O2DENet-OmniESI": {
+        "v1_reported_ndcg3": 0.57383,
+        "tie_aware_ndcg3": 0.57383,
+        "n_tied_series": 0
+      },
+      "OmniESI": {
+        "v1_reported_ndcg3": 0.59027,
+        "tie_aware_ndcg3": 0.59027,
+        "n_tied_series": 0
+      },
+      "RACER-R5-ADiT": {
+        "v1_reported_ndcg3": 0.50097,
+        "tie_aware_ndcg3": 0.50097,
+        "n_tied_series": 0
+      },
+      "RACER-R5-SeqGraph": {
+        "v1_reported_ndcg3": 0.52827,
+        "tie_aware_ndcg3": 0.52827,
+        "n_tied_series": 1
+      },
+      "UniKP": {
+        "v1_reported_ndcg3": 0.60927,
+        "tie_aware_ndcg3": 0.60927,
+        "n_tied_series": 0
+      }
+    }
+  }
+}

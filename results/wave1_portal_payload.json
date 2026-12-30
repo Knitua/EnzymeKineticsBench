@@ -10,7 +10,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.7351993352680247,
@@ -47,7 +47,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.7346009330735332,
@@ -84,7 +84,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.7224263000724189,
@@ -121,7 +121,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6140597538376692,
@@ -158,7 +158,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6767424676804095,
@@ -195,7 +195,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6655926049553775,
@@ -232,7 +232,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6898142036635343,
@@ -269,7 +269,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.694882720792188,
@@ -306,7 +306,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.34453878884692113,
@@ -343,7 +343,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.22344784405419693,
@@ -380,7 +380,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6083319297395142,
@@ -417,7 +417,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6701690566562892,
@@ -454,7 +454,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6858103400707207,
@@ -491,7 +491,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11557,
           "R2": 0.6304530962200251,
@@ -530,7 +530,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.5016555040430075,
@@ -613,7 +613,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.49889347240244697,
@@ -696,7 +696,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.4988886734575343,
@@ -779,7 +779,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.4354845435576232,
@@ -862,7 +862,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.4487698612566834,
@@ -945,7 +945,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.4628628718824469,
@@ -1028,7 +1028,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.49982412291717426,
@@ -1111,7 +1111,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.44451671551149496,
@@ -1194,7 +1194,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.32361709303652253,
@@ -1277,7 +1277,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.29597037093642975,
@@ -1360,7 +1360,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.41714784089645707,
@@ -1443,7 +1443,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.4113907902834011,
@@ -1526,7 +1526,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.4840496637391497,
@@ -1609,7 +1609,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 11863,
           "R2": 0.41549864473919895,
@@ -1694,7 +1694,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.14669895625202467,
@@ -1740,7 +1740,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.1480592618566967,
@@ -1786,7 +1786,7 @@
         "family": "A",
         "family_name": "A · 表征+树",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.15043598985483242,
@@ -1832,7 +1832,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.054946518826628266,
@@ -1878,7 +1878,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.05797065475051466,
@@ -1924,7 +1924,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.12758555973660635,
@@ -1970,7 +1970,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.06515595567912125,
@@ -2016,7 +2016,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.0867613739652161,
@@ -2062,7 +2062,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.18205845730980585,
@@ -2108,7 +2108,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.06840006231392581,
@@ -2154,7 +2154,7 @@
         "family": "B",
         "family_name": "B · 深度学习",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.1320901713161602,
@@ -2200,7 +2200,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.10124339142210026,
@@ -2246,7 +2246,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.16361411004033544,
@@ -2292,7 +2292,7 @@
         "family": "C",
         "family_name": "C · 3D 结构",
         "status": "done",
-        "status_text": "已完成",
+        "status_text": "已评测",
         "tier2_all": {
           "n": 8766,
           "R2": 0.07730460048999344,
@@ -2463,7 +2463,7 @@
       "wave": "Wave-1",
       "status_key": "done_all",
       "status_text": "已完成 (M1/M2/M3)",
-      "prot": "ESM-2 3B (LoRA) + FPocket 4.0 单体 3D 活性口袋 E-GNN (MRCA + G-MoE + ESDA)",
+      "prot": "ESM-2 3B (LoRA) + FPocket 4.0 单体 3D 候选口袋 E-GNN (MRCA + G-MoE + ESDA)",
       "mol": "全部底物多组分分子图 (D-MPNN + 1024-bit Morgan)",
       "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
     },
@@ -2474,7 +2474,7 @@
       "wave": "Wave-1",
       "status_key": "done_all",
       "status_text": "已完成 (M1/M2/M3)",
-      "prot": "ProtT5-XL + ESM-2 650M + 真实 3D PDB 8Å Cα 残基接触图 PNA",
+      "prot": "ProtT5-XL + ESM-2 650M + 3D PDB 8Å Cα 残基接触图 PNA",
       "mol": "已核源码：支持 . 拼接全底物 RDKit 43 维原子图 + SMILES-Trfm",
       "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
     },
@@ -2496,7 +2496,7 @@
       "wave": "Wave-2",
       "status_key": "planned",
       "status_text": "Wave-2 扩展",
-      "prot": "蛋白序列 + 单体 3D 结构/口袋（直接复用本库 34,905 3D 资产）",
+      "prot": "蛋白序列 + 单体 3D 结构/口袋（复用本库 34,905 3D 资产）",
       "mol": "全底物 SMILES 图表征",
       "col": "all_substrate_smiles + 3D/FPocket 资产"
     },

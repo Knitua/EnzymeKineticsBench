@@ -10,16 +10,17 @@
 
 - **Four-Tier Nested Pyramid (`3.096M` archive → `557K` clean records)**:
   - **Tier 1 · Broad Pool**: `671,452` records / `473,943` aggregated labels (full coverage archive).
-  - **Tier 2 · Standard Pool (Official Main Benchmark)**: `557,268` records / `373,895` aggregated labels — **0 secondary ML duplicates, 0 known pre-aggregated labels**, RDKit charge-neutralized stereochemical canonicalization, `>100×` cross-source unit-error anchor isolation, and same-paper `kcat/Km` physical identity audit.
+  - **Tier 2 · Standard Pool (Official Main Benchmark)**: `557,268` records / `373,895` aggregated labels — **0 secondary ML duplicates, 0 known pre-aggregated labels** (records whose upstream source does not declare aggregation status are tracked separately), RDKit charge-neutralized stereochemical canonicalization, `>100×` cross-source conflict anchor isolation, and same-paper `kcat/Km` physical identity audit.
   - **Tier 3 · Primary-Curated Pool**: `130,099` records / `101,709` aggregated labels (primary expert-curated sources only, strictly nested `Tier 3 ⊆ Tier 2` for zero-leakage clean-slice reporting).
-  - **Tier 4 · Gold-Candidate Pool**: `26,330` records / `22,018` aggregated labels (all 7 experimental metadata fields complete: PMID, UniProt, pH, temperature, WT/Mutant, product, single measurement).
-- **6 + 2 Leak-Free Evaluation Splits (`InChIKey-14` + Exact Sequence Bound)**:
-  - **Mandatory (M1–M6)**: `M1` Grouped Random (ID), `M2` Cold Enzyme (`100%` unseen enzyme + 5-bin similarity curve `<99/<80/<60/<40/<30%`), `M3` Strict Enzyme Sequence-Cluster OOD (`<40%` MMseqs2 + 172-series zero-shot mutant ranking), `M4` Main-Substrate Chemical-Cluster OOD (Tanimoto `<0.5`), `M5` Double-Blind Cold Start (`100%` unseen enzyme & unseen main substrate), `M6` Temporal Extrapolation (`2025–2026` blind future test with Europe PMC JATS XML table verification).
+  - **Tier 4 · Gold-Candidate Pool**: `26,330` records / `22,018` aggregated labels (all 7 experimental metadata fields complete: PMID, UniProt, pH, temperature, WT/Mutant, product, single measurement; metadata-complete candidate pool, not fully manual paper-verified).
+- **6 + 2 Evaluation Splits (`v1.0` Frozen Split Snapshot; `InChIKey-14` + Exact Sequence Bound)**:
+  - **Mandatory (M1–M6)**: `M1` Grouped Random (ID), `M2` Cold Enzyme (`100%` unseen exact enzyme + 5-bin similarity curve `<99/<80/<60/<40/<30%`), `M3` Low-Homology Enzyme Sequence-Cluster OOD (nominal `<40%` MMseqs2 + 163-series / 1,452-pair zero-shot mutant ranking), `M4` Main-Substrate Chemical-Cluster OOD (nominal Tanimoto `<0.5`, under v1.1 per-SMILES strict tightening), `M5` Double-Blind Cold Start (`100%` unseen exact enzyme & unseen main-substrate key), `M6` Temporal Split (`2025–2026` target window, under v1.1 first-publication-date & table-binding revision).
   - **Extended (E1–E2)**: `E1` Cross-Subfamily OOD (`<70%`), `E2` Extreme Double-Blind OOD (`Enzyme <40% & Substrate <0.5`).
-- **Wave-1 3D Structure & Active-Site Pocket Atlas (`34,905 / 35,180 = 99.22%` coverage)**:
-  - `10,550` WT / experimental & AlphaFold DB v6 structures (`7,893` SwissProt v6 + `1,617` EBI AFDB v6 + `1,040` RCSB PDB).
-  - `24,355` independent ESMFold predictions (`≤1,000 aa`), including **`7,996` missing-structure enzymes**, **`15,807` independently folded mutant conformations**, and `552` WT fallbacks.
-  - Unified **FPocket 4.0** active-site pocket coordinates (**`34,852 / 34,905 = 99.85%`** pocket extraction success) & **8 Å Cα 3D contact graphs** across all `34,905` structures.
+  - *Note*: `M4–M6`, `E1–E2`, and `Km / Ki` tasks are constructed in `v1.0` but **not** evaluated in Wave-1 `kcat`; known v1.0 boundary issues (`Ki` substrate/inhibitor role separation, 3 `Km` mixed-unit groups, `M4/E2` per-SMILES Tanimoto tightening, and `M6` exact publication date + table-identity audit) are scheduled for `v1.1` prior to multi-parameter training.
+- **Wave-1 3D Structure & Active-Site Pocket Atlas (`34,905 / 35,180 = 99.22%` file coverage)**:
+  - `10,550` WT / experimental & AlphaFold DB v6 structures (`7,893` SwissProt v6 + `1,617` EBI AFDB v6 + `1,040` RCSB PDB) — *v1.0 audit note*: `1,068` WT PDB files require gapped sequence alignment re-mapping (`804` recoverable via global alignment; `264` partial fragments to flag in `v1.1`).
+  - `24,355` independent ESMFold predictions (`≤1,000 aa`, 100% exact Cα sequence verified), including **`7,996` missing-structure enzymes**, **`15,807` independently folded mutant conformations**, and `552` WT fallbacks.
+  - Unified **FPocket 4.0** candidate pocket coordinates (**`34,852 / 34,905 = 99.85%`** extraction rate) & **8 Å Cα 3D contact graphs** across `34,905` structures.
 
 ---
 
@@ -27,7 +28,14 @@
 
 All Wave-1 A/B/C models are trained strictly on the **Tier 2 Standard Training Pool** (`all_substrate_smiles`, `97.6%` coverage, `116,755` labels across `35,180` unique enzymes and `19,909` unique substrate sets) and evaluated via the unified [`eval/src/eval_suite.py`](eval/src/eval_suite.py).
 
-> **Status**: `42 / 42` Wave-1 runs **100% completed & converged** across all `14 / 14` models (Groups A, B, and C across M1 / M2 / M3). Full metrics (including Tier 3/4 slices, M2 5-bin decay, and M3 mutant ranking) are stored in [`results/wave1_kcat_results.json`](results/wave1_kcat_results.json).
+> **Status (`v1.0` Frozen Single-Seed Snapshot)**: `42 / 42` Wave-1 single-seed runs evaluated across all `14` models (`M1 / M2 / M3`). All 84 per-sample `val`/`test` prediction files are archived and independently reproduce every main metric below. Full metrics are stored in [`results/wave1_kcat_results.json`](results/wave1_kcat_results.json) and independent audit rescoring tables in [`results/wave1_diagnostic_rescore.json`](results/wave1_diagnostic_rescore.json).
+>
+> **Important Methodological Notes (`v1.0.1` Audit Patch)**:
+> - **Single-seed point estimates**: 3,000-resample paired cluster bootstrap 95% CIs between #1 and #2 all span zero (`M1`: `MVKcat-ET − KinForm-H = +0.0006 [-0.0080, +0.0089]`; `M2`: `MVKcat-ET − CatESO = +0.0018 [-0.0254, +0.0279]`; `M3`: `CataPro − KcatNet-3D = +0.0184 [-0.0360, +0.0779]`).
+> - **M2 `<40%` reference library sensitivity**: The main table below shows the frozen `v1.0` Tier-1 public reference (`n=970`, `CatPred 0.178`, `CatESO 0.176`). When rescored against the **actual Wave-1 `kcat` training sequences** with high-sensitivity MMseqs2 (`-s 7.5 --alignment-mode 3`, `n=1,153`, `205` no-hit), **`CatESO (3B)` ranks #1 (`R² = 0.1643`)**, followed by `ERBA-E5-3B` (`0.1368`) and `CatPred` (`0.1312`).
+> - **M3 `<40%` high-sensitivity rescan**: Excluding `104` high-coverage (`≥80%` bidirectional, `≥40%` identity) counterexamples (`n=8,662`) keeps top-2 rankings unchanged: **`CataPro` `0.1892`** (was `0.1821`) and **`KcatNet-3D` `0.1777`** (was `0.1636`); excluding all `280` local `≥40%` hits (`n=8,486`) gives `CataPro 0.1896` and `KcatNet-3D 0.1833`.
+> - **Tier 3 / Tier 4 slices & M3 mutant ranking**: Tier 3/4 scores in `wave1_kcat_results.json` slice Tier-2 `log10(kcat_max)` targets by Tier 3/4 membership. M3 mutant ranking evaluates **163 linked series / 1,452 WT–Mutant pairs** (from 172 extracted series). `eval/src/eval_suite.py` has been upgraded to permutation-invariant **tie-aware expected-gain NDCG@3** (archived `v1.0` vs tie-aware values are both listed in `wave1_diagnostic_rescore.json`; `CatESO` remains #1 at `0.661` with 0 tied series, while `DLKcat` moves `0.568 → 0.581` under tie-averaging).
+> - **Training archive transparency**: All 33 neural runs include `best.pt` and epoch histories (`4` runs achieved best validation RMSE on their final configured epoch; the 9 fixed-fit ExtraTrees runs omit `.joblib` binaries and are reproducible from `eval/src/pooled.py`).
 
 | Model | Family | M1 Random `R²` | M2 Cold Enzyme `R²` | M2 `<40%` Slice `R²` | M3 `<40%` OOD `R²` | M3 Mutant `Mean ρ` | M3 `NDCG@3` |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -61,7 +69,8 @@ EnzymeKineticsBench/
 │   └── src/                              # Unified dataset loader, feature extractors, model adapters & eval_suite.py
 └── results/
     ├── summary.json                      # Dataset pyramid, subtraction funnel & 8-split audit metadata
-    ├── wave1_kcat_results.json           # Per-run Tier 2/3/4, M2 5-bin & M3 mutant ranking evaluations
+    ├── wave1_kcat_results.json           # Frozen v1.0 per-run Tier 2/3/4, M2 5-bin & M3 mutant ranking metrics
+    ├── wave1_diagnostic_rescore.json     # v1.0.1 zero-retrain audit rescoring (M2/M3 rescan, bootstrap CIs, tie-aware NDCG@3)
     ├── wave1_portal_payload.json         # Structured payload consumed by docs/index.html
     └── reports/                          # Lightweight CSV summary & quality-control tables
 ```

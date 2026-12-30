@@ -8,17 +8,36 @@ from shared import DATA_DIR, dump, require
 from score import metrics
 
 def ndcg_at_k(y_true: np.ndarray, y_pred: np.ndarray, k: int = 3) -> float:
-    # Shift true log10 delta/value to non-negative relevance gains within series
+    """Tie-aware expected-gain NDCG@k (100% invariant to input row order)."""
+    y_true = np.asarray(y_true, dtype=np.float64)
+    y_pred = np.asarray(y_pred, dtype=np.float64)
+    n = len(y_true)
+    if n == 0 or k <= 0:
+        return 1.0
+    k = min(k, n)
     rel = y_true - np.min(y_true)
     if np.max(rel) <= 0:
         return 1.0
-    order_pred = np.argsort(-y_pred)[:k]
-    order_ideal = np.argsort(-y_true)[:k]
-    gains = (2.0 ** rel - 1.0)
-    discounts = np.log2(np.arange(2, len(order_pred) + 2))
-    dcg = float(np.sum(gains[order_pred] / discounts))
-    idcg = float(np.sum(gains[order_ideal] / discounts))
-    return dcg / idcg if idcg > 0 else 1.0
+    gains = 2.0 ** rel - 1.0
+    discounts = np.log2(np.arange(2, k + 2, dtype=np.float64))
+
+    # Expected DCG over all permutations within equal-prediction tie blocks
+    uniq_preds = np.unique(y_pred)[::-1]  # strictly descending unique scores
+    dcg = 0.0
+    pos = 0
+    for val in uniq_preds:
+        if pos >= k:
+            break
+        block = gains[y_pred == val]
+        m = len(block)
+        take = min(m, k - pos)
+        mean_gain = float(np.mean(block))
+        dcg += mean_gain * float(np.sum(1.0 / discounts[pos : pos + take]))
+        pos += m
+
+    ideal_gains = np.sort(gains)[::-1][:k]
+    idcg = float(np.sum(ideal_gains / discounts))
+    return float(dcg / idcg) if idcg > 0 else 1.0
 
 def evaluate_predictions(d, split_part: str, pred, out: Path) -> dict:
     y = np.array([r[2] for r in d.samples[split_part]], dtype=np.float64)
