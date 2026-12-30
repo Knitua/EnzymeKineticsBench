@@ -1,6 +1,6 @@
 # EnzymeKineticsBench v1.0
 
-**A Leak-Free Multi-Tier Benchmark, 3D Structure Atlas, and Multi-Family Evaluation Suite for Enzyme Kinetic Parameter Prediction (`kcat`, `Km`, `kcat/Km`, `Ki`).**
+**A Multi-Tier Benchmark with Controlled Evaluation Splits, 3D Structure Atlas, and Multi-Family Evaluation Suite for Enzyme Kinetic Parameter Prediction (`kcat`, `Km`, `kcat/Km`, `Ki`).**
 
 > **Interactive Leaderboard & Dataset Explorer**: Visit the live GitHub Pages site at **https://knitua.github.io/EnzymeKineticsBench/** (or open [`docs/index.html`](docs/index.html) locally in any browser) to explore the live interactive leaderboard, M2 similarity decay curves, M3 zero-shot mutant ranking, data funnel statistics, and curation rules.
 
@@ -18,7 +18,7 @@
   - **Extended (E1–E2)**: `E1` Cross-Subfamily OOD (`<70%`), `E2` Extreme Double-Blind OOD (`Enzyme <40% & Substrate <0.5`).
   - *Note*: `M4–M6`, `E1–E2`, and `Km / Ki` tasks are constructed in `v1.0` but **not** evaluated in Wave-1 `kcat`; known v1.0 boundary issues (`Ki` substrate/inhibitor role separation, 3 `Km` mixed-unit groups, `M4/E2` per-SMILES Tanimoto tightening, and `M6` exact publication date + table-identity audit) are scheduled for `v1.1` prior to multi-parameter training.
 - **Wave-1 3D Structure & Active-Site Pocket Atlas (`34,905 / 35,180 = 99.22%` file coverage)**:
-  - `10,550` WT / experimental & AlphaFold DB v6 structures (`7,893` SwissProt v6 + `1,617` EBI AFDB v6 + `1,040` RCSB PDB) — *v1.0 audit note*: `1,068` WT PDB files require gapped sequence alignment re-mapping (`804` recoverable via global alignment; `264` partial fragments to flag in `v1.1`).
+  - `10,550` WT / experimental & AlphaFold DB v6 structures (`7,893` SwissProt v6 + `1,617` EBI AFDB v6 + `1,040` RCSB PDB) — *v1.0 audit note*: `1,068` WT PDB files require gapped sequence alignment re-mapping (`804` recoverable via global alignment; `264` below quality threshold: `97` with `≥80%` coverage but `<90%` sequence identity plus `167` partial fragments, tracked in `v1.1`).
   - `24,355` independent ESMFold predictions (`≤1,000 aa`, 100% exact Cα sequence verified), including **`7,996` missing-structure enzymes**, **`15,807` independently folded mutant conformations**, and `552` WT fallbacks.
   - Unified **FPocket 4.0** candidate pocket coordinates (**`34,852 / 34,905 = 99.85%`** extraction rate) & **8 Å Cα 3D contact graphs** across `34,905` structures.
 
@@ -100,7 +100,7 @@ python eval/scripts/update_portal_leaderboard.py
 
 ```bibtex
 @misc{enzymekineticsbench2026,
-  title  = {EnzymeKinetics Bench v1.0: A Leak-Free Multi-Tier Benchmark and 3D Structure Atlas for Enzyme Kinetic Parameter Prediction},
+  title  = {EnzymeKinetics Bench v1.0: A Multi-Tier Benchmark with Controlled Evaluation Splits and 3D Structure Atlas for Enzyme Kinetic Parameter Prediction},
   author = {EnzymeKinetics Bench Team},
   year   = {2026},
   url    = {https://github.com/Knitua/EnzymeKineticsBench}

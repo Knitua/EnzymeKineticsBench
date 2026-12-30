@@ -1,4 +1,5 @@
 {
+  "version": "v1.0.2",
   "updated_at": "2026-12-29 06:17",
   "completed_count": 42,
   "total_wave1": 42,
@@ -1731,7 +1732,10 @@
           "mean_ndcg_at_3": 0.5812987623561917,
           "delta_sign_acc": 0.5020891364902507,
           "delta_pcc": 0.02091612009790853,
-          "delta_rmse": 1.1634767476886407
+          "delta_rmse": 1.1634767476886407,
+          "mean_ndcg_at_3_v10": 0.5812987623561917,
+          "mean_ndcg_at_3_tie_aware": 0.5813,
+          "n_tied_series": 3
         }
       },
       {
@@ -1777,7 +1781,10 @@
           "mean_ndcg_at_3": 0.5710213670323439,
           "delta_sign_acc": 0.5111420612813371,
           "delta_pcc": -0.07966346694727655,
-          "delta_rmse": 1.177432851039301
+          "delta_rmse": 1.177432851039301,
+          "mean_ndcg_at_3_v10": 0.5710213670323439,
+          "mean_ndcg_at_3_tie_aware": 0.57102,
+          "n_tied_series": 1
         }
       },
       {
@@ -1823,7 +1830,10 @@
           "mean_ndcg_at_3": 0.609274018863293,
           "delta_sign_acc": 0.5759052924791086,
           "delta_pcc": 0.10483361609875645,
-          "delta_rmse": 1.1650953848344634
+          "delta_rmse": 1.1650953848344634,
+          "mean_ndcg_at_3_v10": 0.609274018863293,
+          "mean_ndcg_at_3_tie_aware": 0.60927,
+          "n_tied_series": 0
         }
       },
       {
@@ -1869,7 +1879,10 @@
           "mean_ndcg_at_3": 0.5310457344783663,
           "delta_sign_acc": 0.5362116991643454,
           "delta_pcc": -0.006955937264479893,
-          "delta_rmse": 1.1713629047648235
+          "delta_rmse": 1.1713629047648235,
+          "mean_ndcg_at_3_v10": 0.5310457344783663,
+          "mean_ndcg_at_3_tie_aware": 0.53105,
+          "n_tied_series": 0
         }
       },
       {
@@ -1915,7 +1928,10 @@
           "mean_ndcg_at_3": 0.5902727179724708,
           "delta_sign_acc": 0.6183844011142061,
           "delta_pcc": 0.14512416081013269,
-          "delta_rmse": 1.1241202819024994
+          "delta_rmse": 1.1241202819024994,
+          "mean_ndcg_at_3_v10": 0.5902727179724708,
+          "mean_ndcg_at_3_tie_aware": 0.59027,
+          "n_tied_series": 0
         }
       },
       {
@@ -1961,7 +1977,10 @@
           "mean_ndcg_at_3": 0.5738279723079629,
           "delta_sign_acc": 0.5619777158774373,
           "delta_pcc": 0.2923289852613761,
-          "delta_rmse": 1.083529309293316
+          "delta_rmse": 1.083529309293316,
+          "mean_ndcg_at_3_v10": 0.5738279723079629,
+          "mean_ndcg_at_3_tie_aware": 0.57383,
+          "n_tied_series": 0
         }
       },
       {
@@ -2007,7 +2026,10 @@
           "mean_ndcg_at_3": 0.6610447577285662,
           "delta_sign_acc": 0.6267409470752089,
           "delta_pcc": 0.33953686931664384,
-          "delta_rmse": 1.0524606651027397
+          "delta_rmse": 1.0524606651027397,
+          "mean_ndcg_at_3_v10": 0.6610447577285662,
+          "mean_ndcg_at_3_tie_aware": 0.66104,
+          "n_tied_series": 0
         }
       },
       {
@@ -2053,7 +2075,10 @@
           "mean_ndcg_at_3": 0.5861869076816993,
           "delta_sign_acc": 0.5313370473537604,
           "delta_pcc": 0.2615079498851529,
-          "delta_rmse": 1.0887471752363096
+          "delta_rmse": 1.0887471752363096,
+          "mean_ndcg_at_3_v10": 0.5861869076816993,
+          "mean_ndcg_at_3_tie_aware": 0.58944,
+          "n_tied_series": 66
         }
       },
       {
@@ -2099,7 +2124,10 @@
           "mean_ndcg_at_3": 0.59567330784897,
           "delta_sign_acc": 0.5710306406685237,
           "delta_pcc": 0.12886334789744586,
-          "delta_rmse": 1.1494106198309972
+          "delta_rmse": 1.1494106198309972,
+          "mean_ndcg_at_3_v10": 0.59567330784897,
+          "mean_ndcg_at_3_tie_aware": 0.59567,
+          "n_tied_series": 0
         }
       },
       {
@@ -2145,7 +2173,10 @@
           "mean_ndcg_at_3": 0.5683863244739821,
           "delta_sign_acc": 0.15181058495821728,
           "delta_pcc": -0.0534390952358837,
-          "delta_rmse": 1.1714889477579178
+          "delta_rmse": 1.1714889477579178,
+          "mean_ndcg_at_3_v10": 0.5683863244739821,
+          "mean_ndcg_at_3_tie_aware": 0.58108,
+          "n_tied_series": 163
         }
       },
       {
@@ -2191,7 +2222,10 @@
           "mean_ndcg_at_3": 0.5282670545384303,
           "delta_sign_acc": 0.5076601671309192,
           "delta_pcc": -0.019624667788288447,
-          "delta_rmse": 1.1736800944677421
+          "delta_rmse": 1.1736800944677421,
+          "mean_ndcg_at_3_v10": 0.5282670545384303,
+          "mean_ndcg_at_3_tie_aware": 0.52827,
+          "n_tied_series": 1
         }
       },
       {
@@ -2237,7 +2271,10 @@
           "mean_ndcg_at_3": 0.5668578129101708,
           "delta_sign_acc": 0.4986072423398329,
           "delta_pcc": -0.0011530717089149045,
-          "delta_rmse": 1.191497679319576
+          "delta_rmse": 1.191497679319576,
+          "mean_ndcg_at_3_v10": 0.5668578129101708,
+          "mean_ndcg_at_3_tie_aware": 0.56409,
+          "n_tied_series": 77
         }
       },
       {
@@ -2283,7 +2320,10 @@
           "mean_ndcg_at_3": 0.6019374193514085,
           "delta_sign_acc": 0.6107242339832869,
           "delta_pcc": 0.2672293801737764,
-          "delta_rmse": 1.0650189385146738
+          "delta_rmse": 1.0650189385146738,
+          "mean_ndcg_at_3_v10": 0.6019374193514085,
+          "mean_ndcg_at_3_tie_aware": 0.60194,
+          "n_tied_series": 0
         }
       },
       {
@@ -2329,7 +2369,10 @@
           "mean_ndcg_at_3": 0.500966539337001,
           "delta_sign_acc": 0.46448467966573814,
           "delta_pcc": -0.1423147880030749,
-          "delta_rmse": 1.1824457880627552
+          "delta_rmse": 1.1824457880627552,
+          "mean_ndcg_at_3_v10": 0.500966539337001,
+          "mean_ndcg_at_3_tie_aware": 0.50097,
+          "n_tied_series": 0
         }
       }
     ]
@@ -2341,7 +2384,7 @@
       "model": "MVKcat-ET",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "全长 ProtT5-XL + 28 维序列理化描述符",
       "mol": ". 拼接全底物 SMILES → Morgan 指纹 + 11 理化描述符",
       "col": "all_substrate_smiles (97.6%)"
@@ -2352,7 +2395,7 @@
       "model": "KinForm-H",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ProtT5 + ESM-2 650M + ESM-C 600M + Pseq2Sites 位点加权",
       "mol": ". 拼接全底物 SMILES → SMILES-Transformer",
       "col": "all_substrate_smiles (97.6%)"
@@ -2363,7 +2406,7 @@
       "model": "UniKP",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ProtT5-XL",
       "mol": ". 拼接全底物 SMILES → SMILES-Transformer",
       "col": "all_substrate_smiles (97.6%)"
@@ -2374,7 +2417,7 @@
       "model": "CatPred",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ESM-2 650M + 序列注意力分支",
       "mol": "全部底物多组分分子图 (D-MPNN)",
       "col": "all_substrate_smiles (97.6%)"
@@ -2385,7 +2428,7 @@
       "model": "CataPro",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ProtT5-XL",
       "mol": ". 拼接全底物 SMILES → MolT5 + MACCS",
       "col": "all_substrate_smiles (97.6%)"
@@ -2396,7 +2439,7 @@
       "model": "DLKcat",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "全长三肽 3-mer CNN（GPU 适配版）",
       "mol": ". 拼接全底物多组分分子图 (GNN)",
       "col": "all_substrate_smiles (97.6%)"
@@ -2407,7 +2450,7 @@
       "model": "OmniESI",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ESM-2 650M",
       "mol": "全部底物多组分分子图（双向交互）",
       "col": "all_substrate_smiles (97.6%)"
@@ -2418,7 +2461,7 @@
       "model": "O²DENet + OmniESI",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ESM-2 650M（+10% 残基掩码增强）",
       "mol": "全部底物多组分分子图（+5% 原子掩码）",
       "col": "all_substrate_smiles (97.6%)"
@@ -2429,7 +2472,7 @@
       "model": "Interkcat",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ESM-2 150M（解冻顶 2 层 + 双向交叉注意力）",
       "mol": "已核源码：支持 . 拼接全底物多组分分子图 (RDKit)",
       "col": "all_substrate_smiles (97.6%)"
@@ -2440,7 +2483,7 @@
       "model": "CatESO (3B)",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ESM-2 3B",
       "mol": "全部底物多组分分子图",
       "col": "all_substrate_smiles (97.6%)"
@@ -2451,7 +2494,7 @@
       "model": "RACER-R5 (Seq+Graph)",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "冻结全长 ESM-2 650M（mean+std + 8 头底物 Query 交叉注意力 + 16 头 TabM）",
       "mol": ". 拼接全底物 2048-bit Morgan + 128 维 2 层 RDKit 原子图（关闭产物对齐主榜）",
       "col": "all_substrate_smiles (97.6%)"
@@ -2462,7 +2505,7 @@
       "model": "ERBA (E5 · 3B)",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ESM-2 3B (LoRA) + FPocket 4.0 单体 3D 候选口袋 E-GNN (MRCA + G-MoE + ESDA)",
       "mol": "全部底物多组分分子图 (D-MPNN + 1024-bit Morgan)",
       "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
@@ -2473,7 +2516,7 @@
       "model": "KcatNet-3D",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "ProtT5-XL + ESM-2 650M + 3D PDB 8Å Cα 残基接触图 PNA",
       "mol": "已核源码：支持 . 拼接全底物 RDKit 43 维原子图 + SMILES-Trfm",
       "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
@@ -2484,7 +2527,7 @@
       "model": "RACER-R5 (Full + ADiT-S)",
       "wave": "Wave-1",
       "status_key": "done_all",
-      "status_text": "已完成 (M1/M2/M3)",
+      "status_text": "已评测 (M1/M2/M3)",
       "prot": "冻结全长 ESM-2 650M + 单体 3D PDB → 冻结 ADiT-S 编码器 + Match 协方差对比 + 16 头 TabM",
       "mol": "RDKit 3D 配体构象 + ADiT-S 原子 token + 2048-bit Morgan + 128 维原子图",
       "col": "all_substrate_smiles + 34,905 3D 结构库 (99.22%)"
