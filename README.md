@@ -87,12 +87,21 @@ export EB_DATA_DIR=$EB_ROOT/data/wave1_kcat_m123
 export EB_LOCAL_CACHE=$EB_ROOT/cache
 export EB_WEIGHTS_DIR=$EB_ROOT/weights
 
-# Train & evaluate any supported Wave-1 model on m1_random / m2_enz100 / m3_seq40
+# Train & evaluate neural Wave-1 models (CatPred / OmniESI / O2DENet-OmniESI / CatESO / CataPro / DLKcat / Interkcat)
 python eval/src/train.py CatPred m3_seq40
 
-# Refresh docs/index.html after new results arrive
+# Train & evaluate tree-based Wave-1 models (UniKP via train.py; MVKcat-ET & KinForm-H via second_trees.py)
+python eval/src/second_trees.py MVKcat-ET m3_seq40
+python eval/src/second_trees.py KinForm-H m3_seq40
+
+# Refresh docs/index.html after validating Tier 2/3/4 metrics and wave1_diagnostic_rescore.json
 python eval/scripts/update_portal_leaderboard.py
 ```
+
+> **Provenance & Versioning Note**:
+> - **Frozen `v1.0` public results** (`results/wave1_kcat_results.json`): 42 single-seed runs across 14 models × 3 splits (`M1/M2/M3`), independently recomputable from archived `val.csv`/`test.csv` predictions.
+> - **Diagnostic rescores (`v1.0.1–v1.0.2`)** (`results/wave1_diagnostic_rescore.json`): zero-retrain sensitivity analyses (M2 actual-train-ref `<40%`, M3 strict `n=8,662`, paired cluster bootstrap 95% CIs, and permutation-invariant tie-aware NDCG@3).
+> - **Internal `v1.1` upgrades** (side-by-side in cluster master archives, not overwriting frozen `v1.0` scores): same-dimension `Km`, entity-bound 3-role `Ki` (name + SMILES + InChIKey-14), strict pairwise `M4/E1/E2`, Europe PMC `firstPublicationDate` + entity-disambiguated `M6`, and 34,641-structure globally aligned 3D atlas + 6 controlled `ERBA`/`KcatNet-3D` ablation runs.
 
 ---
 

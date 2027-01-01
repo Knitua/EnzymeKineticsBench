@@ -65,7 +65,7 @@ MODEL_ZOO_20 = [
 
 
 def validate_runs(raw_runs: list) -> dict:
-    """Strictly validate model IDs, split names, uniqueness, and finite core metrics."""
+    """Strictly validate model IDs, split names, uniqueness, and finite metrics across Tier 2/3/4."""
     runs_by_key = {}
     errors = []
     for idx, r in enumerate(raw_runs):
@@ -81,14 +81,19 @@ def validate_runs(raw_runs: list) -> dict:
         if key in runs_by_key:
             errors.append(f"runs[{idx}]: duplicate (model, split) entry {key}")
             continue
-        t2 = (r.get("test") or {}).get("tier2_all")
-        if not isinstance(t2, dict):
-            errors.append(f"runs[{idx}]: missing test.tier2_all for {key}")
+        test_obj = r.get("test")
+        if not isinstance(test_obj, dict):
+            errors.append(f"runs[{idx}]: missing test block for {key}")
             continue
-        for mk in REQUIRED_METRICS:
-            val = t2.get(mk)
-            if val is None or not isinstance(val, (int, float)) or not math.isfinite(val):
-                errors.append(f"runs[{idx}]: invalid/non-finite metric {mk}={val!r} for {key}")
+        for tier_key in ("tier2_all", "tier3_primary", "tier4_gold_cand"):
+            tb = test_obj.get(tier_key)
+            if not isinstance(tb, dict):
+                errors.append(f"runs[{idx}]: missing test.{tier_key} for {key}")
+                continue
+            for mk in REQUIRED_METRICS:
+                val = tb.get(mk)
+                if val is None or not isinstance(val, (int, float)) or not math.isfinite(val):
+                    errors.append(f"runs[{idx}]: invalid/non-finite metric {tier_key}.{mk}={val!r} for {key}")
         runs_by_key[key] = r
     if errors:
         raise ValueError("Invalid wave1_kcat_results.json:\n  - " + "\n  - ".join(errors))
@@ -99,10 +104,16 @@ def build_live_payload() -> dict:
     raw = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
     runs_by_key = validate_runs(raw.get("runs", []))
 
-    tie_map = {}
-    if DIAG_JSON.exists():
-        diag = json.loads(DIAG_JSON.read_text(encoding="utf-8"))
-        tie_map = (diag.get("m3_mutant_ranking_tie_aware_ndcg3") or {}).get("models") or {}
+    if not DIAG_JSON.exists():
+        raise FileNotFoundError(f"Required diagnostic rescore file missing: {DIAG_JSON}")
+    diag = json.loads(DIAG_JSON.read_text(encoding="utf-8"))
+    tie_map = (diag.get("m3_mutant_ranking_tie_aware_ndcg3") or {}).get("models")
+    if not isinstance(tie_map, dict):
+        raise ValueError("Invalid wave1_diagnostic_rescore.json: missing m3_mutant_ranking_tie_aware_ndcg3.models")
+    m3_models_present = [mid for (mid, sp) in runs_by_key if sp == "m3_seq40"]
+    missing_tie = [mid for mid in m3_models_present if mid not in tie_map or not isinstance(tie_map[mid].get("tie_aware_ndcg3"), (int, float)) or not math.isfinite(tie_map[mid]["tie_aware_ndcg3"])]
+    if missing_tie:
+        raise ValueError(f"Invalid wave1_diagnostic_rescore.json: missing finite tie_aware_ndcg3 for M3 models {missing_tie}")
 
     splits_out = {sp: [] for sp in VALID_SPLITS}
     for sp in VALID_SPLITS:
