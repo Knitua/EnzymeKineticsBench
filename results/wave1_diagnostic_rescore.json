@@ -528,5 +528,2227 @@
         "n_tied_series": 0
       }
     }
+  },
+  "v104_weighting_and_paper_diagnostics": {
+    "version": "v1.0.4_zero_retrain_diagnostics",
+    "splits": {
+      "m1_random": {
+        "n_test_total": 11557,
+        "n_unique_max_pmid_subset": 10930,
+        "n_unique_papers": 5531,
+        "n_unique_seq40_clusters": 3128,
+        "n_seen_paper": 10501,
+        "n_unseen_paper_with_pmid": 509,
+        "n_no_pmid": 547,
+        "n_native_t3": 2451,
+        "n_native_t4": 532,
+        "models": {
+          "MVKcat-ET": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.7352,
+              "MAE": 0.4768,
+              "RMSE": 0.77192
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.73663,
+              "MAE": 0.47396,
+              "RMSE": 0.76879
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.69763,
+              "MAE": 0.52548,
+              "RMSE": 0.83874
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.69128,
+              "MAE": 0.53988,
+              "RMSE": 0.85409
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.76497,
+              "MAE": 0.44496,
+              "RMSE": 0.72097
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.26639,
+              "MAE": 1.10201,
+              "RMSE": 1.45394
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.78993,
+              "MAE": 0.40224,
+              "RMSE": 0.69383
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.82016,
+              "MAE": 0.32406,
+              "RMSE": 0.62202
+            }
+          },
+          "KinForm-H": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.7346,
+              "MAE": 0.49881,
+              "RMSE": 0.77279
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.73541,
+              "MAE": 0.49729,
+              "RMSE": 0.77057
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.69846,
+              "MAE": 0.54577,
+              "RMSE": 0.83758
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.69776,
+              "MAE": 0.55224,
+              "RMSE": 0.84507
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.76176,
+              "MAE": 0.47056,
+              "RMSE": 0.72588
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.3013,
+              "MAE": 1.07046,
+              "RMSE": 1.41892
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.76277,
+              "MAE": 0.47215,
+              "RMSE": 0.73732
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.80702,
+              "MAE": 0.38279,
+              "RMSE": 0.64435
+            }
+          },
+          "UniKP": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.72243,
+              "MAE": 0.52724,
+              "RMSE": 0.79032
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.72293,
+              "MAE": 0.5261,
+              "RMSE": 0.78853
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.68384,
+              "MAE": 0.57797,
+              "RMSE": 0.85765
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.6797,
+              "MAE": 0.58933,
+              "RMSE": 0.86997
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.74901,
+              "MAE": 0.49991,
+              "RMSE": 0.74504
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.28602,
+              "MAE": 1.09593,
+              "RMSE": 1.43436
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.75437,
+              "MAE": 0.49984,
+              "RMSE": 0.75025
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.8107,
+              "MAE": 0.40104,
+              "RMSE": 0.63817
+            }
+          },
+          "CatPred": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.61406,
+              "MAE": 0.64324,
+              "RMSE": 0.9319
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.61167,
+              "MAE": 0.64454,
+              "RMSE": 0.93352
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.57439,
+              "MAE": 0.68703,
+              "RMSE": 0.99509
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.59186,
+              "MAE": 0.67025,
+              "RMSE": 0.98203
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.63762,
+              "MAE": 0.61962,
+              "RMSE": 0.89524
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.19037,
+              "MAE": 1.17481,
+              "RMSE": 1.52742
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.67792,
+              "MAE": 0.59174,
+              "RMSE": 0.85912
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.66825,
+              "MAE": 0.59404,
+              "RMSE": 0.84483
+            }
+          },
+          "OmniESI": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.67674,
+              "MAE": 0.57494,
+              "RMSE": 0.85288
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.6796,
+              "MAE": 0.57188,
+              "RMSE": 0.84795
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.63797,
+              "MAE": 0.61945,
+              "RMSE": 0.91777
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.63585,
+              "MAE": 0.61962,
+              "RMSE": 0.92761
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.7054,
+              "MAE": 0.54678,
+              "RMSE": 0.80718
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.2395,
+              "MAE": 1.12366,
+              "RMSE": 1.48034
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.72362,
+              "MAE": 0.53373,
+              "RMSE": 0.79584
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.78104,
+              "MAE": 0.46223,
+              "RMSE": 0.68634
+            }
+          },
+          "O2DENet-OmniESI": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.66559,
+              "MAE": 0.58718,
+              "RMSE": 0.86746
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.6673,
+              "MAE": 0.58473,
+              "RMSE": 0.86407
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.62845,
+              "MAE": 0.63102,
+              "RMSE": 0.92975
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.62127,
+              "MAE": 0.63435,
+              "RMSE": 0.946
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.69486,
+              "MAE": 0.55887,
+              "RMSE": 0.82149
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.20411,
+              "MAE": 1.14407,
+              "RMSE": 1.5144
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.72458,
+              "MAE": 0.54273,
+              "RMSE": 0.79445
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.75203,
+              "MAE": 0.49647,
+              "RMSE": 0.7304
+            }
+          },
+          "CatESO": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.68981,
+              "MAE": 0.55461,
+              "RMSE": 0.83545
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.69169,
+              "MAE": 0.5518,
+              "RMSE": 0.83179
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.65411,
+              "MAE": 0.59758,
+              "RMSE": 0.89707
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.6609,
+              "MAE": 0.59719,
+              "RMSE": 0.89513
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.71623,
+              "MAE": 0.52702,
+              "RMSE": 0.7922
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.28003,
+              "MAE": 1.09288,
+              "RMSE": 1.44037
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.74235,
+              "MAE": 0.50303,
+              "RMSE": 0.76839
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.77611,
+              "MAE": 0.44109,
+              "RMSE": 0.69403
+            }
+          },
+          "Interkcat": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.69488,
+              "MAE": 0.53562,
+              "RMSE": 0.8286
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.69741,
+              "MAE": 0.53171,
+              "RMSE": 0.82404
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.65173,
+              "MAE": 0.58491,
+              "RMSE": 0.90015
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.65436,
+              "MAE": 0.58818,
+              "RMSE": 0.90371
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.72612,
+              "MAE": 0.5044,
+              "RMSE": 0.77827
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.22616,
+              "MAE": 1.12134,
+              "RMSE": 1.49327
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.76903,
+              "MAE": 0.45917,
+              "RMSE": 0.72753
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.79605,
+              "MAE": 0.40895,
+              "RMSE": 0.66239
+            }
+          },
+          "CataPro": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.34454,
+              "MAE": 0.92817,
+              "RMSE": 1.21446
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.34195,
+              "MAE": 0.92982,
+              "RMSE": 1.21521
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.31007,
+              "MAE": 0.97174,
+              "RMSE": 1.26695
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.27497,
+              "MAE": 1.00149,
+              "RMSE": 1.30888
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.35181,
+              "MAE": 0.91623,
+              "RMSE": 1.1973
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.19853,
+              "MAE": 1.18627,
+              "RMSE": 1.5197
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.39512,
+              "MAE": 0.90913,
+              "RMSE": 1.17734
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.41901,
+              "MAE": 0.84681,
+              "RMSE": 1.118
+            }
+          },
+          "DLKcat": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.22345,
+              "MAE": 1.0114,
+              "RMSE": 1.32189
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.2203,
+              "MAE": 1.0142,
+              "RMSE": 1.32278
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.2046,
+              "MAE": 1.0452,
+              "RMSE": 1.36035
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.18583,
+              "MAE": 1.05752,
+              "RMSE": 1.38701
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.22474,
+              "MAE": 1.00366,
+              "RMSE": 1.30941
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.1636,
+              "MAE": 1.21175,
+              "RMSE": 1.55246
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.29599,
+              "MAE": 0.97998,
+              "RMSE": 1.27016
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.33033,
+              "MAE": 0.9324,
+              "RMSE": 1.2003
+            }
+          },
+          "RACER-R5-SeqGraph": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.60833,
+              "MAE": 0.64703,
+              "RMSE": 0.93879
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.6097,
+              "MAE": 0.6451,
+              "RMSE": 0.93588
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.56933,
+              "MAE": 0.68799,
+              "RMSE": 1.00099
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.5712,
+              "MAE": 0.68501,
+              "RMSE": 1.00658
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.63968,
+              "MAE": 0.62001,
+              "RMSE": 0.89268
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.12238,
+              "MAE": 1.17853,
+              "RMSE": 1.59026
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.67649,
+              "MAE": 0.59156,
+              "RMSE": 0.86102
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.64182,
+              "MAE": 0.61176,
+              "RMSE": 0.87783
+            }
+          },
+          "ERBA-E5-3B": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.67017,
+              "MAE": 0.56767,
+              "RMSE": 0.8615
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.67309,
+              "MAE": 0.56458,
+              "RMSE": 0.85653
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.63195,
+              "MAE": 0.61193,
+              "RMSE": 0.92535
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.63523,
+              "MAE": 0.61788,
+              "RMSE": 0.92839
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.69818,
+              "MAE": 0.53871,
+              "RMSE": 0.81702
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.26451,
+              "MAE": 1.11493,
+              "RMSE": 1.45581
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.76642,
+              "MAE": 0.47511,
+              "RMSE": 0.73163
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.73384,
+              "MAE": 0.46413,
+              "RMSE": 0.75671
+            }
+          },
+          "KcatNet-3D": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.68581,
+              "MAE": 0.56503,
+              "RMSE": 0.84083
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.68724,
+              "MAE": 0.56266,
+              "RMSE": 0.83778
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.64655,
+              "MAE": 0.60457,
+              "RMSE": 0.90682
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.64493,
+              "MAE": 0.60825,
+              "RMSE": 0.91596
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.71604,
+              "MAE": 0.53693,
+              "RMSE": 0.79247
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.21963,
+              "MAE": 1.10339,
+              "RMSE": 1.49956
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.74721,
+              "MAE": 0.52002,
+              "RMSE": 0.76112
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.76107,
+              "MAE": 0.48448,
+              "RMSE": 0.71696
+            }
+          },
+          "RACER-R5-ADiT": {
+            "per_label_all": {
+              "n": 11557,
+              "R2": 0.63045,
+              "MAE": 0.62785,
+              "RMSE": 0.9119
+            },
+            "per_label_pmid_subset": {
+              "n": 10930,
+              "R2": 0.63152,
+              "MAE": 0.62563,
+              "RMSE": 0.90934
+            },
+            "paper_weighted": {
+              "n": 10930,
+              "R2": 0.59805,
+              "MAE": 0.66356,
+              "RMSE": 0.96704
+            },
+            "cluster40_weighted": {
+              "n": 11557,
+              "R2": 0.60389,
+              "MAE": 0.65924,
+              "RMSE": 0.96745
+            },
+            "seen_paper": {
+              "n": 10501,
+              "R2": 0.65749,
+              "MAE": 0.60316,
+              "RMSE": 0.87034
+            },
+            "unseen_paper": {
+              "n": 509,
+              "R2": 0.19454,
+              "MAE": 1.12097,
+              "RMSE": 1.52348
+            },
+            "native_tier3_own_max": {
+              "n": 2451,
+              "R2": 0.69662,
+              "MAE": 0.56704,
+              "RMSE": 0.8338
+            },
+            "native_tier4_own_max": {
+              "n": 532,
+              "R2": 0.64772,
+              "MAE": 0.59639,
+              "RMSE": 0.87057
+            }
+          }
+        },
+        "leaders": {
+          "per_label_all": {
+            "model": "MVKcat-ET",
+            "R2": 0.7352
+          },
+          "paper_weighted": {
+            "model": "KinForm-H",
+            "R2": 0.69846
+          },
+          "cluster40_weighted": {
+            "model": "KinForm-H",
+            "R2": 0.69776
+          },
+          "unseen_paper": {
+            "model": "KinForm-H",
+            "R2": 0.3013
+          },
+          "native_tier3_own_max": {
+            "model": "MVKcat-ET",
+            "R2": 0.78993
+          },
+          "native_tier4_own_max": {
+            "model": "MVKcat-ET",
+            "R2": 0.82016
+          }
+        }
+      },
+      "m2_enz100": {
+        "n_test_total": 11863,
+        "n_unique_max_pmid_subset": 11207,
+        "n_unique_papers": 3094,
+        "n_unique_seq40_clusters": 1910,
+        "n_seen_paper": 8089,
+        "n_unseen_paper_with_pmid": 3223,
+        "n_no_pmid": 551,
+        "n_native_t3": 2660,
+        "n_native_t4": 673,
+        "models": {
+          "MVKcat-ET": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.50166,
+              "MAE": 0.77216,
+              "RMSE": 1.07007
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.5004,
+              "MAE": 0.77322,
+              "RMSE": 1.07207
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.48294,
+              "MAE": 0.81061,
+              "RMSE": 1.13533
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.46917,
+              "MAE": 0.82996,
+              "RMSE": 1.16175
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.59267,
+              "MAE": 0.69686,
+              "RMSE": 0.9859
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.22079,
+              "MAE": 0.9665,
+              "RMSE": 1.26356
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.51531,
+              "MAE": 0.80354,
+              "RMSE": 1.07628
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.57406,
+              "MAE": 0.70849,
+              "RMSE": 0.97118
+            }
+          },
+          "KinForm-H": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.49889,
+              "MAE": 0.76859,
+              "RMSE": 1.07304
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.49593,
+              "MAE": 0.77135,
+              "RMSE": 1.07686
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.48709,
+              "MAE": 0.79824,
+              "RMSE": 1.13076
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.47886,
+              "MAE": 0.81229,
+              "RMSE": 1.1511
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.59545,
+              "MAE": 0.68989,
+              "RMSE": 0.98252
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.19535,
+              "MAE": 0.97758,
+              "RMSE": 1.28402
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.508,
+              "MAE": 0.80956,
+              "RMSE": 1.08437
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.56313,
+              "MAE": 0.71693,
+              "RMSE": 0.98356
+            }
+          },
+          "UniKP": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.49889,
+              "MAE": 0.77738,
+              "RMSE": 1.07304
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.4974,
+              "MAE": 0.77868,
+              "RMSE": 1.07529
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.4872,
+              "MAE": 0.80808,
+              "RMSE": 1.13064
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.47586,
+              "MAE": 0.82676,
+              "RMSE": 1.1544
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.59275,
+              "MAE": 0.69788,
+              "RMSE": 0.9858
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.20967,
+              "MAE": 0.98278,
+              "RMSE": 1.27255
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.49936,
+              "MAE": 0.82429,
+              "RMSE": 1.09385
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.57841,
+              "MAE": 0.71785,
+              "RMSE": 0.9662
+            }
+          },
+          "CatPred": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.43548,
+              "MAE": 0.82553,
+              "RMSE": 1.1389
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.43422,
+              "MAE": 0.82599,
+              "RMSE": 1.14087
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.4077,
+              "MAE": 0.87648,
+              "RMSE": 1.21513
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.40455,
+              "MAE": 0.88737,
+              "RMSE": 1.23044
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.52161,
+              "MAE": 0.76087,
+              "RMSE": 1.06844
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.1687,
+              "MAE": 0.99161,
+              "RMSE": 1.30511
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.48122,
+              "MAE": 0.83132,
+              "RMSE": 1.11349
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.49349,
+              "MAE": 0.78605,
+              "RMSE": 1.05906
+            }
+          },
+          "OmniESI": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.44877,
+              "MAE": 0.82552,
+              "RMSE": 1.12542
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.44657,
+              "MAE": 0.82748,
+              "RMSE": 1.12835
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.43095,
+              "MAE": 0.86269,
+              "RMSE": 1.19104
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.40904,
+              "MAE": 0.89027,
+              "RMSE": 1.22579
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.51948,
+              "MAE": 0.77158,
+              "RMSE": 1.07081
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.2268,
+              "MAE": 0.96707,
+              "RMSE": 1.25868
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.46915,
+              "MAE": 0.85078,
+              "RMSE": 1.12636
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.44118,
+              "MAE": 0.8285,
+              "RMSE": 1.1124
+            }
+          },
+          "O2DENet-OmniESI": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.46286,
+              "MAE": 0.8086,
+              "RMSE": 1.11094
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.46071,
+              "MAE": 0.81034,
+              "RMSE": 1.11385
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.43914,
+              "MAE": 0.85177,
+              "RMSE": 1.18244
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.42247,
+              "MAE": 0.87156,
+              "RMSE": 1.21178
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.55182,
+              "MAE": 0.73781,
+              "RMSE": 1.03415
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.18671,
+              "MAE": 0.99267,
+              "RMSE": 1.2909
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.48079,
+              "MAE": 0.83171,
+              "RMSE": 1.11395
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.47992,
+              "MAE": 0.79652,
+              "RMSE": 1.07314
+            }
+          },
+          "CatESO": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.49982,
+              "MAE": 0.7762,
+              "RMSE": 1.07204
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.49789,
+              "MAE": 0.7785,
+              "RMSE": 1.07477
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.48622,
+              "MAE": 0.81012,
+              "RMSE": 1.13173
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.47103,
+              "MAE": 0.83187,
+              "RMSE": 1.15971
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.58831,
+              "MAE": 0.70722,
+              "RMSE": 0.99116
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.22593,
+              "MAE": 0.95764,
+              "RMSE": 1.25939
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.54145,
+              "MAE": 0.77932,
+              "RMSE": 1.04686
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.63376,
+              "MAE": 0.67343,
+              "RMSE": 0.90055
+            }
+          },
+          "Interkcat": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.44452,
+              "MAE": 0.82095,
+              "RMSE": 1.12976
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.44621,
+              "MAE": 0.81941,
+              "RMSE": 1.12872
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.4338,
+              "MAE": 0.85139,
+              "RMSE": 1.18805
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.4162,
+              "MAE": 0.87286,
+              "RMSE": 1.21833
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.54598,
+              "MAE": 0.74689,
+              "RMSE": 1.04086
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.13996,
+              "MAE": 1.00529,
+              "RMSE": 1.32748
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.48855,
+              "MAE": 0.82123,
+              "RMSE": 1.10559
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.5523,
+              "MAE": 0.74247,
+              "RMSE": 0.99567
+            }
+          },
+          "CataPro": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.32362,
+              "MAE": 0.96201,
+              "RMSE": 1.24665
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.32691,
+              "MAE": 0.95946,
+              "RMSE": 1.24437
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.28355,
+              "MAE": 1.02895,
+              "RMSE": 1.33643
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.24203,
+              "MAE": 1.06606,
+              "RMSE": 1.38823
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.3771,
+              "MAE": 0.93422,
+              "RMSE": 1.21918
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.17181,
+              "MAE": 1.02317,
+              "RMSE": 1.30267
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.36398,
+              "MAE": 0.96531,
+              "RMSE": 1.2329
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.42781,
+              "MAE": 0.88009,
+              "RMSE": 1.12563
+            }
+          },
+          "DLKcat": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.29597,
+              "MAE": 0.96581,
+              "RMSE": 1.27188
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.29909,
+              "MAE": 0.96373,
+              "RMSE": 1.26983
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.25013,
+              "MAE": 1.03713,
+              "RMSE": 1.36724
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.20387,
+              "MAE": 1.07849,
+              "RMSE": 1.42275
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.37464,
+              "MAE": 0.91963,
+              "RMSE": 1.22158
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.07043,
+              "MAE": 1.07254,
+              "RMSE": 1.3801
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.34001,
+              "MAE": 0.97383,
+              "RMSE": 1.25592
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.39108,
+              "MAE": 0.90352,
+              "RMSE": 1.16119
+            }
+          },
+          "RACER-R5-SeqGraph": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.41715,
+              "MAE": 0.84425,
+              "RMSE": 1.15725
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.41696,
+              "MAE": 0.84375,
+              "RMSE": 1.15814
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.40489,
+              "MAE": 0.88358,
+              "RMSE": 1.21801
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.38539,
+              "MAE": 0.90667,
+              "RMSE": 1.25007
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.52364,
+              "MAE": 0.76573,
+              "RMSE": 1.06617
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.09615,
+              "MAE": 1.04105,
+              "RMSE": 1.36087
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.44286,
+              "MAE": 0.86396,
+              "RMSE": 1.15391
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.5171,
+              "MAE": 0.77476,
+              "RMSE": 1.03407
+            }
+          },
+          "ERBA-E5-3B": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.41139,
+              "MAE": 0.84322,
+              "RMSE": 1.16295
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.41117,
+              "MAE": 0.84361,
+              "RMSE": 1.16388
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.388,
+              "MAE": 0.88869,
+              "RMSE": 1.23517
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.35823,
+              "MAE": 0.92587,
+              "RMSE": 1.27739
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.51403,
+              "MAE": 0.76972,
+              "RMSE": 1.07686
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.09965,
+              "MAE": 1.03104,
+              "RMSE": 1.35824
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.4326,
+              "MAE": 0.85955,
+              "RMSE": 1.16449
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.55429,
+              "MAE": 0.73683,
+              "RMSE": 0.99346
+            }
+          },
+          "KcatNet-3D": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.48405,
+              "MAE": 0.7831,
+              "RMSE": 1.08881
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.48163,
+              "MAE": 0.78486,
+              "RMSE": 1.09203
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.47553,
+              "MAE": 0.81154,
+              "RMSE": 1.14343
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.4505,
+              "MAE": 0.84134,
+              "RMSE": 1.18201
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.57985,
+              "MAE": 0.70722,
+              "RMSE": 1.00129
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.19172,
+              "MAE": 0.97564,
+              "RMSE": 1.28692
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.50265,
+              "MAE": 0.80043,
+              "RMSE": 1.09024
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.54624,
+              "MAE": 0.74364,
+              "RMSE": 1.00239
+            }
+          },
+          "RACER-R5-ADiT": {
+            "per_label_all": {
+              "n": 11863,
+              "R2": 0.4155,
+              "MAE": 0.84313,
+              "RMSE": 1.15889
+            },
+            "per_label_pmid_subset": {
+              "n": 11207,
+              "R2": 0.41449,
+              "MAE": 0.84341,
+              "RMSE": 1.16059
+            },
+            "paper_weighted": {
+              "n": 11207,
+              "R2": 0.39604,
+              "MAE": 0.88281,
+              "RMSE": 1.22704
+            },
+            "cluster40_weighted": {
+              "n": 11863,
+              "R2": 0.39618,
+              "MAE": 0.8924,
+              "RMSE": 1.23905
+            },
+            "seen_paper": {
+              "n": 8089,
+              "R2": 0.51391,
+              "MAE": 0.77101,
+              "RMSE": 1.077
+            },
+            "unseen_paper": {
+              "n": 3223,
+              "R2": 0.1108,
+              "MAE": 1.02863,
+              "RMSE": 1.3498
+            },
+            "native_tier3_own_max": {
+              "n": 2660,
+              "R2": 0.4413,
+              "MAE": 0.86477,
+              "RMSE": 1.15553
+            },
+            "native_tier4_own_max": {
+              "n": 673,
+              "R2": 0.4857,
+              "MAE": 0.79751,
+              "RMSE": 1.06717
+            }
+          }
+        },
+        "leaders": {
+          "per_label_all": {
+            "model": "MVKcat-ET",
+            "R2": 0.50166
+          },
+          "paper_weighted": {
+            "model": "UniKP",
+            "R2": 0.4872
+          },
+          "cluster40_weighted": {
+            "model": "KinForm-H",
+            "R2": 0.47886
+          },
+          "unseen_paper": {
+            "model": "OmniESI",
+            "R2": 0.2268
+          },
+          "native_tier3_own_max": {
+            "model": "CatESO",
+            "R2": 0.54145
+          },
+          "native_tier4_own_max": {
+            "model": "CatESO",
+            "R2": 0.63376
+          }
+        }
+      },
+      "m3_seq40": {
+        "n_test_total": 8766,
+        "n_unique_max_pmid_subset": 8348,
+        "n_unique_papers": 1263,
+        "n_unique_seq40_clusters": 592,
+        "n_seen_paper": 1279,
+        "n_unseen_paper_with_pmid": 7133,
+        "n_no_pmid": 354,
+        "n_native_t3": 2077,
+        "n_native_t4": 510,
+        "models": {
+          "MVKcat-ET": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.1467,
+              "MAE": 1.03865,
+              "RMSE": 1.34394
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.14768,
+              "MAE": 1.03719,
+              "RMSE": 1.34297
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.16593,
+              "MAE": 1.10384,
+              "RMSE": 1.41119
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.18396,
+              "MAE": 1.1282,
+              "RMSE": 1.46523
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.19308,
+              "MAE": 1.00031,
+              "RMSE": 1.29976
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.13921,
+              "MAE": 1.04411,
+              "RMSE": 1.35068
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.13841,
+              "MAE": 0.99135,
+              "RMSE": 1.29548
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.07907,
+              "MAE": 0.95465,
+              "RMSE": 1.2266
+            }
+          },
+          "KinForm-H": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.14806,
+              "MAE": 1.05329,
+              "RMSE": 1.34287
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.15221,
+              "MAE": 1.05016,
+              "RMSE": 1.33939
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.16199,
+              "MAE": 1.11476,
+              "RMSE": 1.41452
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.19001,
+              "MAE": 1.14081,
+              "RMSE": 1.45979
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.20247,
+              "MAE": 1.02707,
+              "RMSE": 1.29217
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.14198,
+              "MAE": 1.05504,
+              "RMSE": 1.34851
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.12705,
+              "MAE": 1.01854,
+              "RMSE": 1.30398
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.00767,
+              "MAE": 0.9129,
+              "RMSE": 1.18533
+            }
+          },
+          "UniKP": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.15044,
+              "MAE": 1.03555,
+              "RMSE": 1.341
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.1527,
+              "MAE": 1.03363,
+              "RMSE": 1.339
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.16426,
+              "MAE": 1.10432,
+              "RMSE": 1.41261
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.17219,
+              "MAE": 1.1419,
+              "RMSE": 1.47576
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.17077,
+              "MAE": 1.01407,
+              "RMSE": 1.3176
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.14901,
+              "MAE": 1.03738,
+              "RMSE": 1.34297
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.13781,
+              "MAE": 0.98788,
+              "RMSE": 1.29592
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.00632,
+              "MAE": 0.91319,
+              "RMSE": 1.18453
+            }
+          },
+          "CatPred": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.05495,
+              "MAE": 1.09659,
+              "RMSE": 1.41436
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.05467,
+              "MAE": 1.09508,
+              "RMSE": 1.41435
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.09942,
+              "MAE": 1.14791,
+              "RMSE": 1.46638
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.12735,
+              "MAE": 1.18229,
+              "RMSE": 1.51521
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.14246,
+              "MAE": 1.04114,
+              "RMSE": 1.3399
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.03938,
+              "MAE": 1.1048,
+              "RMSE": 1.42685
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.03473,
+              "MAE": 1.04303,
+              "RMSE": 1.37121
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.15822,
+              "MAE": 0.96048,
+              "RMSE": 1.27079
+            }
+          },
+          "OmniESI": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.05797,
+              "MAE": 1.10801,
+              "RMSE": 1.41209
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.05867,
+              "MAE": 1.1086,
+              "RMSE": 1.41135
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.12144,
+              "MAE": 1.14249,
+              "RMSE": 1.44834
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.16087,
+              "MAE": 1.16607,
+              "RMSE": 1.48582
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.18441,
+              "MAE": 1.01924,
+              "RMSE": 1.30672
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.03637,
+              "MAE": 1.12431,
+              "RMSE": 1.42909
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.00447,
+              "MAE": 1.08366,
+              "RMSE": 1.39253
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.18385,
+              "MAE": 1.02145,
+              "RMSE": 1.28478
+            }
+          },
+          "O2DENet-OmniESI": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.12759,
+              "MAE": 1.05655,
+              "RMSE": 1.35891
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.12713,
+              "MAE": 1.05631,
+              "RMSE": 1.35906
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.1478,
+              "MAE": 1.12639,
+              "RMSE": 1.42645
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.19249,
+              "MAE": 1.14956,
+              "RMSE": 1.45755
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.23714,
+              "MAE": 0.98252,
+              "RMSE": 1.26377
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.10813,
+              "MAE": 1.0689,
+              "RMSE": 1.37484
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.09545,
+              "MAE": 1.02121,
+              "RMSE": 1.32738
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.26867,
+              "MAE": 1.04213,
+              "RMSE": 1.33001
+            }
+          },
+          "CatESO": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.06516,
+              "MAE": 1.09265,
+              "RMSE": 1.40669
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.06515,
+              "MAE": 1.09394,
+              "RMSE": 1.40649
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.11669,
+              "MAE": 1.13767,
+              "RMSE": 1.45225
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.14053,
+              "MAE": 1.1679,
+              "RMSE": 1.50371
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.14848,
+              "MAE": 1.03414,
+              "RMSE": 1.33519
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.05094,
+              "MAE": 1.10405,
+              "RMSE": 1.41824
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.0,
+              "MAE": 1.08059,
+              "RMSE": 1.39565
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.31164,
+              "MAE": 1.05991,
+              "RMSE": 1.35234
+            }
+          },
+          "Interkcat": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.08676,
+              "MAE": 1.08935,
+              "RMSE": 1.39034
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.08574,
+              "MAE": 1.08828,
+              "RMSE": 1.39091
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.15546,
+              "MAE": 1.10838,
+              "RMSE": 1.42002
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.21566,
+              "MAE": 1.11786,
+              "RMSE": 1.43649
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.18863,
+              "MAE": 1.02578,
+              "RMSE": 1.30334
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.06788,
+              "MAE": 1.09973,
+              "RMSE": 1.40553
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.01925,
+              "MAE": 1.0899,
+              "RMSE": 1.38216
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.23805,
+              "MAE": 1.02616,
+              "RMSE": 1.31386
+            }
+          },
+          "CataPro": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.18206,
+              "MAE": 1.015,
+              "RMSE": 1.3158
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.18203,
+              "MAE": 1.01467,
+              "RMSE": 1.31562
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.18212,
+              "MAE": 1.09175,
+              "RMSE": 1.39743
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.21248,
+              "MAE": 1.11175,
+              "RMSE": 1.4394
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.25101,
+              "MAE": 0.96442,
+              "RMSE": 1.25223
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.16932,
+              "MAE": 1.02417,
+              "RMSE": 1.32685
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.12697,
+              "MAE": 1.0028,
+              "RMSE": 1.30405
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.06704,
+              "MAE": 0.9227,
+              "RMSE": 1.21975
+            }
+          },
+          "DLKcat": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.0684,
+              "MAE": 1.08988,
+              "RMSE": 1.40425
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.07448,
+              "MAE": 1.0867,
+              "RMSE": 1.39945
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.11808,
+              "MAE": 1.12997,
+              "RMSE": 1.4511
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.13918,
+              "MAE": 1.15302,
+              "RMSE": 1.5049
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.11603,
+              "MAE": 1.06484,
+              "RMSE": 1.36039
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.06663,
+              "MAE": 1.09129,
+              "RMSE": 1.40647
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.07208,
+              "MAE": 1.03094,
+              "RMSE": 1.34441
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.19871,
+              "MAE": 1.01465,
+              "RMSE": 1.29282
+            }
+          },
+          "RACER-R5-SeqGraph": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.13209,
+              "MAE": 1.04835,
+              "RMSE": 1.3554
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.13213,
+              "MAE": 1.04972,
+              "RMSE": 1.35516
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.18464,
+              "MAE": 1.09148,
+              "RMSE": 1.39528
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.22498,
+              "MAE": 1.10711,
+              "RMSE": 1.42793
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.14058,
+              "MAE": 1.02868,
+              "RMSE": 1.34137
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.13003,
+              "MAE": 1.05353,
+              "RMSE": 1.35786
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.10272,
+              "MAE": 1.01339,
+              "RMSE": 1.32203
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.24002,
+              "MAE": 1.02484,
+              "RMSE": 1.3149
+            }
+          },
+          "ERBA-E5-3B": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.10124,
+              "MAE": 1.08203,
+              "RMSE": 1.37928
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.10083,
+              "MAE": 1.08117,
+              "RMSE": 1.37938
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.16921,
+              "MAE": 1.10236,
+              "RMSE": 1.40842
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.20728,
+              "MAE": 1.11828,
+              "RMSE": 1.44415
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.18889,
+              "MAE": 0.99311,
+              "RMSE": 1.30312
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.08426,
+              "MAE": 1.09732,
+              "RMSE": 1.39312
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.05967,
+              "MAE": 1.0628,
+              "RMSE": 1.35338
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.16727,
+              "MAE": 0.98723,
+              "RMSE": 1.27575
+            }
+          },
+          "KcatNet-3D": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.16361,
+              "MAE": 1.03166,
+              "RMSE": 1.33056
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.16487,
+              "MAE": 1.03126,
+              "RMSE": 1.32935
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.17996,
+              "MAE": 1.09641,
+              "RMSE": 1.39927
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.20969,
+              "MAE": 1.12289,
+              "RMSE": 1.44195
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.24941,
+              "MAE": 0.9738,
+              "RMSE": 1.25357
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.14975,
+              "MAE": 1.04109,
+              "RMSE": 1.34238
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": 0.1398,
+              "MAE": 1.00446,
+              "RMSE": 1.29443
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": 0.00176,
+              "MAE": 0.91909,
+              "RMSE": 1.17977
+            }
+          },
+          "RACER-R5-ADiT": {
+            "per_label_all": {
+              "n": 8766,
+              "R2": 0.0773,
+              "MAE": 1.08215,
+              "RMSE": 1.39752
+            },
+            "per_label_pmid_subset": {
+              "n": 8348,
+              "R2": 0.0759,
+              "MAE": 1.08323,
+              "RMSE": 1.39838
+            },
+            "paper_weighted": {
+              "n": 8348,
+              "R2": 0.15364,
+              "MAE": 1.10446,
+              "RMSE": 1.42155
+            },
+            "cluster40_weighted": {
+              "n": 8766,
+              "R2": 0.19046,
+              "MAE": 1.12185,
+              "RMSE": 1.45938
+            },
+            "seen_paper": {
+              "n": 1279,
+              "R2": 0.20714,
+              "MAE": 0.99419,
+              "RMSE": 1.28838
+            },
+            "unseen_paper": {
+              "n": 7133,
+              "R2": 0.05432,
+              "MAE": 1.0981,
+              "RMSE": 1.41572
+            },
+            "native_tier3_own_max": {
+              "n": 2077,
+              "R2": -0.00992,
+              "MAE": 1.08806,
+              "RMSE": 1.40256
+            },
+            "native_tier4_own_max": {
+              "n": 510,
+              "R2": -0.44052,
+              "MAE": 1.09135,
+              "RMSE": 1.41723
+            }
+          }
+        },
+        "leaders": {
+          "per_label_all": {
+            "model": "CataPro",
+            "R2": 0.18206
+          },
+          "paper_weighted": {
+            "model": "RACER-R5-SeqGraph",
+            "R2": 0.18464
+          },
+          "cluster40_weighted": {
+            "model": "RACER-R5-SeqGraph",
+            "R2": 0.22498
+          },
+          "unseen_paper": {
+            "model": "CataPro",
+            "R2": 0.16932
+          },
+          "native_tier3_own_max": {
+            "model": "KcatNet-3D",
+            "R2": 0.1398
+          },
+          "native_tier4_own_max": {
+            "model": "KcatNet-3D",
+            "R2": 0.00176
+          }
+        }
+      }
+    }
   }
 }
