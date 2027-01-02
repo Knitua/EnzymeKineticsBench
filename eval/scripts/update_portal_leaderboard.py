@@ -178,7 +178,7 @@ def build_live_payload() -> dict:
         zoo.append(r)
 
     return {
-        "version": "v1.0.4",
+        "version": "v1.0.5",
         "updated_at": raw.get("updated_at") or datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "completed_count": len(runs_by_key),
         "total_wave1": len(WAVE1_MODELS) * len(VALID_SPLITS),
